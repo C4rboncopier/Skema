@@ -3,27 +3,10 @@
 // SKEMA_EXTRA_SERIAL_PORTS (set in wdio.conf.mjs) and this test plays the board on the other end.
 import { spawn, spawnSync } from 'node:child_process'
 import { closeSync, constants, existsSync, openSync, readSync, writeSync } from 'node:fs'
+import { answerStartup, byLabel, openPartTab, placePart, visible } from '../steps.mjs'
 
 const APP_END = '/tmp/skema-tty0'
 const BOARD_END = '/tmp/skema-tty1'
-const byLabel = (label) => `[aria-label="${label}"]`
-
-async function visibleOne(selector, timeout = 60_000) {
-  let found
-  await browser.waitUntil(
-    async () => {
-      for (const el of await $$(selector)) {
-        if (await el.isDisplayed()) {
-          found = el
-          return true
-        }
-      }
-      return false
-    },
-    { timeout, timeoutMsg: `${selector} not shown` },
-  )
-  return found
-}
 
 /** Reads what the app sent to the "board" until `text` shows up. */
 async function readBoardUntil(fd, text, timeout = 15_000) {
@@ -65,20 +48,15 @@ describe('Real board serial (virtual port)', function () {
 
   it('opens the editor', async () => {
     await (await $('[data-testid="viewport-3d"]')).waitForDisplayed({ timeout: 120_000 })
-    const skip = await $('[data-testid="tour-skip"]')
-    if (await skip.isExisting()) await skip.click()
+    await answerStartup()
   })
 
   it('lists the virtual port and shows it in the Serial Monitor', async () => {
-    // Opening the port menu polls for ports (the app listed them before socat started).
-    const menu = await visibleOne(byLabel('Choose board and port'))
-    await menu.click()
-    await browser.pause(2500)
-    await browser.keys('Escape')
-
-    const tab = await visibleOne('button[role="tab"]*=Serial monitor')
-    await tab.click()
-    const source = await visibleOne('[data-testid="serial-source"]')
+    // Serial is in the panel of a board, which lists the ports when it opens.
+    await placePart('Uno R3 compatible', 'Uno')
+    await (await visible(byLabel('Close parts'))).click()
+    await openPartTab('Serial')
+    const source = await visible('[data-testid="serial-source"]')
     await browser.waitUntil(
       async () =>
         (await source.$$('option')).length > 0 &&
@@ -86,8 +64,8 @@ describe('Real board serial (virtual port)', function () {
       { timeout: 20_000, timeoutMsg: 'virtual port not listed in Serial source' },
     )
     await source.selectByAttribute('value', `real:${APP_END}`)
-    await visibleOne('[data-testid="real-board-badge"]')
-    const reset = await visibleOne(byLabel('Reset board'))
+    await visible('[data-testid="real-board-badge"]')
+    const reset = await visible(byLabel('Reset board'))
     await reset.waitForEnabled({ timeout: 15_000, timeoutMsg: 'real port did not open' })
   })
 
@@ -100,7 +78,7 @@ describe('Real board serial (virtual port)', function () {
   })
 
   it('sends typed text to the board', async () => {
-    const input = await visibleOne(byLabel('Send to board'))
+    const input = await visible(byLabel('Send to board'))
     await input.waitForEnabled({ timeout: 10_000 })
     await input.setValue('ping')
     await browser.keys('Enter')

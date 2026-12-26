@@ -1,18 +1,10 @@
 // Main flows through the real app (Phase 7.4): open, place parts, wire, compile, run.
-// Selectors come from the app source (aria-labels and data-testid). If a flow breaks after a UI
-// change, fix the selector here rather than loosening the assertion.
-const byLabel = (label) => `[aria-label="${label}"]`
-
-async function visible(selector, timeout = 60_000) {
-  const el = await $(selector)
-  await el.waitForDisplayed({ timeout })
-  return el
-}
+import { byLabel, openPartTab, placePart, visible } from '../steps.mjs'
 
 describe('Skema main flows', () => {
   it('opens the app and shows the editor', async () => {
     await visible('[data-testid="viewport-3d"]', 120_000)
-    await visible(byLabel('Parts library'))
+    await visible('[data-testid="add-part"]')
     expect(await browser.getTitle()).toContain('Skema')
   })
 
@@ -24,17 +16,11 @@ describe('Skema main flows', () => {
   })
 
   it('places an Arduino board and a part from the library (double-click)', async () => {
-    const search = await visible(byLabel('Search parts'))
-    // Boards carry no brand names (ADR-004): the Uno is "Uno R3 compatible".
-    await search.setValue('Uno')
-    const board = await visible('[aria-label^="Place Uno"]')
-    await board.doubleClick()
-    await search.setValue('LED 5mm')
-    const led = await visible('[aria-label="Place LED 5mm"]')
-    await led.doubleClick()
-    // Placed parts have no test id yet; give the scene a moment, then check no drop warning showed.
-    await browser.pause(1500)
+    await placePart('LED 5mm', 'LED')
+    // Boards carry no brand names (ADR-004): the Uno is "Uno R3 compatible". It comes last, so its panel stays open.
+    await placePart('Uno R3 compatible', 'Uno')
     expect(await $('[data-testid="drop-notice"]').isExisting()).toBe(false)
+    await (await visible(byLabel('Close parts'))).click()
   })
 
   it('switches to the Wire tool', async () => {
@@ -46,22 +32,21 @@ describe('Skema main flows', () => {
   })
 
   it('compiles the default sketch locally', async () => {
-    const compile = await visible(byLabel('Compile'))
-    await compile.waitForEnabled({ timeout: 60_000 })
-    await compile.click()
-    // The button is disabled while arduino-cli runs and comes back when the build is done. A
-    // very fast build can finish before the first check, so a missed "disabled" is fine.
-    await compile.waitForEnabled({ reverse: true, timeout: 10_000 }).catch(() => undefined)
-    await compile.waitForEnabled({ timeout: 150_000, timeoutMsg: 'compile did not finish' })
+    await openPartTab('Code')
+    await (await visible(byLabel('Compile'))).click()
+    const status = await visible('[data-testid="compile-status"]')
+    await browser.waitUntil(async () => (await status.getText()).startsWith('Compiled'), {
+      timeout: 150_000,
+      timeoutMsg: 'compile did not finish',
+    })
   })
 
   it('runs and stops the simulation', async () => {
     const run = await visible(byLabel('Run simulation'))
     await run.waitForEnabled()
     await run.click()
-    // Stop is enabled once the simulation is live (after a compile if one is needed).
-    const stop = await visible(byLabel('Stop simulation'))
-    await stop.waitForEnabled({ timeout: 150_000, timeoutMsg: 'simulation did not start' })
+    // Stop shows once the simulation is live (after a compile if one is needed).
+    const stop = await visible(byLabel('Stop simulation'), 150_000)
     await stop.click()
     await visible(byLabel('Run simulation'))
   })

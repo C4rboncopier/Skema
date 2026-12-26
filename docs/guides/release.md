@@ -41,8 +41,9 @@ must be able to get its source.
 2. A release with the tag `v<version>` there holds the installer, under the name in `apps/website/src/data/release.json`.
 3. `node tools/website/release.mjs open`. This turns the download button on. The GitHub button in the footer leads to the source.
 4. `npm run build -w @skema/website` (not `build:local`), then, signed in with `npx vercel login`:
-   `npx vercel deploy --cwd apps/website/dist --project skema-app --prod`. The files go up as they are; Vercel builds nothing.
-5. `node tools/check/download.mjs <address of the page>` downloads the installer and compares its size and SHA-256.
+   `npx vercel deploy --cwd apps/website/dist --project getskema --prod`. The files go up as they are. Do not import the
+   repository there: the 3D models are in Git LFS, which Vercel leaves out until it is switched on.
+5. `node tools/check/download.mjs https://getskema.vercel.app/` downloads the installer and compares its size and SHA-256.
 
 ## The public repository
 
