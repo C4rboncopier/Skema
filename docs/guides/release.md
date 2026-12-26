@@ -1,7 +1,7 @@
 # Release setup
 
 `.github/workflows/release.yml` starts by hand: Actions, Release, Run workflow, and pick the `v*` tag. It builds the
-installers for Windows, macOS and Linux and attaches them to a **draft** GitHub release. It replaces files of the same name. It signs only when the secrets below exist. Nothing is published by itself.
+Windows installer and attaches it to a **draft** GitHub release. It replaces files of the same name. It signs only when the secrets below exist. Nothing is published by itself.
 
 ## 1. Updater signing key (free)
 1. Locally: `npm run tauri -w @skema/desktop -- signer generate -w "$HOME/.tauri/skema.key"` (writes a key pair into your home folder; no system install).
@@ -13,11 +13,15 @@ installers for Windows, macOS and Linux and attaches them to a **draft** GitHub 
 ## 2. Windows signing (SignPath Foundation, free for open source)
 Apply at signpath.org/foundation, create the project and signing policy, add secret `SIGNPATH_API_TOKEN` and variable `SIGNPATH_ENABLED=true`, then wire the `signpath/github-action-submit-signing-request` step in the marked placeholder. Also needs a code signing policy page.
 
-## 3. macOS (Apple Developer, paid)
+## 3. macOS and Linux (later)
+Skema is for Windows first, so GitHub builds and tests only Windows. To bring a system back, add `macos-latest` or
+`ubuntu-latest` to the `os` lists in `ci.yml` and `release.yml`; their steps are still there.
+
+### macOS (Apple Developer, paid)
 Secrets: `APPLE_CERTIFICATE` (base64 .p12), `APPLE_CERTIFICATE_PASSWORD`, `APPLE_SIGNING_IDENTITY`, `APPLE_ID`, `APPLE_PASSWORD` (app-specific), `APPLE_TEAM_ID`. Tauri signs and notarizes when they are set.
 Not done: signing the bundled AVR toolchain binaries and the first-use Zig download. After the first signed build, test on a Mac whether they run un-notarised from app data; if not, sign them in CI before `tauri build`.
 
-## 4. Linux
+### Linux
 AppImage, .deb and .rpm are built unsigned. Test the Zig download and an ESP32 compile on a real Linux machine (not done).
 
 ## The website

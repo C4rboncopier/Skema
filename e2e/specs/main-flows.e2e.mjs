@@ -35,7 +35,9 @@ describe('Skema main flows', () => {
     await openPartTab('Code')
     await (await visible(byLabel('Compile'))).click()
     const status = await visible('[data-testid="compile-status"]')
-    await browser.waitUntil(async () => (await status.getText()).startsWith('Compiled'), {
+    // Not getText: the Linux driver gives an empty text for this line.
+    const says = () => status.getProperty('textContent')
+    await browser.waitUntil(async () => (await says()).includes('Compiled'), {
       timeout: 150_000,
       timeoutMsg: 'compile did not finish',
     })

@@ -62,8 +62,7 @@ These four run on every pull request. While you work, run one package (`npm test
 A change of how something is simulated needs a test without the app: build a small project in code, run it and check the result.
 `apps/desktop/src/sim` has many examples. Changes under `supabase/` also need `npm run test:rls`, with the local Supabase running.
 
-GitHub then builds the installers for Windows, macOS and Linux and clicks through the real app on Windows and Linux. You don't need to do
-that yourself.
+GitHub then builds the Windows installer and clicks through the real app on Windows. You don't need to do that yourself.
 
 ## Add a part
 

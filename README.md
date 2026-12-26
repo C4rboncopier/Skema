@@ -2,8 +2,13 @@
 
 Build a whole IoT system in a 3D room before you buy any hardware: boards running real firmware, sensors, Wi-Fi, an
 MQTT broker and a dashboard. It is made for computer engineering students, and for teachers, hobbyists and
-engineers. It is a desktop app for Windows, macOS and Linux that works with no account and no internet. It is free
-and open source.
+engineers. It is a desktop app for Windows that works with no account and no internet. It is free and open source.
+
+## Download
+
+Get the installer for Windows 10 and 11 at **[getskema.vercel.app](https://getskema.vercel.app)**, or from the
+[releases](https://github.com/C4rboncopier/Skema/releases). It is not signed yet, so Windows may show a warning: choose
+**More info**, then **Run anyway**.
 
 ## What it does
 
@@ -23,7 +28,7 @@ What comes next is in the [roadmap](docs/roadmap.md); the look is described in [
 New here? [CONTRIBUTING.md](CONTRIBUTING.md) explains the whole way from cloning to a pull request.
 
 You need Node 22 or newer, Rust (via [rustup](https://rustup.rs)), Git LFS, and the
-[Tauri prerequisites](https://tauri.app/start/prerequisites/) for your OS.
+[Tauri prerequisites](https://tauri.app/start/prerequisites/). Skema is built and tested on Windows.
 
 ```sh
 git lfs install
@@ -34,7 +39,7 @@ npm run dev:web    # the UI alone in a browser, with a mock platform
 npm test           # Vitest across all packages
 npm run lint
 npm run typecheck
-npm run build      # unsigned installers in apps/desktop/src-tauri/target/release/bundle
+npm run build      # unsigned installer in apps/desktop/src-tauri/target/release/bundle
 ```
 
 ### Run it with Docker

@@ -14,7 +14,7 @@ Everything Skema can do, and how it was last checked. A change may move a featur
 | The installer's own window: install, update, reinstall, go back to an older version | works | Stand-in | `tools/check/installer.ps1`: folder and disk checks, desktop shortcut, mouse and keyboard, app still open, a file that cannot be written |
 | Remove Skema, with or without settings and compilers | works | Stand-in | Same script. Saved projects are never touched |
 | Automatic and silent updates | works | Stand-in | Same script, with the switches the updater uses |
-| Install on macOS and Linux | not testable | | Needs those computers |
+| Install on macOS and Linux | later | | Skema is for Windows first |
 | Blink an LED | works | Prefetch smoke test compiles Blink; Tests: `phase3ExitGate` | |
 | First-run tour, restart from Help | works | App | |
 | Lesson "Build a smart room" | works | App | Opened; steps not followed |

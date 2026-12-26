@@ -18,7 +18,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-latest, macos-latest, ubuntu-latest]
+        # Windows first. The steps for macOS and Linux below wait for their system to be added here.
+        os: [windows-latest]
     runs-on: ${{ matrix.os }}
     env:
       # Updater signing key (minisign, made with `tauri signer generate`). Empty = no updater.

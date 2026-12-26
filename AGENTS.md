@@ -5,7 +5,7 @@ This file is for any AI coding agent (Claude Code, Codex, Cursor, Gemini CLI, Ai
 Skema is a 3D IoT simulator for computer engineering students, teachers, hobbyists and engineers: build a whole IoT
 system (many boards running real firmware, sensors in a simulated room, a network, an MQTT broker and a dashboard)
 in a 3D scene before buying hardware. It ships as a
-**desktop app only** (Windows, macOS, Linux).
+**desktop app only**, for Windows first.
 
 ## Read in this order
 

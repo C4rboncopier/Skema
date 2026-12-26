@@ -1,13 +1,13 @@
 # Skema app end-to-end tests (Phase 7.4, ADR-076)
 
-WebdriverIO drives the **real built app** through `tauri-driver`. Windows and Linux only
-(`tauri-driver` has no macOS support), so macOS has the manual checklist below.
+WebdriverIO drives the **real built app** through `tauri-driver`. CI runs it on Windows only, because Skema is for
+Windows first. The specs also run on Linux; `tauri-driver` has no macOS support, so macOS has the manual checklist below.
 This folder is **not** an npm workspace: it installs on its own, and CI does it.
 
 ## In CI (nothing to do)
 
-`.github/workflows/ci.yml` job `e2e` installs `tauri-driver` (and `msedgedriver` on Windows, or
-`webkitgtk-webdriver (webkit2gtk-driver on older Ubuntu)` + `xvfb` on Linux) **on the runner only**, builds the app and runs the specs.
+`.github/workflows/ci.yml` job `e2e` installs `tauri-driver` and `msedgedriver` **on the runner only**, builds the app and
+runs the specs.
 
 ## Locally (optional, installs tools on your PC: only if you want to)
 
@@ -27,7 +27,10 @@ This folder is **not** an npm workspace: it installs on its own, and CI does it.
 run/stop. Dragging a wire between two holes is not driven through WebDriver (canvas); wiring
 results are covered by the headless simulation tests.
 
-## Manual macOS checklist (before each release)
+`specs/usb-serial.e2e.mjs`: a real board over USB, played by a virtual serial port. That port exists only on Linux, so
+this spec is skipped on Windows.
+
+## Manual macOS checklist (before a macOS release)
 
 - Install the `.dmg`, first launch shows the splash, then the editor; no Gatekeeper warning.
 - Place a board, wire an LED, Compile, Run: the LED blinks.
