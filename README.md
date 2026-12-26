@@ -83,4 +83,4 @@ circuit. The MCP server serves the same text as the `get_building_guide` tool.
 ## Licence
 
 Skema is free software under the [GNU General Public License, version 3 only](LICENSE) (GPL-3.0-only). It
-comes with no warranty. [NOTICE.md](NOTICE.md) says where it comes from and credits everything it is built on.
+comes with no warranty.
