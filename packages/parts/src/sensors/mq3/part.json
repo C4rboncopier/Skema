@@ -1,0 +1,66 @@
+{
+  "id": "mq3",
+  "name": "Alcohol sensor MQ-3",
+  "category": "sensors",
+  "fidelity": "behavioural",
+  "properties": {
+    "heater_v": 5,
+    "rl_ohm": 10000,
+    "r0_ohm": 60000,
+    "threshold_ppm": 500,
+    "curve": {
+      "a": 209,
+      "b": -1.504
+    }
+  },
+  "description": "Reacts to alcohol vapour, for example on someone's breath. AO rises with the concentration.",
+  "controls": [
+    {
+      "kind": "slider",
+      "id": "breath",
+      "label": "Alcohol in front of it",
+      "min": 0,
+      "max": 2000,
+      "step": 10,
+      "start": 0,
+      "springBack": false,
+      "action": {
+        "kind": "script"
+      },
+      "unit": "ppm"
+    }
+  ],
+  "limits": [
+    "It has no warm-up time. Breathe on it with the control; the gas level of the room counts too."
+  ],
+  "pins": [
+    {
+      "id": "VCC",
+      "label": "VCC",
+      "type": "power",
+      "voltage": 5
+    },
+    {
+      "id": "GND",
+      "label": "GND",
+      "type": "gnd",
+      "voltage": 0
+    },
+    {
+      "id": "DO",
+      "label": "DO",
+      "type": "digital",
+      "voltage": 5
+    },
+    {
+      "id": "AO",
+      "label": "AO",
+      "type": "analog",
+      "voltage": 5
+    }
+  ],
+  "model": "model.glb",
+  "thumbnail": "thumbnail.png",
+  "symbol": "symbol.svg",
+  "datasheet": null
+}

@@ -1,0 +1,33 @@
+{
+  "id": "solenoid_lock_12v",
+  "name": "Solenoid lock 12 V",
+  "category": "actuators",
+  "fidelity": "behavioural",
+  "description": "A 12 V bolt that pulls in when it gets power and unlocks a door or a box.",
+  "limits": [
+    "It needs about 9 V to pull in and lets go below about 3.6 V."
+  ],
+  "properties": {
+    "v_nominal": 12,
+    "current_a": 0.6,
+    "stroke_mm": 10,
+    "fail": "locked_when_off"
+  },
+  "pins": [
+    {
+      "id": "positive",
+      "label": "+ (red)",
+      "type": "power",
+      "voltage": 12
+    },
+    {
+      "id": "negative",
+      "label": "- (black)",
+      "type": "passive"
+    }
+  ],
+  "model": "model.glb",
+  "thumbnail": "thumbnail.png",
+  "symbol": "symbol.svg",
+  "datasheet": null
+}

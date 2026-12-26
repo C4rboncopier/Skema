@@ -1,0 +1,58 @@
+{
+  "id": "arm_closed_fore",
+  "name": "Robot arm, forearm (closed, 120 mm)",
+  "category": "mechanics",
+  "fidelity": "behavioural",
+  "properties": {},
+  "description": "From the elbow to the wrist, 120 mm. The tool hangs in the wrist and gets its power through the arm.",
+  "mount": {
+    "header": "arm_flange",
+    "headerPins": [],
+    "stops": [
+      -75,
+      85
+    ]
+  },
+  "limits": [
+    "On the elbow it moves from almost straight to folded: 85 degrees up and 75 degrees down from square.",
+    "It passes through things in its way: Skema does not check whether the arm bumps into something."
+  ],
+  "seats": [
+    {
+      "header": "arm_wrist",
+      "origin": [
+        0.12,
+        0.022,
+        0.0
+      ],
+      "rotation": [
+        -0.7071067811865476,
+        0,
+        0,
+        0.7071067811865476
+      ],
+      "hangs": true
+    }
+  ],
+  "pins": [],
+  "model": "model.glb",
+  "thumbnail": "thumbnail.png",
+  "symbol": null,
+  "datasheet": null,
+  "cable": {
+    "J1_A1": "J1_A1",
+    "J1_A2": "J1_A2",
+    "J1_B1": "J1_B1",
+    "J1_B2": "J1_B2",
+    "J2_A1": "J2_A1",
+    "J2_A2": "J2_A2",
+    "J2_B1": "J2_B1",
+    "J2_B2": "J2_B2",
+    "J3_A1": "J3_A1",
+    "J3_A2": "J3_A2",
+    "J3_B1": "J3_B1",
+    "J3_B2": "J3_B2",
+    "TOOL_PLUS": "TOOL_PLUS",
+    "TOOL_MINUS": "TOOL_MINUS"
+  }
+}

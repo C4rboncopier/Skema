@@ -1,0 +1,35 @@
+{
+  "id": "arm_upper_140",
+  "name": "Robot arm, upper arm (open, 140 mm)",
+  "category": "mechanics",
+  "fidelity": "behavioural",
+  "properties": {},
+  "description": "From the shoulder to the elbow, 140 mm from shaft to shaft. The gearbox and the motor of the elbow go on its end.",
+  "mount": {
+    "header": "hub",
+    "headerPins": [],
+    "stops": [
+      -45,
+      110
+    ]
+  },
+  "limits": [
+    "It moves from 45 degrees behind upright to 110 degrees in front of it. A motor that drives on loses steps.",
+    "It passes through things in its way: Skema does not check whether the arm bumps into something."
+  ],
+  "seats": [
+    {
+      "header": "gear_face",
+      "origin": [
+        0.0,
+        0.0,
+        -0.14
+      ]
+    }
+  ],
+  "pins": [],
+  "model": "model.glb",
+  "thumbnail": "thumbnail.png",
+  "symbol": null,
+  "datasheet": null
+}

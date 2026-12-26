@@ -1,0 +1,240 @@
+{
+  "id": "ic_74hc165",
+  "name": "74HC165 8-bit parallel-in shift register",
+  "category": "ics",
+  "fidelity": "logic-level",
+  "properties": {
+    "vcc_range": [
+      2,
+      6
+    ],
+    "t_pd_ns": 10
+  },
+  "description": "Reads eight inputs with three wires (DIP-16). PL LOW copies A..H; each rising edge of CLK then moves the next one to QH, H first.",
+  "info": {
+    "function": "Reads eight inputs with three wires (DIP-16). PL LOW copies A..H; each rising edge of CLK then moves the next one to QH, H first.",
+    "package": "DIP-16",
+    "pinout": [
+      {
+        "pin": 1,
+        "id": "PL",
+        "label": "PL"
+      },
+      {
+        "pin": 2,
+        "id": "CLK",
+        "label": "CLK"
+      },
+      {
+        "pin": 3,
+        "id": "E",
+        "label": "E"
+      },
+      {
+        "pin": 4,
+        "id": "F",
+        "label": "F"
+      },
+      {
+        "pin": 5,
+        "id": "G",
+        "label": "G"
+      },
+      {
+        "pin": 6,
+        "id": "H",
+        "label": "H"
+      },
+      {
+        "pin": 7,
+        "id": "QHN",
+        "label": "QHN"
+      },
+      {
+        "pin": 8,
+        "id": "GND",
+        "label": "GND"
+      },
+      {
+        "pin": 9,
+        "id": "QH",
+        "label": "QH"
+      },
+      {
+        "pin": 10,
+        "id": "SER",
+        "label": "SER"
+      },
+      {
+        "pin": 11,
+        "id": "A",
+        "label": "A"
+      },
+      {
+        "pin": 12,
+        "id": "B",
+        "label": "B"
+      },
+      {
+        "pin": 13,
+        "id": "C",
+        "label": "C"
+      },
+      {
+        "pin": 14,
+        "id": "D",
+        "label": "D"
+      },
+      {
+        "pin": 15,
+        "id": "INH",
+        "label": "INH"
+      },
+      {
+        "pin": 16,
+        "id": "VCC",
+        "label": "VCC"
+      }
+    ],
+    "truthTable": {
+      "headers": [
+        "PL",
+        "INH",
+        "CLK",
+        "Effect"
+      ],
+      "rows": [
+        [
+          "L",
+          "x",
+          "x",
+          "loads A..H"
+        ],
+        [
+          "H",
+          "L",
+          "rising",
+          "shifts one place, SER enters at A"
+        ],
+        [
+          "H",
+          "H",
+          "x",
+          "keeps"
+        ]
+      ]
+    },
+    "notes": [
+      "Supply 2 V to 6 V between VCC and GND.",
+      "Input thresholds: LOW below 0.3 x VCC, HIGH above 0.7 x VCC (HC levels). Between them the input keeps its last level.",
+      "Tie every unused input to GND or VCC; a floating CMOS input is undefined on real hardware.",
+      "Active LOW: PL.",
+      "Wire INH to GND. Arduino: pulse PL LOW, then read QH and pulse CLK eight times.",
+      "QH of one chip to SER of the next reads 16 inputs with the same three wires.",
+      "On a breadboard the chip straddles the centre gap: pin 1 (by the notch) in row e or f at the left, the other row across the gap."
+    ]
+  },
+  "pins": [
+    {
+      "id": "PL",
+      "label": "PL",
+      "type": "digital",
+      "direction": "input"
+    },
+    {
+      "id": "CLK",
+      "label": "CLK",
+      "type": "digital",
+      "direction": "input"
+    },
+    {
+      "id": "E",
+      "label": "E",
+      "type": "digital",
+      "direction": "input"
+    },
+    {
+      "id": "F",
+      "label": "F",
+      "type": "digital",
+      "direction": "input"
+    },
+    {
+      "id": "G",
+      "label": "G",
+      "type": "digital",
+      "direction": "input"
+    },
+    {
+      "id": "H",
+      "label": "H",
+      "type": "digital",
+      "direction": "input"
+    },
+    {
+      "id": "QHN",
+      "label": "QHN",
+      "type": "digital",
+      "direction": "output"
+    },
+    {
+      "id": "GND",
+      "label": "GND",
+      "type": "passive",
+      "direction": "ground"
+    },
+    {
+      "id": "QH",
+      "label": "QH",
+      "type": "digital",
+      "direction": "output"
+    },
+    {
+      "id": "SER",
+      "label": "SER",
+      "type": "digital",
+      "direction": "input"
+    },
+    {
+      "id": "A",
+      "label": "A",
+      "type": "digital",
+      "direction": "input"
+    },
+    {
+      "id": "B",
+      "label": "B",
+      "type": "digital",
+      "direction": "input"
+    },
+    {
+      "id": "C",
+      "label": "C",
+      "type": "digital",
+      "direction": "input"
+    },
+    {
+      "id": "D",
+      "label": "D",
+      "type": "digital",
+      "direction": "input"
+    },
+    {
+      "id": "INH",
+      "label": "INH",
+      "type": "digital",
+      "direction": "input"
+    },
+    {
+      "id": "VCC",
+      "label": "VCC",
+      "type": "power",
+      "direction": "input",
+      "input_max_v": 7
+    }
+  ],
+  "model": "model.glb",
+  "thumbnail": "thumbnail.png",
+  "symbol": "symbol.svg",
+  "datasheet": null
+}

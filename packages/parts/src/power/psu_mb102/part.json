@@ -1,0 +1,61 @@
+{
+  "id": "psu_mb102",
+  "name": "Breadboard power supply (MB102)",
+  "category": "power",
+  "fidelity": "behavioural",
+  "description": "Plugs onto the end of a breadboard and feeds both of its power rails. Each rail has its own 5 V, 3.3 V or off jumper.",
+  "limits": [
+    "Its 0.7 A limit is not simulated.",
+    "The USB socket is not simulated: it runs from the DC jack."
+  ],
+  "properties": {
+    "power_on": true,
+    "rail_a": "5",
+    "rail_b": "5",
+    "adapter_v": 9,
+    "vin_range": [
+      6.5,
+      12
+    ],
+    "dropout_v": 1.2,
+    "i_max_a": 0.7
+  },
+  "pins": [
+    {
+      "id": "VOUT_A",
+      "label": "VOUT_A",
+      "type": "power",
+      "voltage": 5
+    },
+    {
+      "id": "GND_A",
+      "label": "GND_A",
+      "type": "gnd",
+      "voltage": 0
+    },
+    {
+      "id": "VOUT_B",
+      "label": "VOUT_B",
+      "type": "power",
+      "voltage": 5
+    },
+    {
+      "id": "GND_B",
+      "label": "GND_B",
+      "type": "gnd",
+      "voltage": 0
+    },
+    {
+      "id": "DC_IN",
+      "label": "DC jack 6.5-12 V",
+      "type": "power",
+      "voltage": 12,
+      "direction": "input",
+      "input_max_v": 15
+    }
+  ],
+  "model": "model.glb",
+  "thumbnail": "thumbnail.png",
+  "symbol": "symbol.svg",
+  "datasheet": null
+}

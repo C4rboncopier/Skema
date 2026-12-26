@@ -1,0 +1,629 @@
+{
+  "id": "driver_pca9685",
+  "name": "Servo driver PCA9685 (16 channels)",
+  "category": "drivers",
+  "fidelity": "behavioural",
+  "properties": {
+    "i2c_address": "0x40"
+  },
+  "description": "Moves up to 16 servos over two wires (I2C). Servo power goes to the V+ terminal, the chip runs from VCC.",
+  "limits": [
+    "The address is set with the property, not with solder pads.",
+    "The 220 Ω resistors on the outputs are not simulated."
+  ],
+  "connectivity": {
+    "kind": "groups",
+    "groups": [
+      [
+        "GND",
+        "GND_2",
+        "TERM_GND",
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8",
+        "G9",
+        "G10",
+        "G11",
+        "G12",
+        "G13",
+        "G14",
+        "G15"
+      ],
+      [
+        "VP",
+        "VP_2",
+        "TERM_V",
+        "V0",
+        "V1",
+        "V2",
+        "V3",
+        "V4",
+        "V5",
+        "V6",
+        "V7",
+        "V8",
+        "V9",
+        "V10",
+        "V11",
+        "V12",
+        "V13",
+        "V14",
+        "V15"
+      ],
+      [
+        "OE",
+        "OE_2"
+      ],
+      [
+        "SCL",
+        "SCL_2"
+      ],
+      [
+        "SDA",
+        "SDA_2"
+      ],
+      [
+        "VCC",
+        "VCC_2"
+      ]
+    ]
+  },
+  "sockets": [
+    {
+      "kind": "servo",
+      "pins": [
+        "G0",
+        "V0",
+        "CH0"
+      ],
+      "label": "channel 0"
+    },
+    {
+      "kind": "servo",
+      "pins": [
+        "G1",
+        "V1",
+        "CH1"
+      ],
+      "label": "channel 1"
+    },
+    {
+      "kind": "servo",
+      "pins": [
+        "G2",
+        "V2",
+        "CH2"
+      ],
+      "label": "channel 2"
+    },
+    {
+      "kind": "servo",
+      "pins": [
+        "G3",
+        "V3",
+        "CH3"
+      ],
+      "label": "channel 3"
+    },
+    {
+      "kind": "servo",
+      "pins": [
+        "G4",
+        "V4",
+        "CH4"
+      ],
+      "label": "channel 4"
+    },
+    {
+      "kind": "servo",
+      "pins": [
+        "G5",
+        "V5",
+        "CH5"
+      ],
+      "label": "channel 5"
+    },
+    {
+      "kind": "servo",
+      "pins": [
+        "G6",
+        "V6",
+        "CH6"
+      ],
+      "label": "channel 6"
+    },
+    {
+      "kind": "servo",
+      "pins": [
+        "G7",
+        "V7",
+        "CH7"
+      ],
+      "label": "channel 7"
+    },
+    {
+      "kind": "servo",
+      "pins": [
+        "G8",
+        "V8",
+        "CH8"
+      ],
+      "label": "channel 8"
+    },
+    {
+      "kind": "servo",
+      "pins": [
+        "G9",
+        "V9",
+        "CH9"
+      ],
+      "label": "channel 9"
+    },
+    {
+      "kind": "servo",
+      "pins": [
+        "G10",
+        "V10",
+        "CH10"
+      ],
+      "label": "channel 10"
+    },
+    {
+      "kind": "servo",
+      "pins": [
+        "G11",
+        "V11",
+        "CH11"
+      ],
+      "label": "channel 11"
+    },
+    {
+      "kind": "servo",
+      "pins": [
+        "G12",
+        "V12",
+        "CH12"
+      ],
+      "label": "channel 12"
+    },
+    {
+      "kind": "servo",
+      "pins": [
+        "G13",
+        "V13",
+        "CH13"
+      ],
+      "label": "channel 13"
+    },
+    {
+      "kind": "servo",
+      "pins": [
+        "G14",
+        "V14",
+        "CH14"
+      ],
+      "label": "channel 14"
+    },
+    {
+      "kind": "servo",
+      "pins": [
+        "G15",
+        "V15",
+        "CH15"
+      ],
+      "label": "channel 15"
+    }
+  ],
+  "pins": [
+    {
+      "id": "GND",
+      "label": "GND",
+      "type": "gnd",
+      "voltage": 0
+    },
+    {
+      "id": "OE",
+      "label": "OE",
+      "type": "digital",
+      "voltage": 5
+    },
+    {
+      "id": "SCL",
+      "label": "SCL",
+      "type": "i2c",
+      "voltage": 5
+    },
+    {
+      "id": "SDA",
+      "label": "SDA",
+      "type": "i2c",
+      "voltage": 5
+    },
+    {
+      "id": "VCC",
+      "label": "VCC",
+      "type": "power",
+      "voltage": 5
+    },
+    {
+      "id": "VP",
+      "label": "V+",
+      "type": "power",
+      "voltage": 6
+    },
+    {
+      "id": "GND_2",
+      "label": "GND",
+      "type": "passive"
+    },
+    {
+      "id": "OE_2",
+      "label": "OE",
+      "type": "passive"
+    },
+    {
+      "id": "SCL_2",
+      "label": "SCL",
+      "type": "passive"
+    },
+    {
+      "id": "SDA_2",
+      "label": "SDA",
+      "type": "passive"
+    },
+    {
+      "id": "VCC_2",
+      "label": "VCC",
+      "type": "passive"
+    },
+    {
+      "id": "VP_2",
+      "label": "V+",
+      "type": "passive",
+      "voltage": 6
+    },
+    {
+      "id": "TERM_V",
+      "label": "V+ terminal",
+      "type": "terminal",
+      "voltage": 6
+    },
+    {
+      "id": "TERM_GND",
+      "label": "GND terminal",
+      "type": "passive",
+      "voltage": 0,
+      "direction": "ground"
+    },
+    {
+      "id": "CH0",
+      "label": "PWM 0",
+      "type": "pwm",
+      "voltage": 5,
+      "direction": "output"
+    },
+    {
+      "id": "V0",
+      "label": "V+ 0",
+      "type": "passive",
+      "voltage": 6
+    },
+    {
+      "id": "G0",
+      "label": "GND 0",
+      "type": "passive",
+      "voltage": 0,
+      "direction": "ground"
+    },
+    {
+      "id": "CH1",
+      "label": "PWM 1",
+      "type": "pwm",
+      "voltage": 5,
+      "direction": "output"
+    },
+    {
+      "id": "V1",
+      "label": "V+ 1",
+      "type": "passive",
+      "voltage": 6
+    },
+    {
+      "id": "G1",
+      "label": "GND 1",
+      "type": "passive",
+      "voltage": 0,
+      "direction": "ground"
+    },
+    {
+      "id": "CH2",
+      "label": "PWM 2",
+      "type": "pwm",
+      "voltage": 5,
+      "direction": "output"
+    },
+    {
+      "id": "V2",
+      "label": "V+ 2",
+      "type": "passive",
+      "voltage": 6
+    },
+    {
+      "id": "G2",
+      "label": "GND 2",
+      "type": "passive",
+      "voltage": 0,
+      "direction": "ground"
+    },
+    {
+      "id": "CH3",
+      "label": "PWM 3",
+      "type": "pwm",
+      "voltage": 5,
+      "direction": "output"
+    },
+    {
+      "id": "V3",
+      "label": "V+ 3",
+      "type": "passive",
+      "voltage": 6
+    },
+    {
+      "id": "G3",
+      "label": "GND 3",
+      "type": "passive",
+      "voltage": 0,
+      "direction": "ground"
+    },
+    {
+      "id": "CH4",
+      "label": "PWM 4",
+      "type": "pwm",
+      "voltage": 5,
+      "direction": "output"
+    },
+    {
+      "id": "V4",
+      "label": "V+ 4",
+      "type": "passive",
+      "voltage": 6
+    },
+    {
+      "id": "G4",
+      "label": "GND 4",
+      "type": "passive",
+      "voltage": 0,
+      "direction": "ground"
+    },
+    {
+      "id": "CH5",
+      "label": "PWM 5",
+      "type": "pwm",
+      "voltage": 5,
+      "direction": "output"
+    },
+    {
+      "id": "V5",
+      "label": "V+ 5",
+      "type": "passive",
+      "voltage": 6
+    },
+    {
+      "id": "G5",
+      "label": "GND 5",
+      "type": "passive",
+      "voltage": 0,
+      "direction": "ground"
+    },
+    {
+      "id": "CH6",
+      "label": "PWM 6",
+      "type": "pwm",
+      "voltage": 5,
+      "direction": "output"
+    },
+    {
+      "id": "V6",
+      "label": "V+ 6",
+      "type": "passive",
+      "voltage": 6
+    },
+    {
+      "id": "G6",
+      "label": "GND 6",
+      "type": "passive",
+      "voltage": 0,
+      "direction": "ground"
+    },
+    {
+      "id": "CH7",
+      "label": "PWM 7",
+      "type": "pwm",
+      "voltage": 5,
+      "direction": "output"
+    },
+    {
+      "id": "V7",
+      "label": "V+ 7",
+      "type": "passive",
+      "voltage": 6
+    },
+    {
+      "id": "G7",
+      "label": "GND 7",
+      "type": "passive",
+      "voltage": 0,
+      "direction": "ground"
+    },
+    {
+      "id": "CH8",
+      "label": "PWM 8",
+      "type": "pwm",
+      "voltage": 5,
+      "direction": "output"
+    },
+    {
+      "id": "V8",
+      "label": "V+ 8",
+      "type": "passive",
+      "voltage": 6
+    },
+    {
+      "id": "G8",
+      "label": "GND 8",
+      "type": "passive",
+      "voltage": 0,
+      "direction": "ground"
+    },
+    {
+      "id": "CH9",
+      "label": "PWM 9",
+      "type": "pwm",
+      "voltage": 5,
+      "direction": "output"
+    },
+    {
+      "id": "V9",
+      "label": "V+ 9",
+      "type": "passive",
+      "voltage": 6
+    },
+    {
+      "id": "G9",
+      "label": "GND 9",
+      "type": "passive",
+      "voltage": 0,
+      "direction": "ground"
+    },
+    {
+      "id": "CH10",
+      "label": "PWM 10",
+      "type": "pwm",
+      "voltage": 5,
+      "direction": "output"
+    },
+    {
+      "id": "V10",
+      "label": "V+ 10",
+      "type": "passive",
+      "voltage": 6
+    },
+    {
+      "id": "G10",
+      "label": "GND 10",
+      "type": "passive",
+      "voltage": 0,
+      "direction": "ground"
+    },
+    {
+      "id": "CH11",
+      "label": "PWM 11",
+      "type": "pwm",
+      "voltage": 5,
+      "direction": "output"
+    },
+    {
+      "id": "V11",
+      "label": "V+ 11",
+      "type": "passive",
+      "voltage": 6
+    },
+    {
+      "id": "G11",
+      "label": "GND 11",
+      "type": "passive",
+      "voltage": 0,
+      "direction": "ground"
+    },
+    {
+      "id": "CH12",
+      "label": "PWM 12",
+      "type": "pwm",
+      "voltage": 5,
+      "direction": "output"
+    },
+    {
+      "id": "V12",
+      "label": "V+ 12",
+      "type": "passive",
+      "voltage": 6
+    },
+    {
+      "id": "G12",
+      "label": "GND 12",
+      "type": "passive",
+      "voltage": 0,
+      "direction": "ground"
+    },
+    {
+      "id": "CH13",
+      "label": "PWM 13",
+      "type": "pwm",
+      "voltage": 5,
+      "direction": "output"
+    },
+    {
+      "id": "V13",
+      "label": "V+ 13",
+      "type": "passive",
+      "voltage": 6
+    },
+    {
+      "id": "G13",
+      "label": "GND 13",
+      "type": "passive",
+      "voltage": 0,
+      "direction": "ground"
+    },
+    {
+      "id": "CH14",
+      "label": "PWM 14",
+      "type": "pwm",
+      "voltage": 5,
+      "direction": "output"
+    },
+    {
+      "id": "V14",
+      "label": "V+ 14",
+      "type": "passive",
+      "voltage": 6
+    },
+    {
+      "id": "G14",
+      "label": "GND 14",
+      "type": "passive",
+      "voltage": 0,
+      "direction": "ground"
+    },
+    {
+      "id": "CH15",
+      "label": "PWM 15",
+      "type": "pwm",
+      "voltage": 5,
+      "direction": "output"
+    },
+    {
+      "id": "V15",
+      "label": "V+ 15",
+      "type": "passive",
+      "voltage": 6
+    },
+    {
+      "id": "G15",
+      "label": "GND 15",
+      "type": "passive",
+      "voltage": 0,
+      "direction": "ground"
+    }
+  ],
+  "model": "model.glb",
+  "thumbnail": "thumbnail.png",
+  "symbol": "symbol.svg",
+  "datasheet": null
+}

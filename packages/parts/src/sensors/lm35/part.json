@@ -1,0 +1,37 @@
+{
+  "id": "lm35",
+  "name": "Temperature sensor LM35",
+  "category": "sensors",
+  "fidelity": "behavioural",
+  "properties": {
+    "package": "TO-92"
+  },
+  "description": "Gives 10 mV for each degree Celsius: 0.25 V at 25 °C.",
+  "limits": [
+    "It reads from 0 °C to 100 °C, like the LM35DZ wired without a negative supply."
+  ],
+  "pins": [
+    {
+      "id": "VCC",
+      "label": "VCC",
+      "type": "power",
+      "voltage": 5
+    },
+    {
+      "id": "OUT",
+      "label": "OUT",
+      "type": "analog",
+      "voltage": 5
+    },
+    {
+      "id": "GND",
+      "label": "GND",
+      "type": "gnd",
+      "voltage": 0
+    }
+  ],
+  "model": "model.glb",
+  "thumbnail": "thumbnail.png",
+  "symbol": "symbol.svg",
+  "datasheet": null
+}

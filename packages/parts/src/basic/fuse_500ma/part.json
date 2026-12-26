@@ -1,0 +1,38 @@
+{
+  "id": "fuse_500ma",
+  "name": "Fuse 500 mA",
+  "category": "basic",
+  "fidelity": "behavioural",
+  "properties": {
+    "rated_a": 0.5
+  },
+  "description": "A thin wire that melts when too much current flows, so the rest of the circuit survives.",
+  "limits": [
+    "It blows on a short circuit or when the loads it feeds draw more than its rating. Press Run again to replace it."
+  ],
+  "pins": [
+    {
+      "id": "1",
+      "label": "1",
+      "type": "passive"
+    },
+    {
+      "id": "2",
+      "label": "2",
+      "type": "passive"
+    }
+  ],
+  "connectivity": {
+    "kind": "groups",
+    "groups": [
+      [
+        "1",
+        "2"
+      ]
+    ]
+  },
+  "model": "model.glb",
+  "thumbnail": "thumbnail.png",
+  "symbol": "symbol.svg",
+  "datasheet": null
+}

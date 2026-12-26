@@ -1,0 +1,44 @@
+{
+  "id": "neopixel_single",
+  "name": "NeoPixel WS2812B single",
+  "category": "lights",
+  "fidelity": "behavioural",
+  "description": "One colour LED that your sketch controls over a single wire.",
+  "limits": [
+    "Works with Arduino boards. The ESP32, ESP8266 and Pico cannot light it in the simulation."
+  ],
+  "properties": {
+    "pixels": 1,
+    "order": "GRB"
+  },
+  "pins": [
+    {
+      "id": "DIN",
+      "label": "DIN",
+      "type": "digital",
+      "voltage": 5
+    },
+    {
+      "id": "VCC",
+      "label": "5V",
+      "type": "power",
+      "voltage": 5
+    },
+    {
+      "id": "GND",
+      "label": "GND",
+      "type": "gnd",
+      "voltage": 0
+    },
+    {
+      "id": "DOUT",
+      "label": "DOUT",
+      "type": "digital",
+      "voltage": 5
+    }
+  ],
+  "model": "model.glb",
+  "thumbnail": "thumbnail.png",
+  "symbol": "symbol.svg",
+  "datasheet": null
+}

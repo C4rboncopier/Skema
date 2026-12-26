@@ -1,0 +1,57 @@
+{
+  "id": "rtc_ds3231",
+  "name": "Clock DS3231 with battery",
+  "category": "sensors",
+  "fidelity": "behavioural",
+  "properties": {
+    "i2c_address": "0x68",
+    "start_time": "2027-01-01 12:00:00"
+  },
+  "description": "Keeps the date and time over I2C, to the second, with an alarm on SQW and its own thermometer.",
+  "limits": [
+    "It starts at the date and time of its settings at each run, so a run is always the same.",
+    "The memory chip on the real board and the 32K output are not simulated."
+  ],
+  "pins": [
+    {
+      "id": "32K",
+      "label": "32K",
+      "type": "digital",
+      "voltage": 5
+    },
+    {
+      "id": "SQW",
+      "label": "SQW",
+      "type": "digital",
+      "voltage": 5
+    },
+    {
+      "id": "SCL",
+      "label": "SCL",
+      "type": "i2c",
+      "voltage": 5
+    },
+    {
+      "id": "SDA",
+      "label": "SDA",
+      "type": "i2c",
+      "voltage": 5
+    },
+    {
+      "id": "VCC",
+      "label": "VCC",
+      "type": "power",
+      "voltage": 5
+    },
+    {
+      "id": "GND",
+      "label": "GND",
+      "type": "gnd",
+      "voltage": 0
+    }
+  ],
+  "model": "model.glb",
+  "thumbnail": "thumbnail.png",
+  "symbol": "symbol.svg",
+  "datasheet": null
+}

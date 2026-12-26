@@ -1,0 +1,228 @@
+{
+  "id": "ic_mcp3008",
+  "name": "MCP3008 8-channel ADC",
+  "category": "ics",
+  "fidelity": "logic-level",
+  "properties": {
+    "vcc_range": [
+      2.7,
+      5.5
+    ]
+  },
+  "description": "Gives a Raspberry Pi analog inputs: eight channels, 0 to 1023, over SPI (DIP-16).",
+  "info": {
+    "function": "Gives a Raspberry Pi analog inputs: eight channels, 0 to 1023, over SPI (DIP-16).",
+    "package": "DIP-16",
+    "pinout": [
+      {
+        "pin": 1,
+        "id": "CH0",
+        "label": "CH0"
+      },
+      {
+        "pin": 2,
+        "id": "CH1",
+        "label": "CH1"
+      },
+      {
+        "pin": 3,
+        "id": "CH2",
+        "label": "CH2"
+      },
+      {
+        "pin": 4,
+        "id": "CH3",
+        "label": "CH3"
+      },
+      {
+        "pin": 5,
+        "id": "CH4",
+        "label": "CH4"
+      },
+      {
+        "pin": 6,
+        "id": "CH5",
+        "label": "CH5"
+      },
+      {
+        "pin": 7,
+        "id": "CH6",
+        "label": "CH6"
+      },
+      {
+        "pin": 8,
+        "id": "CH7",
+        "label": "CH7"
+      },
+      {
+        "pin": 9,
+        "id": "GND",
+        "label": "DGND"
+      },
+      {
+        "pin": 10,
+        "id": "CS",
+        "label": "CS"
+      },
+      {
+        "pin": 11,
+        "id": "DIN",
+        "label": "DIN"
+      },
+      {
+        "pin": 12,
+        "id": "DOUT",
+        "label": "DOUT"
+      },
+      {
+        "pin": 13,
+        "id": "CLK",
+        "label": "CLK"
+      },
+      {
+        "pin": 14,
+        "id": "AGND",
+        "label": "AGND"
+      },
+      {
+        "pin": 15,
+        "id": "VREF",
+        "label": "VREF"
+      },
+      {
+        "pin": 16,
+        "id": "VCC",
+        "label": "VDD"
+      }
+    ],
+    "truthTable": {
+      "headers": [
+        "Voltage on CH",
+        "Reading"
+      ],
+      "rows": [
+        [
+          "0 V",
+          0
+        ],
+        [
+          "half of VREF",
+          512
+        ],
+        [
+          "VREF",
+          1023
+        ]
+      ]
+    },
+    "notes": [
+      "Supply 2.7 V to 5.5 V between VCC and GND.",
+      "Wire VDD and VREF to 3.3 V on a Raspberry Pi, AGND and DGND to GND.",
+      "CLK to SCLK, DOUT to MISO, DIN to MOSI, CS to CE0.",
+      "On a breadboard the chip straddles the centre gap: pin 1 (by the notch) in row e or f at the left, the other row across the gap."
+    ]
+  },
+  "pins": [
+    {
+      "id": "CH0",
+      "label": "CH0",
+      "type": "analog",
+      "direction": "input"
+    },
+    {
+      "id": "CH1",
+      "label": "CH1",
+      "type": "analog",
+      "direction": "input"
+    },
+    {
+      "id": "CH2",
+      "label": "CH2",
+      "type": "analog",
+      "direction": "input"
+    },
+    {
+      "id": "CH3",
+      "label": "CH3",
+      "type": "analog",
+      "direction": "input"
+    },
+    {
+      "id": "CH4",
+      "label": "CH4",
+      "type": "analog",
+      "direction": "input"
+    },
+    {
+      "id": "CH5",
+      "label": "CH5",
+      "type": "analog",
+      "direction": "input"
+    },
+    {
+      "id": "CH6",
+      "label": "CH6",
+      "type": "analog",
+      "direction": "input"
+    },
+    {
+      "id": "CH7",
+      "label": "CH7",
+      "type": "analog",
+      "direction": "input"
+    },
+    {
+      "id": "GND",
+      "label": "DGND",
+      "type": "passive",
+      "direction": "ground"
+    },
+    {
+      "id": "CS",
+      "label": "CS",
+      "type": "spi",
+      "direction": "input"
+    },
+    {
+      "id": "DIN",
+      "label": "DIN",
+      "type": "spi",
+      "direction": "input"
+    },
+    {
+      "id": "DOUT",
+      "label": "DOUT",
+      "type": "spi",
+      "direction": "output"
+    },
+    {
+      "id": "CLK",
+      "label": "CLK",
+      "type": "spi",
+      "direction": "input"
+    },
+    {
+      "id": "AGND",
+      "label": "AGND",
+      "type": "passive",
+      "direction": "ground"
+    },
+    {
+      "id": "VREF",
+      "label": "VREF",
+      "type": "analog",
+      "direction": "input"
+    },
+    {
+      "id": "VCC",
+      "label": "VDD",
+      "type": "power",
+      "direction": "input",
+      "input_max_v": 7
+    }
+  ],
+  "model": "model.glb",
+  "thumbnail": "thumbnail.png",
+  "symbol": "symbol.svg",
+  "datasheet": null
+}

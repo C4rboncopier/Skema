@@ -1,0 +1,33 @@
+{
+  "id": "battery_cr2032",
+  "name": "Coin cell CR2032 (3 V)",
+  "category": "power",
+  "fidelity": "behavioural",
+  "properties": {
+    "v_nominal": 3.0,
+    "capacity_mah": 220,
+    "r_internal_ohm": 20
+  },
+  "description": "A flat 3 V battery in a holder, for clocks and small sensors.",
+  "limits": [
+    "It never runs down. A real one gives only a few milliamps."
+  ],
+  "pins": [
+    {
+      "id": "positive",
+      "label": "+",
+      "type": "power",
+      "voltage": 3.0
+    },
+    {
+      "id": "negative",
+      "label": "-",
+      "type": "gnd",
+      "voltage": 0
+    }
+  ],
+  "model": "model.glb",
+  "thumbnail": "thumbnail.png",
+  "symbol": "symbol.svg",
+  "datasheet": null
+}

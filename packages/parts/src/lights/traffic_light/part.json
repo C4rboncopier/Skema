@@ -1,0 +1,41 @@
+{
+  "id": "traffic_light",
+  "name": "Traffic light module",
+  "category": "lights",
+  "fidelity": "behavioural",
+  "properties": {},
+  "description": "A red, a yellow and a green lamp with their resistors on one board. HIGH turns a lamp on.",
+  "limits": [
+    "The resistors are built in, so the lamps never burn out at 5 V."
+  ],
+  "pins": [
+    {
+      "id": "GND",
+      "label": "GND",
+      "type": "gnd",
+      "voltage": 0
+    },
+    {
+      "id": "R",
+      "label": "R",
+      "type": "digital",
+      "voltage": 5
+    },
+    {
+      "id": "Y",
+      "label": "Y",
+      "type": "digital",
+      "voltage": 5
+    },
+    {
+      "id": "G",
+      "label": "G",
+      "type": "digital",
+      "voltage": 5
+    }
+  ],
+  "model": "model.glb",
+  "thumbnail": "thumbnail.png",
+  "symbol": "symbol.svg",
+  "datasheet": null
+}

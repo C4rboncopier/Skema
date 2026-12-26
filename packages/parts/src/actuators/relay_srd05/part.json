@@ -1,0 +1,50 @@
+{
+  "id": "relay_srd05",
+  "name": "Relay 5 V (bare, SRD-05VDC)",
+  "category": "actuators",
+  "fidelity": "behavioural",
+  "properties": {
+    "coil_v": 5,
+    "coil_ohm": 70,
+    "contact_a": 10
+  },
+  "description": "A relay without a board. Its coil needs about 70 mA: switch it with a transistor and put a diode across the coil.",
+  "limits": [
+    "A board pin works the coil here, but on real hardware 70 mA is too much for it: use a transistor.",
+    "The legs are moved by up to 1 mm, so that they fit the holes of a breadboard."
+  ],
+  "pins": [
+    {
+      "id": "COIL1",
+      "label": "Coil",
+      "type": "passive"
+    },
+    {
+      "id": "COIL2",
+      "label": "Coil",
+      "type": "passive"
+    },
+    {
+      "id": "COM",
+      "label": "COM",
+      "type": "passive",
+      "voltage": 250
+    },
+    {
+      "id": "NO",
+      "label": "NO",
+      "type": "passive",
+      "voltage": 250
+    },
+    {
+      "id": "NC",
+      "label": "NC",
+      "type": "passive",
+      "voltage": 250
+    }
+  ],
+  "model": "model.glb",
+  "thumbnail": "thumbnail.png",
+  "symbol": "symbol.svg",
+  "datasheet": null
+}

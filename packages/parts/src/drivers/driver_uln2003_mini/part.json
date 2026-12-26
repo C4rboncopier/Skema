@@ -1,0 +1,169 @@
+{
+  "id": "driver_uln2003_mini",
+  "name": "Stepper driver ULN2003 (blue, small)",
+  "category": "drivers",
+  "fidelity": "behavioural",
+  "properties": {},
+  "description": "The small ULN2003 board with all seven channels. IN1 to IN4 work a 28BYJ stepper on the white socket; E, F and G are free for lamps or relays.",
+  "limits": [
+    "The jumper next to the power pins stays on."
+  ],
+  "connectivity": {
+    "kind": "groups",
+    "groups": [
+      [
+        "VCC",
+        "COM"
+      ],
+      [
+        "O1",
+        "OUTA"
+      ],
+      [
+        "O2",
+        "OUTB"
+      ],
+      [
+        "O3",
+        "OUTC"
+      ],
+      [
+        "O4",
+        "OUTD"
+      ]
+    ]
+  },
+  "sockets": [
+    {
+      "kind": "stepper_5pin",
+      "pins": [
+        "OUTA",
+        "OUTB",
+        "OUTC",
+        "OUTD",
+        "COM"
+      ],
+      "label": "the motor socket"
+    }
+  ],
+  "pins": [
+    {
+      "id": "IN1",
+      "label": "IN1",
+      "type": "digital",
+      "voltage": 5
+    },
+    {
+      "id": "IN2",
+      "label": "IN2",
+      "type": "digital",
+      "voltage": 5
+    },
+    {
+      "id": "IN3",
+      "label": "IN3",
+      "type": "digital",
+      "voltage": 5
+    },
+    {
+      "id": "IN4",
+      "label": "IN4",
+      "type": "digital",
+      "voltage": 5
+    },
+    {
+      "id": "IN5",
+      "label": "IN5",
+      "type": "digital",
+      "voltage": 5
+    },
+    {
+      "id": "IN6",
+      "label": "IN6",
+      "type": "digital",
+      "voltage": 5
+    },
+    {
+      "id": "IN7",
+      "label": "IN7",
+      "type": "digital",
+      "voltage": 5
+    },
+    {
+      "id": "GND",
+      "label": "GND",
+      "type": "gnd",
+      "voltage": 0
+    },
+    {
+      "id": "VCC",
+      "label": "VCC (5-12V)",
+      "type": "power",
+      "voltage": 5
+    },
+    {
+      "id": "OUTA",
+      "label": "A",
+      "type": "passive"
+    },
+    {
+      "id": "OUTB",
+      "label": "B",
+      "type": "passive"
+    },
+    {
+      "id": "OUTC",
+      "label": "C",
+      "type": "passive"
+    },
+    {
+      "id": "OUTD",
+      "label": "D",
+      "type": "passive"
+    },
+    {
+      "id": "COM",
+      "label": "+",
+      "type": "passive"
+    },
+    {
+      "id": "O1",
+      "label": "A",
+      "type": "passive"
+    },
+    {
+      "id": "O2",
+      "label": "B",
+      "type": "passive"
+    },
+    {
+      "id": "O3",
+      "label": "C",
+      "type": "passive"
+    },
+    {
+      "id": "O4",
+      "label": "D",
+      "type": "passive"
+    },
+    {
+      "id": "O5",
+      "label": "E",
+      "type": "passive"
+    },
+    {
+      "id": "O6",
+      "label": "F",
+      "type": "passive"
+    },
+    {
+      "id": "O7",
+      "label": "G",
+      "type": "passive"
+    }
+  ],
+  "model": "model.glb",
+  "thumbnail": "thumbnail.png",
+  "symbol": "symbol.svg",
+  "datasheet": null
+}

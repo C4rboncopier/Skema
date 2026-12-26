@@ -1,0 +1,221 @@
+{
+  "id": "driver_tb6600",
+  "name": "Stepper driver TB6600 (4 A)",
+  "category": "drivers",
+  "fidelity": "behavioural",
+  "properties": {},
+  "description": "The box driver for bigger steppers, 9 V to 42 V. PUL, DIR and ENA each work as a pair of plus and minus, the switches S1 to S3 set the microsteps.",
+  "controls": [
+    {
+      "kind": "switch",
+      "id": "sw1",
+      "label": "S1",
+      "action": {
+        "kind": "script"
+      },
+      "start": true,
+      "spot": {
+        "position": [
+          -0.03975,
+          0.0246,
+          0.0218
+        ],
+        "sizeMm": [
+          2.4,
+          9.0
+        ],
+        "rotationDeg": 0
+      }
+    },
+    {
+      "kind": "switch",
+      "id": "sw2",
+      "label": "S2",
+      "action": {
+        "kind": "script"
+      },
+      "start": true,
+      "spot": {
+        "position": [
+          -0.03721,
+          0.0246,
+          0.0218
+        ],
+        "sizeMm": [
+          2.4,
+          9.0
+        ],
+        "rotationDeg": 0
+      }
+    },
+    {
+      "kind": "switch",
+      "id": "sw3",
+      "label": "S3",
+      "action": {
+        "kind": "script"
+      },
+      "start": false,
+      "spot": {
+        "position": [
+          -0.03467,
+          0.0246,
+          0.0218
+        ],
+        "sizeMm": [
+          2.4,
+          9.0
+        ],
+        "rotationDeg": 0
+      }
+    },
+    {
+      "kind": "switch",
+      "id": "sw4",
+      "label": "S4",
+      "action": {
+        "kind": "script"
+      },
+      "start": true,
+      "spot": {
+        "position": [
+          -0.03213,
+          0.0246,
+          0.0218
+        ],
+        "sizeMm": [
+          2.4,
+          9.0
+        ],
+        "rotationDeg": 0
+      }
+    },
+    {
+      "kind": "switch",
+      "id": "sw5",
+      "label": "S5",
+      "action": {
+        "kind": "script"
+      },
+      "start": true,
+      "spot": {
+        "position": [
+          -0.02959,
+          0.0246,
+          0.0218
+        ],
+        "sizeMm": [
+          2.4,
+          9.0
+        ],
+        "rotationDeg": 0
+      }
+    },
+    {
+      "kind": "switch",
+      "id": "sw6",
+      "label": "S6",
+      "action": {
+        "kind": "script"
+      },
+      "start": false,
+      "spot": {
+        "position": [
+          -0.02705,
+          0.0246,
+          0.0218
+        ],
+        "sizeMm": [
+          2.4,
+          9.0
+        ],
+        "rotationDeg": 0
+      }
+    }
+  ],
+  "limits": [
+    "S4 to S6 set the motor current, which is only shown.",
+    "With nothing on ENA the motor is on, as on the real one."
+  ],
+  "sockets": [
+    {
+      "kind": "stepper_4pin",
+      "pins": [
+        "A_P",
+        "A_N",
+        "B_P",
+        "B_N"
+      ],
+      "label": "the motor terminals"
+    }
+  ],
+  "pins": [
+    {
+      "id": "ENA_N",
+      "label": "ENA-",
+      "type": "passive"
+    },
+    {
+      "id": "ENA_P",
+      "label": "ENA+",
+      "type": "passive"
+    },
+    {
+      "id": "DIR_N",
+      "label": "DIR-",
+      "type": "passive"
+    },
+    {
+      "id": "DIR_P",
+      "label": "DIR+",
+      "type": "passive"
+    },
+    {
+      "id": "PUL_N",
+      "label": "PUL-",
+      "type": "passive"
+    },
+    {
+      "id": "PUL_P",
+      "label": "PUL+",
+      "type": "passive"
+    },
+    {
+      "id": "B_N",
+      "label": "B-",
+      "type": "passive"
+    },
+    {
+      "id": "B_P",
+      "label": "B+",
+      "type": "passive"
+    },
+    {
+      "id": "A_N",
+      "label": "A-",
+      "type": "passive"
+    },
+    {
+      "id": "A_P",
+      "label": "A+",
+      "type": "passive"
+    },
+    {
+      "id": "GND",
+      "label": "GND",
+      "type": "gnd",
+      "voltage": 0
+    },
+    {
+      "id": "VCC",
+      "label": "VCC (9-42V)",
+      "type": "power",
+      "voltage": 24,
+      "input_max_v": 45
+    }
+  ],
+  "model": "model.glb",
+  "thumbnail": "thumbnail.png",
+  "symbol": "symbol.svg",
+  "datasheet": null
+}

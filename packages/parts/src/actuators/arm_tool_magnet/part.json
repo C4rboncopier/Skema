@@ -1,0 +1,51 @@
+{
+  "id": "arm_tool_magnet",
+  "name": "Robot arm magnet tool",
+  "category": "actuators",
+  "fidelity": "behavioural",
+  "properties": {
+    "rated_voltage": 5,
+    "force_n": 25,
+    "current_a": 0.22
+  },
+  "description": "The hand of a closed robot arm: a 5 V holding magnet of 20 mm in a dark housing. It lifts the steel disc while it has power. Switch it with a relay or a transistor.",
+  "mount": {
+    "header": "arm_wrist",
+    "headerPins": [
+      "positive",
+      "negative"
+    ],
+    "at": [
+      0.0,
+      0.062,
+      0.0
+    ],
+    "pinMap": {
+      "positive": "TOOL_PLUS",
+      "negative": "TOOL_MINUS"
+    }
+  },
+  "limits": [
+    "It hangs loosely in the wrist, so it always looks straight down, and it does not swing.",
+    "Of the parts in the scene it lifts only the steel disc."
+  ],
+  "pins": [
+    {
+      "id": "positive",
+      "label": "+",
+      "type": "power",
+      "voltage": 5,
+      "direction": "input"
+    },
+    {
+      "id": "negative",
+      "label": "-",
+      "type": "gnd",
+      "voltage": 0
+    }
+  ],
+  "model": "model.glb",
+  "thumbnail": "thumbnail.png",
+  "symbol": "symbol.svg",
+  "datasheet": null
+}

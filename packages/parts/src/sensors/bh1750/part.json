@@ -1,0 +1,49 @@
+{
+  "id": "bh1750",
+  "name": "Light meter BH1750",
+  "category": "sensors",
+  "fidelity": "behavioural",
+  "properties": {
+    "i2c_address": "0x23"
+  },
+  "description": "Measures brightness in lux over I2C, from moonlight to full sun.",
+  "limits": [
+    "The change of measurement time (MTreg) is simulated; the colour of the light is not."
+  ],
+  "pins": [
+    {
+      "id": "VCC",
+      "label": "VCC",
+      "type": "power",
+      "voltage": 5
+    },
+    {
+      "id": "GND",
+      "label": "GND",
+      "type": "gnd",
+      "voltage": 0
+    },
+    {
+      "id": "SCL",
+      "label": "SCL",
+      "type": "i2c",
+      "voltage": 5
+    },
+    {
+      "id": "SDA",
+      "label": "SDA",
+      "type": "i2c",
+      "voltage": 5
+    },
+    {
+      "id": "ADDR",
+      "label": "ADDR",
+      "type": "digital",
+      "voltage": 5
+    }
+  ],
+  "model": "model.glb",
+  "thumbnail": "thumbnail.png",
+  "symbol": "symbol.svg",
+  "datasheet": null
+}

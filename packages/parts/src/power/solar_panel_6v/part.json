@@ -1,0 +1,32 @@
+{
+  "id": "solar_panel_6v",
+  "name": "Solar panel 6 V 1 W",
+  "category": "power",
+  "fidelity": "behavioural",
+  "properties": {
+    "v_nominal": 6,
+    "full_sun_lux": 50000
+  },
+  "description": "Turns light into power: 6 V in full sun, less in the shade and nothing in the dark.",
+  "limits": [
+    "Its voltage follows the light of the room at its place. How much current it can give is not simulated."
+  ],
+  "pins": [
+    {
+      "id": "positive",
+      "label": "+ (red)",
+      "type": "power",
+      "voltage": 6
+    },
+    {
+      "id": "negative",
+      "label": "- (black)",
+      "type": "gnd",
+      "voltage": 0
+    }
+  ],
+  "model": "model.glb",
+  "thumbnail": "thumbnail.png",
+  "symbol": "symbol.svg",
+  "datasheet": null
+}

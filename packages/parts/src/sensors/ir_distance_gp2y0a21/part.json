@@ -1,0 +1,52 @@
+{
+  "id": "ir_distance_gp2y0a21",
+  "name": "IR distance sensor GP2Y0A21",
+  "category": "sensors",
+  "fidelity": "behavioural",
+  "controls": [
+    {
+      "kind": "slider",
+      "id": "distance",
+      "label": "Hand in front (0 = none)",
+      "min": 0,
+      "max": 80,
+      "step": 1,
+      "start": 0,
+      "springBack": false,
+      "action": {
+        "kind": "script"
+      },
+      "unit": "cm"
+    }
+  ],
+  "pins": [
+    {
+      "id": "VO",
+      "label": "Vo (yellow)",
+      "type": "analog",
+      "voltage": 5
+    },
+    {
+      "id": "GND",
+      "label": "GND (black)",
+      "type": "gnd",
+      "voltage": 0
+    },
+    {
+      "id": "VCC",
+      "label": "Vcc (red)",
+      "type": "power",
+      "voltage": 5
+    }
+  ],
+  "model": "model.glb",
+  "thumbnail": "thumbnail.png",
+  "symbol": "symbol.svg",
+  "datasheet": null,
+  "properties": {},
+  "description": "Measures 10 cm to 80 cm as a voltage: 2.3 V when near and 0.4 V when far.",
+  "limits": [
+    "Below 7 cm the voltage falls again, as on the real one, so near looks like far.",
+    "Its slider holds something in front of it; at 0 it looks at the room."
+  ]
+}

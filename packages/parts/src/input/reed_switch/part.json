@@ -1,0 +1,52 @@
+{
+  "id": "reed_switch",
+  "name": "Reed switch",
+  "category": "input",
+  "fidelity": "behavioural",
+  "properties": {
+    "closes_at_mt": 2
+  },
+  "description": "Two contacts in a glass tube that close when a magnet comes near, for doors and windows.",
+  "controls": [
+    {
+      "kind": "switch",
+      "id": "magnet",
+      "label": "Magnet near it",
+      "action": {
+        "kind": "script"
+      },
+      "start": false,
+      "spot": {
+        "position": [
+          0.0,
+          0.0031,
+          0.0
+        ],
+        "sizeMm": [
+          14,
+          14
+        ],
+        "rotationDeg": 0
+      }
+    }
+  ],
+  "limits": [
+    "It closes with its Magnet control, or in a magnetic field of the room above the set level."
+  ],
+  "pins": [
+    {
+      "id": "1",
+      "label": "1",
+      "type": "passive"
+    },
+    {
+      "id": "2",
+      "label": "2",
+      "type": "passive"
+    }
+  ],
+  "model": "model.glb",
+  "thumbnail": "thumbnail.png",
+  "symbol": "symbol.svg",
+  "datasheet": null
+}

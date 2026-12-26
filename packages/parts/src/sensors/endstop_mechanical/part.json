@@ -1,0 +1,57 @@
+{
+  "id": "endstop_mechanical",
+  "name": "Mechanical end stop",
+  "category": "sensors",
+  "fidelity": "behavioural",
+  "properties": {},
+  "description": "A click switch on a board, for the end of a slide or the zero of a robot joint: OUT is HIGH, and LOW while pressed.",
+  "controls": [
+    {
+      "kind": "button",
+      "id": "lever",
+      "label": "Press the lever",
+      "action": {
+        "kind": "script"
+      },
+      "spot": {
+        "position": [
+          0.0026,
+          0.0171,
+          -0.001
+        ],
+        "sizeMm": [
+          13,
+          8
+        ],
+        "rotationDeg": 0
+      }
+    }
+  ],
+  "limits": [
+    "Press its lever by hand. Moving parts of the scene do not press it."
+  ],
+  "pins": [
+    {
+      "id": "VCC",
+      "label": "VCC",
+      "type": "power",
+      "voltage": 5
+    },
+    {
+      "id": "GND",
+      "label": "GND",
+      "type": "gnd",
+      "voltage": 0
+    },
+    {
+      "id": "OUT",
+      "label": "OUT",
+      "type": "digital",
+      "voltage": 5
+    }
+  ],
+  "model": "model.glb",
+  "thumbnail": "thumbnail.png",
+  "symbol": "symbol.svg",
+  "datasheet": null
+}

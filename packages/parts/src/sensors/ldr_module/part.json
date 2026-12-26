@@ -1,0 +1,43 @@
+{
+  "id": "ldr_module",
+  "name": "Light sensor module (LDR)",
+  "category": "sensors",
+  "fidelity": "behavioural",
+  "description": "Measures light. `AO` rises with more light, and `DO` switches at the level its screw sets.",
+  "limits": [
+    "The numbers are typical ones. A real sensor needs calibration."
+  ],
+  "properties": {
+    "threshold": 0.5
+  },
+  "pins": [
+    {
+      "id": "VCC",
+      "label": "VCC",
+      "type": "power",
+      "voltage": 5
+    },
+    {
+      "id": "GND",
+      "label": "GND",
+      "type": "gnd",
+      "voltage": 0
+    },
+    {
+      "id": "DO",
+      "label": "DO",
+      "type": "digital",
+      "voltage": 5
+    },
+    {
+      "id": "AO",
+      "label": "AO",
+      "type": "analog",
+      "voltage": 5
+    }
+  ],
+  "model": "model.glb",
+  "thumbnail": "thumbnail.png",
+  "symbol": "symbol.svg",
+  "datasheet": null
+}

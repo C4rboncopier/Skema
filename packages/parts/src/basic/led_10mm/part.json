@@ -1,0 +1,31 @@
+{
+  "id": "led_10mm",
+  "name": "LED 10mm",
+  "category": "basic",
+  "fidelity": "logic-level",
+  "properties": {
+    "color": "red",
+    "forward_voltage": 2.0,
+    "max_current_ma": 20
+  },
+  "description": "A light in six colours, 10mm wide. Always use a resistor with it.",
+  "limits": [
+    "Too much current burns it out."
+  ],
+  "pins": [
+    {
+      "id": "anode",
+      "label": "A (+)",
+      "type": "passive"
+    },
+    {
+      "id": "cathode",
+      "label": "K (-)",
+      "type": "passive"
+    }
+  ],
+  "model": "model.glb",
+  "thumbnail": "thumbnail.png",
+  "symbol": "symbol.svg",
+  "datasheet": null
+}

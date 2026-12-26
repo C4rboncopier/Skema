@@ -1,0 +1,31 @@
+{
+  "id": "diode_1n5819",
+  "name": "Schottky diode 1N5819",
+  "category": "basic",
+  "fidelity": "logic-level",
+  "properties": {
+    "model": "1N5819",
+    "forward_voltage": 0.3,
+    "max_current_a": 1.0
+  },
+  "description": "Lets current through one way and loses only 0.3 V, good for protecting a supply.",
+  "limits": [
+    "It conducts or blocks; its reverse leakage is not simulated."
+  ],
+  "pins": [
+    {
+      "id": "anode",
+      "label": "A",
+      "type": "passive"
+    },
+    {
+      "id": "cathode",
+      "label": "K",
+      "type": "passive"
+    }
+  ],
+  "model": "model.glb",
+  "thumbnail": "thumbnail.png",
+  "symbol": "symbol.svg",
+  "datasheet": null
+}

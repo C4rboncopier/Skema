@@ -1,0 +1,52 @@
+{
+  "id": "tilt_sw520d",
+  "name": "Tilt switch SW-520D",
+  "category": "input",
+  "fidelity": "behavioural",
+  "properties": {
+    "tilt_deg": 45
+  },
+  "description": "Two balls in a can: its pins are joined while it stands upright and open when it tips over.",
+  "controls": [
+    {
+      "kind": "switch",
+      "id": "tilted",
+      "label": "Tipped over",
+      "action": {
+        "kind": "script"
+      },
+      "start": false,
+      "spot": {
+        "position": [
+          0.0,
+          0.0126,
+          0.0
+        ],
+        "sizeMm": [
+          6,
+          6
+        ],
+        "rotationDeg": 0
+      }
+    }
+  ],
+  "limits": [
+    "Tip it with its switch, or turn the part itself. The balls do not rattle."
+  ],
+  "pins": [
+    {
+      "id": "1",
+      "label": "1",
+      "type": "passive"
+    },
+    {
+      "id": "2",
+      "label": "2",
+      "type": "passive"
+    }
+  ],
+  "model": "model.glb",
+  "thumbnail": "thumbnail.png",
+  "symbol": "symbol.svg",
+  "datasheet": null
+}

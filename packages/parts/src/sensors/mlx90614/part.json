@@ -1,0 +1,59 @@
+{
+  "id": "mlx90614",
+  "name": "Infrared thermometer MLX90614",
+  "category": "sensors",
+  "fidelity": "behavioural",
+  "properties": {
+    "i2c_address": "0x5A"
+  },
+  "description": "Measures the heat of a thing without touching it, from -70 °C to 380 °C, and the air around it, over I2C.",
+  "controls": [
+    {
+      "kind": "slider",
+      "id": "hotter",
+      "label": "Object hotter than the room",
+      "min": -50,
+      "max": 350,
+      "step": 0.5,
+      "start": 0,
+      "springBack": false,
+      "action": {
+        "kind": "script"
+      },
+      "unit": "°C"
+    }
+  ],
+  "limits": [
+    "What it looks at has the heat of the room; its slider makes it hotter or colder."
+  ],
+  "pins": [
+    {
+      "id": "VCC",
+      "label": "VCC",
+      "type": "power",
+      "voltage": 5
+    },
+    {
+      "id": "GND",
+      "label": "GND",
+      "type": "gnd",
+      "voltage": 0
+    },
+    {
+      "id": "SCL",
+      "label": "SCL",
+      "type": "i2c",
+      "voltage": 5
+    },
+    {
+      "id": "SDA",
+      "label": "SDA",
+      "type": "i2c",
+      "voltage": 5
+    }
+  ],
+  "model": "model.glb",
+  "thumbnail": "thumbnail.png",
+  "symbol": "symbol.svg",
+  "datasheet": null
+}

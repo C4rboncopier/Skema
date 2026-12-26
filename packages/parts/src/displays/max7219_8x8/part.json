@@ -1,0 +1,80 @@
+{
+  "id": "max7219_8x8",
+  "name": "LED matrix 8x8 with MAX7219",
+  "category": "displays",
+  "fidelity": "behavioural",
+  "properties": {
+    "color": "red"
+  },
+  "description": "64 red dots driven over three wires. Join DOUT of one to DIN of the next for a longer sign.",
+  "limits": [
+    "The decoder for digits (BCD) is simulated too. Brightness has 16 steps."
+  ],
+  "pins": [
+    {
+      "id": "VCC",
+      "label": "VCC",
+      "type": "power",
+      "voltage": 5
+    },
+    {
+      "id": "GND",
+      "label": "GND",
+      "type": "gnd",
+      "voltage": 0
+    },
+    {
+      "id": "DIN",
+      "label": "DIN",
+      "type": "digital",
+      "voltage": 5
+    },
+    {
+      "id": "CS",
+      "label": "CS",
+      "type": "digital",
+      "voltage": 5
+    },
+    {
+      "id": "CLK",
+      "label": "CLK",
+      "type": "digital",
+      "voltage": 5
+    },
+    {
+      "id": "DOUT",
+      "label": "DOUT",
+      "type": "digital",
+      "voltage": 5
+    },
+    {
+      "id": "CS_OUT",
+      "label": "CS out",
+      "type": "digital",
+      "voltage": 5
+    },
+    {
+      "id": "CLK_OUT",
+      "label": "CLK out",
+      "type": "digital",
+      "voltage": 5
+    }
+  ],
+  "connectivity": {
+    "kind": "groups",
+    "groups": [
+      [
+        "CS",
+        "CS_OUT"
+      ],
+      [
+        "CLK",
+        "CLK_OUT"
+      ]
+    ]
+  },
+  "model": "model.glb",
+  "thumbnail": "thumbnail.png",
+  "symbol": "symbol.svg",
+  "datasheet": null
+}

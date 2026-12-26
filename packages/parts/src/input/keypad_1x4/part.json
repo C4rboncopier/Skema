@@ -1,0 +1,65 @@
+{
+  "id": "keypad_1x4",
+  "name": "Keypad 1x4 membrane",
+  "category": "input",
+  "fidelity": "logic-level",
+  "properties": {
+    "layout": [
+      [
+        "1",
+        "2",
+        "3",
+        "4"
+      ]
+    ],
+    "rows": [
+      "COM"
+    ],
+    "cols": [
+      "K1",
+      "K2",
+      "K3",
+      "K4"
+    ]
+  },
+  "description": "Four flat keys in a row: each joins its own pin to COM while you press it.",
+  "limits": [
+    "Click its keys while it runs. Two keys at once join both pins."
+  ],
+  "pins": [
+    {
+      "id": "COM",
+      "label": "COM",
+      "type": "digital",
+      "voltage": 5
+    },
+    {
+      "id": "K1",
+      "label": "K1",
+      "type": "digital",
+      "voltage": 5
+    },
+    {
+      "id": "K2",
+      "label": "K2",
+      "type": "digital",
+      "voltage": 5
+    },
+    {
+      "id": "K3",
+      "label": "K3",
+      "type": "digital",
+      "voltage": 5
+    },
+    {
+      "id": "K4",
+      "label": "K4",
+      "type": "digital",
+      "voltage": 5
+    }
+  ],
+  "model": "model.glb",
+  "thumbnail": "thumbnail.png",
+  "symbol": "symbol.svg",
+  "datasheet": null
+}

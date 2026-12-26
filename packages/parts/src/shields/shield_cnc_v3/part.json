@@ -1,0 +1,473 @@
+{
+  "id": "shield_cnc_v3",
+  "name": "CNC shield V3 (4 stepper drivers)",
+  "category": "shields",
+  "fidelity": "behavioural",
+  "properties": {
+    "microsteps": "1",
+    "current_limit_a": 1.0
+  },
+  "description": "Four stepper motors from an Uno or Mega. Step, direction and enable pins are already joined to the board.",
+  "info": {
+    "function": "Four stepper motors from an Uno or Mega, with four A4988 drivers in the sockets. The board of small CNC machines and robot arms.",
+    "package": "Arduino Uno / Mega shield",
+    "notes": [
+      "Plugs onto the headers of the board; the motor plugs go on the four rows of pins next to the drivers.",
+      "Step: X D2, Y D3, Z D4, A D12. Direction: X D5, Y D6, Z D7, A D13.",
+      "D8 LOW switches all four drivers on.",
+      "End stops: X D9, Y D10, Z D11, each next to a ground pin.",
+      "Motor supply on the blue terminal, 12 V to 36 V; its ground is the board ground."
+    ]
+  },
+  "mount": {
+    "header": "arduino_r3",
+    "voltage": 5,
+    "headerPins": [
+      "SCL",
+      "SDA",
+      "AREF",
+      "GND_3",
+      "D13",
+      "D12",
+      "D11",
+      "D10",
+      "D9",
+      "D8",
+      "D7",
+      "D6",
+      "D5",
+      "D4",
+      "D3",
+      "D2",
+      "D1",
+      "D0",
+      "NC",
+      "IOREF",
+      "RESET",
+      "3V3",
+      "5V",
+      "GND_1",
+      "GND_2",
+      "VIN",
+      "A0",
+      "A1",
+      "A2",
+      "A3",
+      "A4",
+      "A5",
+      "END_X",
+      "END_X_G",
+      "END_Y",
+      "END_Y_G",
+      "END_Z",
+      "END_Z_G",
+      "VMOT_GND"
+    ],
+    "pinMap": {
+      "END_X": "D9",
+      "END_X_G": "GND_1",
+      "END_Y": "D10",
+      "END_Y_G": "GND_1",
+      "END_Z": "D11",
+      "END_Z_G": "GND_1",
+      "VMOT_GND": "GND_1"
+    },
+    "passThrough": true,
+    "uses": {
+      "D2": "X step",
+      "D3": "Y step",
+      "D4": "Z step",
+      "D5": "X direction",
+      "D6": "Y direction",
+      "D7": "Z direction",
+      "D8": "enable",
+      "D9": "X end stop",
+      "D10": "Y end stop",
+      "D11": "Z end stop",
+      "D12": "A step",
+      "D13": "A direction"
+    }
+  },
+  "limits": [
+    "The A axis has the jumpers for D12 and D13 on.",
+    "The microstep jumpers are one setting for all four drivers.",
+    "The pins for spindle and coolant are used through the sockets of the shield."
+  ],
+  "sockets": [
+    {
+      "kind": "stepper_4pin",
+      "pins": [
+        "X_A1",
+        "X_A2",
+        "X_B1",
+        "X_B2"
+      ],
+      "label": "axis X"
+    },
+    {
+      "kind": "stepper_4pin",
+      "pins": [
+        "Y_A1",
+        "Y_A2",
+        "Y_B1",
+        "Y_B2"
+      ],
+      "label": "axis Y"
+    },
+    {
+      "kind": "stepper_4pin",
+      "pins": [
+        "Z_A1",
+        "Z_A2",
+        "Z_B1",
+        "Z_B2"
+      ],
+      "label": "axis Z"
+    },
+    {
+      "kind": "stepper_4pin",
+      "pins": [
+        "A_A1",
+        "A_A2",
+        "A_B1",
+        "A_B2"
+      ],
+      "label": "axis A"
+    }
+  ],
+  "pins": [
+    {
+      "id": "SCL",
+      "label": "SCL",
+      "type": "i2c",
+      "voltage": 5
+    },
+    {
+      "id": "SDA",
+      "label": "SDA",
+      "type": "i2c",
+      "voltage": 5
+    },
+    {
+      "id": "AREF",
+      "label": "AREF",
+      "type": "analog",
+      "voltage": 5
+    },
+    {
+      "id": "GND_3",
+      "label": "GND",
+      "type": "passive",
+      "voltage": 0,
+      "direction": "ground"
+    },
+    {
+      "id": "D13",
+      "label": "13",
+      "type": "digital",
+      "voltage": 5
+    },
+    {
+      "id": "D12",
+      "label": "12",
+      "type": "digital",
+      "voltage": 5
+    },
+    {
+      "id": "D11",
+      "label": "~11",
+      "type": "digital",
+      "voltage": 5
+    },
+    {
+      "id": "D10",
+      "label": "~10",
+      "type": "digital",
+      "voltage": 5
+    },
+    {
+      "id": "D9",
+      "label": "~9",
+      "type": "digital",
+      "voltage": 5
+    },
+    {
+      "id": "D8",
+      "label": "8",
+      "type": "digital",
+      "voltage": 5
+    },
+    {
+      "id": "D7",
+      "label": "7",
+      "type": "digital",
+      "voltage": 5
+    },
+    {
+      "id": "D6",
+      "label": "~6",
+      "type": "digital",
+      "voltage": 5
+    },
+    {
+      "id": "D5",
+      "label": "~5",
+      "type": "digital",
+      "voltage": 5
+    },
+    {
+      "id": "D4",
+      "label": "4",
+      "type": "digital",
+      "voltage": 5
+    },
+    {
+      "id": "D3",
+      "label": "~3",
+      "type": "digital",
+      "voltage": 5
+    },
+    {
+      "id": "D2",
+      "label": "2",
+      "type": "digital",
+      "voltage": 5
+    },
+    {
+      "id": "D1",
+      "label": "TX 1",
+      "type": "digital",
+      "voltage": 5
+    },
+    {
+      "id": "D0",
+      "label": "RX 0",
+      "type": "digital",
+      "voltage": 5
+    },
+    {
+      "id": "NC",
+      "label": "NC",
+      "type": "nc",
+      "voltage": 0
+    },
+    {
+      "id": "IOREF",
+      "label": "IOREF",
+      "type": "power",
+      "voltage": 5,
+      "direction": "input"
+    },
+    {
+      "id": "RESET",
+      "label": "RESET",
+      "type": "digital",
+      "voltage": 5
+    },
+    {
+      "id": "3V3",
+      "label": "3V3",
+      "type": "power",
+      "voltage": 3.3,
+      "direction": "input"
+    },
+    {
+      "id": "5V",
+      "label": "5V",
+      "type": "power",
+      "voltage": 5,
+      "direction": "input"
+    },
+    {
+      "id": "GND_1",
+      "label": "GND",
+      "type": "passive",
+      "voltage": 0,
+      "direction": "ground"
+    },
+    {
+      "id": "GND_2",
+      "label": "GND",
+      "type": "passive",
+      "voltage": 0,
+      "direction": "ground"
+    },
+    {
+      "id": "VIN",
+      "label": "VIN",
+      "type": "power",
+      "voltage": 9,
+      "direction": "input"
+    },
+    {
+      "id": "A0",
+      "label": "A0",
+      "type": "analog",
+      "voltage": 5
+    },
+    {
+      "id": "A1",
+      "label": "A1",
+      "type": "analog",
+      "voltage": 5
+    },
+    {
+      "id": "A2",
+      "label": "A2",
+      "type": "analog",
+      "voltage": 5
+    },
+    {
+      "id": "A3",
+      "label": "A3",
+      "type": "analog",
+      "voltage": 5
+    },
+    {
+      "id": "A4",
+      "label": "A4",
+      "type": "analog",
+      "voltage": 5
+    },
+    {
+      "id": "A5",
+      "label": "A5",
+      "type": "analog",
+      "voltage": 5
+    },
+    {
+      "id": "X_B2",
+      "label": "X 2B",
+      "type": "passive"
+    },
+    {
+      "id": "X_B1",
+      "label": "X 2A",
+      "type": "passive"
+    },
+    {
+      "id": "X_A1",
+      "label": "X 1A",
+      "type": "passive"
+    },
+    {
+      "id": "X_A2",
+      "label": "X 1B",
+      "type": "passive"
+    },
+    {
+      "id": "Y_B2",
+      "label": "Y 2B",
+      "type": "passive"
+    },
+    {
+      "id": "Y_B1",
+      "label": "Y 2A",
+      "type": "passive"
+    },
+    {
+      "id": "Y_A1",
+      "label": "Y 1A",
+      "type": "passive"
+    },
+    {
+      "id": "Y_A2",
+      "label": "Y 1B",
+      "type": "passive"
+    },
+    {
+      "id": "Z_B2",
+      "label": "Z 2B",
+      "type": "passive"
+    },
+    {
+      "id": "Z_B1",
+      "label": "Z 2A",
+      "type": "passive"
+    },
+    {
+      "id": "Z_A1",
+      "label": "Z 1A",
+      "type": "passive"
+    },
+    {
+      "id": "Z_A2",
+      "label": "Z 1B",
+      "type": "passive"
+    },
+    {
+      "id": "A_B2",
+      "label": "A 2B",
+      "type": "passive"
+    },
+    {
+      "id": "A_B1",
+      "label": "A 2A",
+      "type": "passive"
+    },
+    {
+      "id": "A_A1",
+      "label": "A 1A",
+      "type": "passive"
+    },
+    {
+      "id": "A_A2",
+      "label": "A 1B",
+      "type": "passive"
+    },
+    {
+      "id": "END_X",
+      "label": "X stop",
+      "type": "passive"
+    },
+    {
+      "id": "END_X_G",
+      "label": "GND",
+      "type": "passive",
+      "voltage": 0,
+      "direction": "ground"
+    },
+    {
+      "id": "END_Y",
+      "label": "Y stop",
+      "type": "passive"
+    },
+    {
+      "id": "END_Y_G",
+      "label": "GND",
+      "type": "passive",
+      "voltage": 0,
+      "direction": "ground"
+    },
+    {
+      "id": "END_Z",
+      "label": "Z stop",
+      "type": "passive"
+    },
+    {
+      "id": "END_Z_G",
+      "label": "GND",
+      "type": "passive",
+      "voltage": 0,
+      "direction": "ground"
+    },
+    {
+      "id": "VMOT",
+      "label": "+ (12-36V)",
+      "type": "terminal",
+      "voltage": 12,
+      "input_max_v": 35
+    },
+    {
+      "id": "VMOT_GND",
+      "label": "-",
+      "type": "terminal",
+      "voltage": 0,
+      "direction": "ground"
+    }
+  ],
+  "model": "model.glb",
+  "thumbnail": "thumbnail.png",
+  "symbol": "symbol.svg",
+  "datasheet": null
+}

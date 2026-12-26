@@ -1,0 +1,293 @@
+{
+  "id": "esp32_s3_devkitc",
+  "name": "ESP32-S3 DevKitC",
+  "category": "boards",
+  "fidelity": "behavioural",
+  "properties": {
+    "mcu": "esp32s3",
+    "family": "esp32",
+    "logic_v": 3.3,
+    "flash_mb": 8,
+    "wifi": true,
+    "bluetooth": true,
+    "builtin_led": "GPIO48",
+    "usb_out_pins": [
+      "5V"
+    ]
+  },
+  "description": "The newer ESP32 with two USB ports, 36 pins to use and a colour LED on GPIO48.",
+  "limits": [
+    "It runs your sketch with the ESP functions of Skema, not the chip itself: code that writes to its registers does not compile.",
+    "Bluetooth and the second core are not simulated. Wire uses GPIO8 (SDA) and GPIO9 (SCL)."
+  ],
+  "pins": [
+    {
+      "id": "3V3_1",
+      "label": "3V3",
+      "type": "power",
+      "voltage": 3.3
+    },
+    {
+      "id": "3V3_2",
+      "label": "3V3",
+      "type": "power",
+      "voltage": 3.3
+    },
+    {
+      "id": "RST",
+      "label": "RST",
+      "type": "digital",
+      "voltage": 3.3
+    },
+    {
+      "id": "GPIO4",
+      "label": "GPIO4",
+      "type": "digital",
+      "voltage": 3.3
+    },
+    {
+      "id": "GPIO5",
+      "label": "GPIO5",
+      "type": "digital",
+      "voltage": 3.3
+    },
+    {
+      "id": "GPIO6",
+      "label": "GPIO6",
+      "type": "digital",
+      "voltage": 3.3
+    },
+    {
+      "id": "GPIO7",
+      "label": "GPIO7",
+      "type": "digital",
+      "voltage": 3.3
+    },
+    {
+      "id": "GPIO15",
+      "label": "GPIO15",
+      "type": "digital",
+      "voltage": 3.3
+    },
+    {
+      "id": "GPIO16",
+      "label": "GPIO16",
+      "type": "digital",
+      "voltage": 3.3
+    },
+    {
+      "id": "GPIO17",
+      "label": "GPIO17",
+      "type": "digital",
+      "voltage": 3.3
+    },
+    {
+      "id": "GPIO18",
+      "label": "GPIO18",
+      "type": "digital",
+      "voltage": 3.3
+    },
+    {
+      "id": "GPIO8",
+      "label": "GPIO8",
+      "type": "digital",
+      "voltage": 3.3
+    },
+    {
+      "id": "GPIO3",
+      "label": "GPIO3",
+      "type": "digital",
+      "voltage": 3.3
+    },
+    {
+      "id": "GPIO46",
+      "label": "GPIO46",
+      "type": "digital",
+      "voltage": 3.3
+    },
+    {
+      "id": "GPIO9",
+      "label": "GPIO9",
+      "type": "digital",
+      "voltage": 3.3
+    },
+    {
+      "id": "GPIO10",
+      "label": "GPIO10",
+      "type": "digital",
+      "voltage": 3.3
+    },
+    {
+      "id": "GPIO11",
+      "label": "GPIO11",
+      "type": "digital",
+      "voltage": 3.3
+    },
+    {
+      "id": "GPIO12",
+      "label": "GPIO12",
+      "type": "digital",
+      "voltage": 3.3
+    },
+    {
+      "id": "GPIO13",
+      "label": "GPIO13",
+      "type": "digital",
+      "voltage": 3.3
+    },
+    {
+      "id": "GPIO14",
+      "label": "GPIO14",
+      "type": "digital",
+      "voltage": 3.3
+    },
+    {
+      "id": "5V",
+      "label": "5V",
+      "type": "power",
+      "voltage": 5
+    },
+    {
+      "id": "GND_1",
+      "label": "GND",
+      "type": "gnd",
+      "voltage": 0
+    },
+    {
+      "id": "GND_2",
+      "label": "GND",
+      "type": "gnd",
+      "voltage": 0
+    },
+    {
+      "id": "TX",
+      "label": "TX",
+      "type": "digital",
+      "voltage": 3.3
+    },
+    {
+      "id": "RX",
+      "label": "RX",
+      "type": "digital",
+      "voltage": 3.3
+    },
+    {
+      "id": "GPIO1",
+      "label": "GPIO1",
+      "type": "digital",
+      "voltage": 3.3
+    },
+    {
+      "id": "GPIO2",
+      "label": "GPIO2",
+      "type": "digital",
+      "voltage": 3.3
+    },
+    {
+      "id": "GPIO42",
+      "label": "GPIO42",
+      "type": "digital",
+      "voltage": 3.3
+    },
+    {
+      "id": "GPIO41",
+      "label": "GPIO41",
+      "type": "digital",
+      "voltage": 3.3
+    },
+    {
+      "id": "GPIO40",
+      "label": "GPIO40",
+      "type": "digital",
+      "voltage": 3.3
+    },
+    {
+      "id": "GPIO39",
+      "label": "GPIO39",
+      "type": "digital",
+      "voltage": 3.3
+    },
+    {
+      "id": "GPIO38",
+      "label": "GPIO38",
+      "type": "digital",
+      "voltage": 3.3
+    },
+    {
+      "id": "GPIO37",
+      "label": "GPIO37",
+      "type": "digital",
+      "voltage": 3.3
+    },
+    {
+      "id": "GPIO36",
+      "label": "GPIO36",
+      "type": "digital",
+      "voltage": 3.3
+    },
+    {
+      "id": "GPIO35",
+      "label": "GPIO35",
+      "type": "digital",
+      "voltage": 3.3
+    },
+    {
+      "id": "GPIO0",
+      "label": "GPIO0",
+      "type": "digital",
+      "voltage": 3.3
+    },
+    {
+      "id": "GPIO45",
+      "label": "GPIO45",
+      "type": "digital",
+      "voltage": 3.3
+    },
+    {
+      "id": "GPIO48",
+      "label": "GPIO48",
+      "type": "digital",
+      "voltage": 3.3
+    },
+    {
+      "id": "GPIO47",
+      "label": "GPIO47",
+      "type": "digital",
+      "voltage": 3.3
+    },
+    {
+      "id": "GPIO21",
+      "label": "GPIO21",
+      "type": "digital",
+      "voltage": 3.3
+    },
+    {
+      "id": "GPIO20",
+      "label": "GPIO20",
+      "type": "digital",
+      "voltage": 3.3
+    },
+    {
+      "id": "GPIO19",
+      "label": "GPIO19",
+      "type": "digital",
+      "voltage": 3.3
+    },
+    {
+      "id": "GND_3",
+      "label": "GND",
+      "type": "gnd",
+      "voltage": 0
+    },
+    {
+      "id": "GND_4",
+      "label": "GND",
+      "type": "gnd",
+      "voltage": 0
+    }
+  ],
+  "model": "model.glb",
+  "thumbnail": "thumbnail.png",
+  "symbol": "symbol.svg",
+  "datasheet": null
+}

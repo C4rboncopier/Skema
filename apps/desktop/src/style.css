@@ -1,0 +1,213 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@source '../../../packages/scene/src';
+
+/* Hanken Grotesk, SIL Open Font License 1.1 (public/fonts/HankenGrotesk-OFL.txt). */
+@font-face {
+  font-family: 'Hanken Grotesk';
+  src: url('/fonts/HankenGrotesk-wght.ttf') format('truetype');
+  font-weight: 100 900;
+  font-display: block;
+}
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: 'Hanken Grotesk', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-heading: var(--font-sans);
+  --font-mono:
+    'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Values and rules: DESIGN.md */
+  --color-skema-app: var(--skema-bg-app);
+  --color-skema-panel: var(--skema-bg-panel);
+  --color-skema-subtle: var(--skema-bg-subtle);
+  --color-skema-viewport: var(--skema-bg-viewport);
+  --color-skema-inverse: var(--skema-bg-inverse);
+  --color-skema-border: var(--skema-border-default);
+  --color-skema-border-strong: var(--skema-border-strong);
+  --color-skema-text: var(--skema-text-primary);
+  --color-skema-muted: var(--skema-text-muted);
+  --color-on-ink: var(--skema-text-inverse);
+  --color-brand: var(--skema-brand-primary);
+  --color-brand-subtle: var(--skema-brand-subtle);
+  --color-status-run: var(--skema-status-run);
+  --color-status-run-subtle: var(--skema-status-run-subtle);
+  --color-status-warn: var(--skema-status-warn);
+  --color-status-error: var(--skema-status-error);
+  --color-status-info: var(--skema-status-info);
+  --color-signal-power: var(--signal-power);
+  --color-signal-ground: var(--signal-ground);
+  --color-signal-output: var(--signal-output);
+  --color-signal-input: var(--signal-input);
+  --color-signal-bus: var(--signal-bus);
+  --color-signal-network: var(--signal-network);
+
+  /* shadcn-vue tokens */
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+
+  --shadow-float: var(--skema-shadow);
+
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 16px;
+}
+
+:root {
+  color-scheme: light;
+  --radius: 0.5rem;
+  /* Selection in the 3D and 2D views: at least 3:1 on both backgrounds. */
+  --skema-selection: #2f7fee;
+
+  --skema-shadow: 0 4px 14px -4px rgb(10 14 40 / 0.25);
+  --skema-bg-app: #f4f5f8;
+  --skema-bg-panel: #ffffff;
+  --skema-bg-subtle: #eceef4;
+  --skema-bg-viewport: #f4f5f8;
+  --skema-bg-inverse: #171a26;
+  --skema-border-default: #dde0ea;
+  --skema-border-strong: #7a8197;
+  --skema-grid-major: #c9cedb;
+  --skema-text-primary: #171a26;
+  --skema-text-muted: #5a6075;
+  --skema-text-inverse: #ffffff;
+  --skema-brand-primary: #171a26;
+  --skema-brand-subtle: #eceef4;
+  --skema-status-run: #0a6b48;
+  --skema-status-run-subtle: #e0f3ea;
+  --skema-status-warn: #8f4a00;
+  --skema-status-error: #c4262c;
+  --skema-status-info: #1259c7;
+  --ring: #1767e0;
+
+  --signal-power: #de2f35;
+  --signal-ground: #5a6075;
+  --signal-output: #c77400;
+  --signal-input: #008f8f;
+  --signal-bus: #7c3aed;
+  --signal-network: #1767e0;
+  /* The same for words */
+  --signal-power-text: #c4262c;
+  --signal-ground-text: #5a6075;
+  --signal-output-text: #8f4a00;
+  --signal-input-text: #007272;
+  --signal-bus-text: #6d2fd6;
+  --signal-network-text: #1259c7;
+
+  /* shadcn-vue names for the same values */
+  --background: var(--skema-bg-app);
+  --foreground: var(--skema-text-primary);
+  --card: var(--skema-bg-panel);
+  --card-foreground: var(--skema-text-primary);
+  --popover: var(--skema-bg-panel);
+  --popover-foreground: var(--skema-text-primary);
+  --primary: var(--skema-brand-primary);
+  --primary-foreground: var(--skema-text-inverse);
+  --secondary: var(--skema-bg-subtle);
+  --secondary-foreground: var(--skema-text-primary);
+  --muted: var(--skema-bg-subtle);
+  --muted-foreground: var(--skema-text-muted);
+  --accent: var(--skema-bg-subtle);
+  --accent-foreground: var(--skema-text-primary);
+  --destructive: var(--skema-status-error);
+  --border: var(--skema-border-default);
+  --input: var(--skema-border-strong);
+}
+
+.dark {
+  color-scheme: dark;
+
+  --skema-shadow: 0 4px 14px -4px rgb(10 14 40 / 0.5);
+  --skema-bg-app: #14161f;
+  --skema-bg-panel: #1c1f2b;
+  --skema-bg-subtle: #292d3c;
+  --skema-bg-viewport: #14161f;
+  --skema-bg-inverse: #f1f2f7;
+  --skema-border-default: #303548;
+  --skema-border-strong: #737a91;
+  --skema-grid-major: #3b4158;
+  --skema-text-primary: #f1f2f7;
+  --skema-text-muted: #a4aabd;
+  --skema-text-inverse: #14161f;
+  --skema-brand-primary: #f1f2f7;
+  --skema-brand-subtle: #292d3c;
+  --skema-status-run: #56d6a4;
+  --skema-status-run-subtle: #17382d;
+  --skema-status-warn: #ffb02e;
+  --skema-status-error: #ff9a9c;
+  --skema-status-info: #8dbdff;
+  --ring: #5aa2ff;
+
+  --signal-power: #ff6266;
+  --signal-ground: #a4aabd;
+  --signal-output: #ffb02e;
+  --signal-input: #22c7bd;
+  --signal-bus: #a78bff;
+  --signal-network: #5aa2ff;
+  --signal-power-text: #ff9a9c;
+  --signal-ground-text: #a4aabd;
+  --signal-output-text: #ffb02e;
+  --signal-input-text: #22c7bd;
+  --signal-bus-text: #b7a1ff;
+  --signal-network-text: #8dbdff;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-skema-app text-skema-text font-sans antialiased;
+    font-size: 13.5px;
+    line-height: 1.4;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--ring) 32%, transparent);
+  }
+  input,
+  textarea {
+    caret-color: var(--ring);
+  }
+  input[type='checkbox'],
+  input[type='radio'],
+  input[type='range'] {
+    accent-color: var(--ring);
+  }
+  button:focus-visible,
+  a:focus-visible,
+  select:focus-visible,
+  [role='tab']:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--skema-border-strong) transparent;
+  }
+}

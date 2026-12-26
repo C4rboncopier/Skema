@@ -1,0 +1,48 @@
+{
+  "id": "servo_mg996r",
+  "name": "Servo MG996R (metal gear)",
+  "category": "actuators",
+  "fidelity": "behavioural",
+  "properties": {
+    "min_pulse_us": 500,
+    "max_pulse_us": 2500,
+    "range_deg": 180,
+    "speed_s_per_60deg": 0.17
+  },
+  "description": "A strong servo for robot arms and doors. It turns to the angle you give it, 0° to 180°.",
+  "limits": [
+    "Load and stall current are not simulated. A real one needs its own 5 V to 6 V supply."
+  ],
+  "pins": [
+    {
+      "id": "GND",
+      "label": "GND (brown)",
+      "type": "gnd",
+      "voltage": 0
+    },
+    {
+      "id": "VCC",
+      "label": "VCC (red)",
+      "type": "power",
+      "voltage": 5
+    },
+    {
+      "id": "SIG",
+      "label": "SIG (orange)",
+      "type": "digital",
+      "voltage": 5
+    }
+  ],
+  "plug": {
+    "kind": "servo",
+    "pins": [
+      "GND",
+      "VCC",
+      "SIG"
+    ]
+  },
+  "model": "model.glb",
+  "thumbnail": "thumbnail.png",
+  "symbol": "symbol.svg",
+  "datasheet": null
+}

@@ -1,0 +1,73 @@
+{
+  "id": "loadcell_hx711",
+  "name": "Scale: 5 kg load cell with HX711",
+  "category": "sensors",
+  "fidelity": "behavioural",
+  "properties": {
+    "counts_per_gram": 420,
+    "sample_hz": 10
+  },
+  "description": "Weighs what is on its plate. The HX711 turns the bend of the bar into a 24-bit number.",
+  "controls": [
+    {
+      "kind": "slider",
+      "id": "weight",
+      "label": "Weight on the plate",
+      "min": 0,
+      "max": 5000,
+      "step": 1,
+      "start": 0,
+      "springBack": false,
+      "action": {
+        "kind": "script"
+      },
+      "unit": "g",
+      "spot": {
+        "position": [
+          0.044,
+          0.026,
+          -0.032
+        ],
+        "sizeMm": [
+          44,
+          44
+        ],
+        "rotationDeg": 0
+      }
+    }
+  ],
+  "limits": [
+    "Set the weight with the control. Drift and temperature are not simulated.",
+    "One gram is 420 counts, so `scale.set_scale(420)` gives grams."
+  ],
+  "pins": [
+    {
+      "id": "VCC",
+      "label": "VCC",
+      "type": "power",
+      "voltage": 5
+    },
+    {
+      "id": "SCK",
+      "label": "SCK",
+      "type": "digital",
+      "voltage": 5
+    },
+    {
+      "id": "DT",
+      "label": "DT",
+      "type": "digital",
+      "voltage": 5
+    },
+    {
+      "id": "GND",
+      "label": "GND",
+      "type": "gnd",
+      "voltage": 0
+    }
+  ],
+  "model": "model.glb",
+  "thumbnail": "thumbnail.png",
+  "symbol": "symbol.svg",
+  "datasheet": null
+}

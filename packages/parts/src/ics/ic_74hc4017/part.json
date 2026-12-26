@@ -1,0 +1,239 @@
+{
+  "id": "ic_74hc4017",
+  "name": "74HC4017 decade counter",
+  "category": "ics",
+  "fidelity": "logic-level",
+  "properties": {
+    "vcc_range": [
+      2,
+      6
+    ],
+    "t_pd_ns": 10
+  },
+  "description": "Ten outputs, one HIGH at a time; each clock pulse moves on to the next (DIP-16). Made for running lights.",
+  "info": {
+    "function": "Ten outputs, one HIGH at a time; each clock pulse moves on to the next (DIP-16). Made for running lights.",
+    "package": "DIP-16",
+    "pinout": [
+      {
+        "pin": 1,
+        "id": "Q5",
+        "label": "Q5"
+      },
+      {
+        "pin": 2,
+        "id": "Q1",
+        "label": "Q1"
+      },
+      {
+        "pin": 3,
+        "id": "Q0",
+        "label": "Q0"
+      },
+      {
+        "pin": 4,
+        "id": "Q2",
+        "label": "Q2"
+      },
+      {
+        "pin": 5,
+        "id": "Q6",
+        "label": "Q6"
+      },
+      {
+        "pin": 6,
+        "id": "Q7",
+        "label": "Q7"
+      },
+      {
+        "pin": 7,
+        "id": "Q3",
+        "label": "Q3"
+      },
+      {
+        "pin": 8,
+        "id": "GND",
+        "label": "GND"
+      },
+      {
+        "pin": 9,
+        "id": "Q8",
+        "label": "Q8"
+      },
+      {
+        "pin": 10,
+        "id": "Q4",
+        "label": "Q4"
+      },
+      {
+        "pin": 11,
+        "id": "Q9",
+        "label": "Q9"
+      },
+      {
+        "pin": 12,
+        "id": "CO",
+        "label": "CO"
+      },
+      {
+        "pin": 13,
+        "id": "CE",
+        "label": "CE"
+      },
+      {
+        "pin": 14,
+        "id": "CLK",
+        "label": "CLK"
+      },
+      {
+        "pin": 15,
+        "id": "RST",
+        "label": "RST"
+      },
+      {
+        "pin": 16,
+        "id": "VCC",
+        "label": "VCC"
+      }
+    ],
+    "truthTable": {
+      "headers": [
+        "RST",
+        "CE",
+        "CLK",
+        "Effect"
+      ],
+      "rows": [
+        [
+          "H",
+          "x",
+          "x",
+          "back to Q0"
+        ],
+        [
+          "L",
+          "L",
+          "rising",
+          "next output"
+        ],
+        [
+          "L",
+          "H",
+          "x",
+          "keeps"
+        ]
+      ]
+    },
+    "notes": [
+      "Supply 2 V to 6 V between VCC and GND.",
+      "Input thresholds: LOW below 0.3 x VCC, HIGH above 0.7 x VCC (HC levels). Between them the input keeps its last level.",
+      "Tie every unused input to GND or VCC; a floating CMOS input is undefined on real hardware.",
+      "Active LOW: CE.",
+      "Wire CE and RST to GND. An output back to RST makes a shorter cycle.",
+      "On a breadboard the chip straddles the centre gap: pin 1 (by the notch) in row e or f at the left, the other row across the gap."
+    ]
+  },
+  "pins": [
+    {
+      "id": "Q5",
+      "label": "Q5",
+      "type": "digital",
+      "direction": "output"
+    },
+    {
+      "id": "Q1",
+      "label": "Q1",
+      "type": "digital",
+      "direction": "output"
+    },
+    {
+      "id": "Q0",
+      "label": "Q0",
+      "type": "digital",
+      "direction": "output"
+    },
+    {
+      "id": "Q2",
+      "label": "Q2",
+      "type": "digital",
+      "direction": "output"
+    },
+    {
+      "id": "Q6",
+      "label": "Q6",
+      "type": "digital",
+      "direction": "output"
+    },
+    {
+      "id": "Q7",
+      "label": "Q7",
+      "type": "digital",
+      "direction": "output"
+    },
+    {
+      "id": "Q3",
+      "label": "Q3",
+      "type": "digital",
+      "direction": "output"
+    },
+    {
+      "id": "GND",
+      "label": "GND",
+      "type": "passive",
+      "direction": "ground"
+    },
+    {
+      "id": "Q8",
+      "label": "Q8",
+      "type": "digital",
+      "direction": "output"
+    },
+    {
+      "id": "Q4",
+      "label": "Q4",
+      "type": "digital",
+      "direction": "output"
+    },
+    {
+      "id": "Q9",
+      "label": "Q9",
+      "type": "digital",
+      "direction": "output"
+    },
+    {
+      "id": "CO",
+      "label": "CO",
+      "type": "digital",
+      "direction": "output"
+    },
+    {
+      "id": "CE",
+      "label": "CE",
+      "type": "digital",
+      "direction": "input"
+    },
+    {
+      "id": "CLK",
+      "label": "CLK",
+      "type": "digital",
+      "direction": "input"
+    },
+    {
+      "id": "RST",
+      "label": "RST",
+      "type": "digital",
+      "direction": "input"
+    },
+    {
+      "id": "VCC",
+      "label": "VCC",
+      "type": "power",
+      "direction": "input",
+      "input_max_v": 7
+    }
+  ],
+  "model": "model.glb",
+  "thumbnail": "thumbnail.png",
+  "symbol": "symbol.svg",
+  "datasheet": null
+}

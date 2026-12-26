@@ -1,0 +1,250 @@
+{
+  "id": "ic_74hc283",
+  "name": "74HC283 4-bit adder",
+  "category": "ics",
+  "fidelity": "logic-level",
+  "properties": {
+    "vcc_range": [
+      2,
+      6
+    ],
+    "t_pd_ns": 10
+  },
+  "description": "Adds two 4-bit numbers and a carry (DIP-16). A1, B1 and S1 are the lowest bits; C4 is the carry out.",
+  "info": {
+    "function": "Adds two 4-bit numbers and a carry (DIP-16). A1, B1 and S1 are the lowest bits; C4 is the carry out.",
+    "package": "DIP-16",
+    "pinout": [
+      {
+        "pin": 1,
+        "id": "S2",
+        "label": "S2"
+      },
+      {
+        "pin": 2,
+        "id": "B2",
+        "label": "B2"
+      },
+      {
+        "pin": 3,
+        "id": "A2",
+        "label": "A2"
+      },
+      {
+        "pin": 4,
+        "id": "S1",
+        "label": "S1"
+      },
+      {
+        "pin": 5,
+        "id": "A1",
+        "label": "A1"
+      },
+      {
+        "pin": 6,
+        "id": "B1",
+        "label": "B1"
+      },
+      {
+        "pin": 7,
+        "id": "C0",
+        "label": "C0"
+      },
+      {
+        "pin": 8,
+        "id": "GND",
+        "label": "GND"
+      },
+      {
+        "pin": 9,
+        "id": "C4",
+        "label": "C4"
+      },
+      {
+        "pin": 10,
+        "id": "S4",
+        "label": "S4"
+      },
+      {
+        "pin": 11,
+        "id": "B4",
+        "label": "B4"
+      },
+      {
+        "pin": 12,
+        "id": "A4",
+        "label": "A4"
+      },
+      {
+        "pin": 13,
+        "id": "S3",
+        "label": "S3"
+      },
+      {
+        "pin": 14,
+        "id": "A3",
+        "label": "A3"
+      },
+      {
+        "pin": 15,
+        "id": "B3",
+        "label": "B3"
+      },
+      {
+        "pin": 16,
+        "id": "VCC",
+        "label": "VCC"
+      }
+    ],
+    "truthTable": {
+      "headers": [
+        "A",
+        "B",
+        "C0",
+        "S",
+        "C4"
+      ],
+      "rows": [
+        [
+          3,
+          4,
+          0,
+          7,
+          0
+        ],
+        [
+          9,
+          6,
+          0,
+          15,
+          0
+        ],
+        [
+          9,
+          6,
+          1,
+          0,
+          1
+        ],
+        [
+          15,
+          15,
+          1,
+          15,
+          1
+        ]
+      ]
+    },
+    "notes": [
+      "Supply 2 V to 6 V between VCC and GND.",
+      "Input thresholds: LOW below 0.3 x VCC, HIGH above 0.7 x VCC (HC levels). Between them the input keeps its last level.",
+      "Tie every unused input to GND or VCC; a floating CMOS input is undefined on real hardware.",
+      "Wire C0 to GND when there is no carry in. C4 to C0 of a second chip adds 8-bit numbers.",
+      "The table shows the 4-bit values as decimal numbers.",
+      "On a breadboard the chip straddles the centre gap: pin 1 (by the notch) in row e or f at the left, the other row across the gap."
+    ]
+  },
+  "pins": [
+    {
+      "id": "S2",
+      "label": "S2",
+      "type": "digital",
+      "direction": "output"
+    },
+    {
+      "id": "B2",
+      "label": "B2",
+      "type": "digital",
+      "direction": "input"
+    },
+    {
+      "id": "A2",
+      "label": "A2",
+      "type": "digital",
+      "direction": "input"
+    },
+    {
+      "id": "S1",
+      "label": "S1",
+      "type": "digital",
+      "direction": "output"
+    },
+    {
+      "id": "A1",
+      "label": "A1",
+      "type": "digital",
+      "direction": "input"
+    },
+    {
+      "id": "B1",
+      "label": "B1",
+      "type": "digital",
+      "direction": "input"
+    },
+    {
+      "id": "C0",
+      "label": "C0",
+      "type": "digital",
+      "direction": "input"
+    },
+    {
+      "id": "GND",
+      "label": "GND",
+      "type": "passive",
+      "direction": "ground"
+    },
+    {
+      "id": "C4",
+      "label": "C4",
+      "type": "digital",
+      "direction": "output"
+    },
+    {
+      "id": "S4",
+      "label": "S4",
+      "type": "digital",
+      "direction": "output"
+    },
+    {
+      "id": "B4",
+      "label": "B4",
+      "type": "digital",
+      "direction": "input"
+    },
+    {
+      "id": "A4",
+      "label": "A4",
+      "type": "digital",
+      "direction": "input"
+    },
+    {
+      "id": "S3",
+      "label": "S3",
+      "type": "digital",
+      "direction": "output"
+    },
+    {
+      "id": "A3",
+      "label": "A3",
+      "type": "digital",
+      "direction": "input"
+    },
+    {
+      "id": "B3",
+      "label": "B3",
+      "type": "digital",
+      "direction": "input"
+    },
+    {
+      "id": "VCC",
+      "label": "VCC",
+      "type": "power",
+      "direction": "input",
+      "input_max_v": 7
+    }
+  ],
+  "model": "model.glb",
+  "thumbnail": "thumbnail.png",
+  "symbol": "symbol.svg",
+  "datasheet": null
+}

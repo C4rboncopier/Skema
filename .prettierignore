@@ -1,0 +1,15 @@
+dist
+coverage
+target
+package-lock.json
+assets-src
+tools
+packages/parts/src
+apps/desktop/src-tauri/gen
+apps/desktop/src-tauri/icons
+apps/desktop/src-tauri/resources/arduino-libraries
+supabase
+*.md
+apps/desktop/src-tauri/mcp-link/tools.json
+apps/desktop/src/services/pinRows.json
+apps/desktop/src/services/bodySizes.json

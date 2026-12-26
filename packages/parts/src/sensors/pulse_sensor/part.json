@@ -1,0 +1,72 @@
+{
+  "id": "pulse_sensor",
+  "name": "Heart rate sensor",
+  "category": "sensors",
+  "fidelity": "behavioural",
+  "properties": {},
+  "description": "Shines green light into a fingertip and gives a wave that rises with every heartbeat.",
+  "controls": [
+    {
+      "kind": "switch",
+      "id": "finger",
+      "label": "Finger on it",
+      "action": {
+        "kind": "script"
+      },
+      "start": false,
+      "spot": {
+        "position": [
+          0.0,
+          0.0021,
+          0.0
+        ],
+        "sizeMm": [
+          14,
+          14
+        ],
+        "rotationDeg": 0
+      }
+    },
+    {
+      "kind": "slider",
+      "id": "bpm",
+      "label": "Heart rate",
+      "min": 40,
+      "max": 180,
+      "step": 1,
+      "start": 72,
+      "springBack": false,
+      "action": {
+        "kind": "script"
+      },
+      "unit": "bpm"
+    }
+  ],
+  "limits": [
+    "Put a finger on it with its switch and set the heart rate. The wave has no movement noise."
+  ],
+  "pins": [
+    {
+      "id": "GND",
+      "label": "- (black)",
+      "type": "gnd",
+      "voltage": 0
+    },
+    {
+      "id": "VCC",
+      "label": "+ (red)",
+      "type": "power",
+      "voltage": 5
+    },
+    {
+      "id": "OUT",
+      "label": "S (signal)",
+      "type": "analog",
+      "voltage": 5
+    }
+  ],
+  "model": "model.glb",
+  "thumbnail": "thumbnail.png",
+  "symbol": "symbol.svg",
+  "datasheet": null
+}

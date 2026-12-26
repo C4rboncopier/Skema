@@ -1,0 +1,57 @@
+{
+  "id": "arm_closed_upper",
+  "name": "Robot arm, upper arm (closed, 140 mm)",
+  "category": "mechanics",
+  "fidelity": "behavioural",
+  "properties": {},
+  "description": "From the shoulder to the elbow, 140 mm from joint to joint. It holds the third joint, and the cables run through it.",
+  "mount": {
+    "header": "arm_flange",
+    "headerPins": [],
+    "stops": [
+      -45,
+      110
+    ]
+  },
+  "limits": [
+    "It moves from 45 degrees behind upright to 110 degrees in front of it. A motor that drives on loses steps.",
+    "It passes through things in its way: Skema does not check whether the arm bumps into something."
+  ],
+  "seats": [
+    {
+      "header": "arm_joint",
+      "origin": [
+        0.0,
+        0.052,
+        -0.14
+      ],
+      "rotation": [
+        1,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "pins": [],
+  "model": "model.glb",
+  "thumbnail": "thumbnail.png",
+  "symbol": null,
+  "datasheet": null,
+  "cable": {
+    "J1_A1": "J1_A1",
+    "J1_A2": "J1_A2",
+    "J1_B1": "J1_B1",
+    "J1_B2": "J1_B2",
+    "J2_A1": "J2_A1",
+    "J2_A2": "J2_A2",
+    "J2_B1": "J2_B1",
+    "J2_B2": "J2_B2",
+    "J3_A1": "J3_A1",
+    "J3_A2": "J3_A2",
+    "J3_B1": "J3_B1",
+    "J3_B2": "J3_B2",
+    "TOOL_PLUS": "TOOL_PLUS",
+    "TOOL_MINUS": "TOOL_MINUS"
+  }
+}

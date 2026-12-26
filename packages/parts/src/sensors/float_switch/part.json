@@ -1,0 +1,29 @@
+{
+  "id": "float_switch",
+  "name": "Float switch",
+  "category": "sensors",
+  "fidelity": "behavioural",
+  "description": "A switch that a float opens or closes when the water reaches it.",
+  "limits": [
+    "Waves and splashes are not simulated."
+  ],
+  "properties": {
+    "contact": "normally_open"
+  },
+  "pins": [
+    {
+      "id": "1",
+      "label": "1",
+      "type": "passive"
+    },
+    {
+      "id": "2",
+      "label": "2",
+      "type": "passive"
+    }
+  ],
+  "model": "model.glb",
+  "thumbnail": "thumbnail.png",
+  "symbol": "symbol.svg",
+  "datasheet": null
+}

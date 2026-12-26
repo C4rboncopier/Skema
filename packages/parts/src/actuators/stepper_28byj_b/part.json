@@ -1,0 +1,56 @@
+{
+  "id": "stepper_28byj_b",
+  "name": "Stepper motor 28BYJ type B",
+  "category": "actuators",
+  "fidelity": "behavioural",
+  "properties": {
+    "steps_per_turn": 2048,
+    "rated_voltage": 5
+  },
+  "description": "A small geared stepper, type B, flat shaft with a cross hole. 2048 full steps make one turn. Use it with a ULN2003 driver board.",
+  "limits": [
+    "It loses steps only when the coils change too fast (over about 1000 steps a second), not under a load.",
+    "The gear ratio is 1 to 64 exactly. The yellow flag on the shaft is there to see it turn."
+  ],
+  "plug": {
+    "kind": "stepper_5pin",
+    "pins": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "COM"
+    ]
+  },
+  "pins": [
+    {
+      "id": "A",
+      "label": "A (blue)",
+      "type": "passive"
+    },
+    {
+      "id": "B",
+      "label": "B (pink)",
+      "type": "passive"
+    },
+    {
+      "id": "C",
+      "label": "C (yellow)",
+      "type": "passive"
+    },
+    {
+      "id": "D",
+      "label": "D (orange)",
+      "type": "passive"
+    },
+    {
+      "id": "COM",
+      "label": "+ (red)",
+      "type": "passive"
+    }
+  ],
+  "model": "model.glb",
+  "thumbnail": "thumbnail.png",
+  "symbol": "symbol.svg",
+  "datasheet": null
+}

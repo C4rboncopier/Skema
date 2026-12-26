@@ -1,0 +1,135 @@
+{
+  "id": "driver_tb6612",
+  "name": "Motor driver TB6612FNG",
+  "category": "drivers",
+  "fidelity": "behavioural",
+  "properties": {
+    "drop_v": 0.5
+  },
+  "description": "Two DC motors or one stepper from 4.5 V to 13.5 V, smaller and cooler than an L298N. PWMA and PWMB set the speed.",
+  "limits": [
+    "STBY must be HIGH, or both motors stay off."
+  ],
+  "connectivity": {
+    "kind": "groups",
+    "groups": [
+      [
+        "GND",
+        "GND_2",
+        "GND_3"
+      ]
+    ]
+  },
+  "sockets": [
+    {
+      "kind": "stepper_4pin",
+      "pins": [
+        "AO1",
+        "AO2",
+        "BO1",
+        "BO2"
+      ],
+      "label": "the motor pins"
+    }
+  ],
+  "pins": [
+    {
+      "id": "PWMA",
+      "label": "PWMA",
+      "type": "digital",
+      "voltage": 5
+    },
+    {
+      "id": "AIN2",
+      "label": "AIN2",
+      "type": "digital",
+      "voltage": 5
+    },
+    {
+      "id": "AIN1",
+      "label": "AIN1",
+      "type": "digital",
+      "voltage": 5
+    },
+    {
+      "id": "STBY",
+      "label": "STBY",
+      "type": "digital",
+      "voltage": 5
+    },
+    {
+      "id": "BIN1",
+      "label": "BIN1",
+      "type": "digital",
+      "voltage": 5
+    },
+    {
+      "id": "BIN2",
+      "label": "BIN2",
+      "type": "digital",
+      "voltage": 5
+    },
+    {
+      "id": "PWMB",
+      "label": "PWMB",
+      "type": "digital",
+      "voltage": 5
+    },
+    {
+      "id": "GND",
+      "label": "GND",
+      "type": "gnd",
+      "voltage": 0
+    },
+    {
+      "id": "VM",
+      "label": "VM",
+      "type": "power",
+      "voltage": 12,
+      "input_max_v": 15
+    },
+    {
+      "id": "VCC",
+      "label": "VCC",
+      "type": "power",
+      "voltage": 5,
+      "input_max_v": 6
+    },
+    {
+      "id": "GND_2",
+      "label": "GND",
+      "type": "gnd",
+      "voltage": 0
+    },
+    {
+      "id": "AO1",
+      "label": "AO1",
+      "type": "passive"
+    },
+    {
+      "id": "AO2",
+      "label": "AO2",
+      "type": "passive"
+    },
+    {
+      "id": "BO2",
+      "label": "BO2",
+      "type": "passive"
+    },
+    {
+      "id": "BO1",
+      "label": "BO1",
+      "type": "passive"
+    },
+    {
+      "id": "GND_3",
+      "label": "GND",
+      "type": "gnd",
+      "voltage": 0
+    }
+  ],
+  "model": "model.glb",
+  "thumbnail": "thumbnail.png",
+  "symbol": "symbol.svg",
+  "datasheet": null
+}

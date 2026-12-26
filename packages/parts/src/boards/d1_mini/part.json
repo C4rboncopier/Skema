@@ -1,0 +1,124 @@
+{
+  "id": "d1_mini",
+  "name": "D1 mini (ESP8266)",
+  "category": "boards",
+  "fidelity": "behavioural",
+  "properties": {
+    "mcu": "esp8266",
+    "family": "esp8266",
+    "logic_v": 3.3,
+    "flash_mb": 4,
+    "wifi": true,
+    "builtin_led": "D4",
+    "usb_out_pins": [
+      "5V"
+    ]
+  },
+  "description": "A tiny Wi-Fi board that fits a breadboard with room on both sides. The same chip as the NodeMCU.",
+  "limits": [
+    "It runs your sketch with the ESP functions of Skema, not the chip itself: code that writes to its registers does not compile.",
+    "Wire uses D2 (SDA) and D1 (SCL)."
+  ],
+  "pins": [
+    {
+      "id": "RST",
+      "label": "RST",
+      "type": "digital",
+      "voltage": 3.3
+    },
+    {
+      "id": "A0",
+      "label": "A0",
+      "type": "analog",
+      "voltage": 3.3
+    },
+    {
+      "id": "D0",
+      "label": "D0",
+      "type": "digital",
+      "voltage": 3.3
+    },
+    {
+      "id": "D5",
+      "label": "D5",
+      "type": "digital",
+      "voltage": 3.3
+    },
+    {
+      "id": "D6",
+      "label": "D6",
+      "type": "digital",
+      "voltage": 3.3
+    },
+    {
+      "id": "D7",
+      "label": "D7",
+      "type": "digital",
+      "voltage": 3.3
+    },
+    {
+      "id": "D8",
+      "label": "D8",
+      "type": "digital",
+      "voltage": 3.3
+    },
+    {
+      "id": "3V3",
+      "label": "3V3",
+      "type": "power",
+      "voltage": 3.3
+    },
+    {
+      "id": "TX",
+      "label": "TX",
+      "type": "digital",
+      "voltage": 3.3
+    },
+    {
+      "id": "RX",
+      "label": "RX",
+      "type": "digital",
+      "voltage": 3.3
+    },
+    {
+      "id": "D1",
+      "label": "D1",
+      "type": "digital",
+      "voltage": 3.3
+    },
+    {
+      "id": "D2",
+      "label": "D2",
+      "type": "digital",
+      "voltage": 3.3
+    },
+    {
+      "id": "D3",
+      "label": "D3",
+      "type": "digital",
+      "voltage": 3.3
+    },
+    {
+      "id": "D4",
+      "label": "D4",
+      "type": "digital",
+      "voltage": 3.3
+    },
+    {
+      "id": "GND",
+      "label": "GND",
+      "type": "gnd",
+      "voltage": 0
+    },
+    {
+      "id": "5V",
+      "label": "5V",
+      "type": "power",
+      "voltage": 5
+    }
+  ],
+  "model": "model.glb",
+  "thumbnail": "thumbnail.png",
+  "symbol": "symbol.svg",
+  "datasheet": null
+}

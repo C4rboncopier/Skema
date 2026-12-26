@@ -1,0 +1,37 @@
+{
+  "id": "tt_motor",
+  "name": "TT gear motor 1:48 with wheel",
+  "category": "actuators",
+  "fidelity": "behavioural",
+  "description": "The yellow geared motor with a wheel used in small robot cars. Drive it with an L298N or a motor shield.",
+  "limits": [
+    "Load and stalling are not simulated: speed follows the voltage only.",
+    "It does not start below about 30 % of its rated voltage.",
+    "The wheel turns, but it does not move the car in the room."
+  ],
+  "properties": {
+    "v_nominal": 6,
+    "gear_ratio": 48,
+    "rpm_no_load": 200,
+    "wheel_d_mm": 65,
+    "stall_a": 1
+  },
+  "pins": [
+    {
+      "id": "positive",
+      "label": "+ (red)",
+      "type": "power",
+      "voltage": 6,
+      "input_max_v": 10
+    },
+    {
+      "id": "negative",
+      "label": "- (black)",
+      "type": "passive"
+    }
+  ],
+  "model": "model.glb",
+  "thumbnail": "thumbnail.png",
+  "symbol": "symbol.svg",
+  "datasheet": null
+}

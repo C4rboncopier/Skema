@@ -1,0 +1,213 @@
+{
+  "id": "ic_74hc125",
+  "name": "74HC125 quad tri-state buffer",
+  "category": "ics",
+  "fidelity": "logic-level",
+  "properties": {
+    "vcc_range": [
+      2,
+      6
+    ],
+    "t_pd_ns": 10
+  },
+  "description": "Four buffers that can let go of their output (DIP-14). Y = A while OE is LOW.",
+  "info": {
+    "function": "Four buffers that can let go of their output (DIP-14). Y = A while OE is LOW.",
+    "package": "DIP-14",
+    "pinout": [
+      {
+        "pin": 1,
+        "id": "1OE",
+        "label": "1OE"
+      },
+      {
+        "pin": 2,
+        "id": "1A",
+        "label": "1A"
+      },
+      {
+        "pin": 3,
+        "id": "1Y",
+        "label": "1Y"
+      },
+      {
+        "pin": 4,
+        "id": "2OE",
+        "label": "2OE"
+      },
+      {
+        "pin": 5,
+        "id": "2A",
+        "label": "2A"
+      },
+      {
+        "pin": 6,
+        "id": "2Y",
+        "label": "2Y"
+      },
+      {
+        "pin": 7,
+        "id": "GND",
+        "label": "GND"
+      },
+      {
+        "pin": 8,
+        "id": "3Y",
+        "label": "3Y"
+      },
+      {
+        "pin": 9,
+        "id": "3A",
+        "label": "3A"
+      },
+      {
+        "pin": 10,
+        "id": "3OE",
+        "label": "3OE"
+      },
+      {
+        "pin": 11,
+        "id": "4Y",
+        "label": "4Y"
+      },
+      {
+        "pin": 12,
+        "id": "4A",
+        "label": "4A"
+      },
+      {
+        "pin": 13,
+        "id": "4OE",
+        "label": "4OE"
+      },
+      {
+        "pin": 14,
+        "id": "VCC",
+        "label": "VCC"
+      }
+    ],
+    "truthTable": {
+      "headers": [
+        "OE",
+        "A",
+        "Y"
+      ],
+      "rows": [
+        [
+          "L",
+          "L",
+          "L"
+        ],
+        [
+          "L",
+          "H",
+          "H"
+        ],
+        [
+          "H",
+          "x",
+          "off"
+        ]
+      ]
+    },
+    "notes": [
+      "Supply 2 V to 6 V between VCC and GND.",
+      "Input thresholds: LOW below 0.3 x VCC, HIGH above 0.7 x VCC (HC levels). Between them the input keeps its last level.",
+      "Tie every unused input to GND or VCC; a floating CMOS input is undefined on real hardware.",
+      "Active LOW: 1OE, 2OE, 3OE, 4OE.",
+      "Several outputs may share one wire as long as only one OE is LOW at a time.",
+      "On a breadboard the chip straddles the centre gap: pin 1 (by the notch) in row e or f at the left, the other row across the gap."
+    ]
+  },
+  "pins": [
+    {
+      "id": "1OE",
+      "label": "1OE",
+      "type": "digital",
+      "direction": "input"
+    },
+    {
+      "id": "1A",
+      "label": "1A",
+      "type": "digital",
+      "direction": "input"
+    },
+    {
+      "id": "1Y",
+      "label": "1Y",
+      "type": "digital",
+      "direction": "output"
+    },
+    {
+      "id": "2OE",
+      "label": "2OE",
+      "type": "digital",
+      "direction": "input"
+    },
+    {
+      "id": "2A",
+      "label": "2A",
+      "type": "digital",
+      "direction": "input"
+    },
+    {
+      "id": "2Y",
+      "label": "2Y",
+      "type": "digital",
+      "direction": "output"
+    },
+    {
+      "id": "GND",
+      "label": "GND",
+      "type": "passive",
+      "direction": "ground"
+    },
+    {
+      "id": "3Y",
+      "label": "3Y",
+      "type": "digital",
+      "direction": "output"
+    },
+    {
+      "id": "3A",
+      "label": "3A",
+      "type": "digital",
+      "direction": "input"
+    },
+    {
+      "id": "3OE",
+      "label": "3OE",
+      "type": "digital",
+      "direction": "input"
+    },
+    {
+      "id": "4Y",
+      "label": "4Y",
+      "type": "digital",
+      "direction": "output"
+    },
+    {
+      "id": "4A",
+      "label": "4A",
+      "type": "digital",
+      "direction": "input"
+    },
+    {
+      "id": "4OE",
+      "label": "4OE",
+      "type": "digital",
+      "direction": "input"
+    },
+    {
+      "id": "VCC",
+      "label": "VCC",
+      "type": "power",
+      "direction": "input",
+      "input_max_v": 7
+    }
+  ],
+  "model": "model.glb",
+  "thumbnail": "thumbnail.png",
+  "symbol": "symbol.svg",
+  "datasheet": null
+}

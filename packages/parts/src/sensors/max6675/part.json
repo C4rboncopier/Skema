@@ -1,0 +1,63 @@
+{
+  "id": "max6675",
+  "name": "Thermocouple MAX6675 with probe",
+  "category": "sensors",
+  "fidelity": "behavioural",
+  "properties": {},
+  "description": "Measures heat up to 1024 °C in steps of 0.25 °C over three wires, for ovens and hot ends.",
+  "controls": [
+    {
+      "kind": "slider",
+      "id": "hotter",
+      "label": "Tip hotter than the room",
+      "min": 0,
+      "max": 1000,
+      "step": 1,
+      "start": 0,
+      "springBack": false,
+      "action": {
+        "kind": "script"
+      },
+      "unit": "°C"
+    }
+  ],
+  "limits": [
+    "The tip has the heat of the room; its slider makes it hotter. A new value is ready every 0.22 s, as on the real chip."
+  ],
+  "pins": [
+    {
+      "id": "GND",
+      "label": "GND",
+      "type": "gnd",
+      "voltage": 0
+    },
+    {
+      "id": "VCC",
+      "label": "VCC",
+      "type": "power",
+      "voltage": 5
+    },
+    {
+      "id": "SCK",
+      "label": "SCK",
+      "type": "digital",
+      "voltage": 5
+    },
+    {
+      "id": "CS",
+      "label": "CS",
+      "type": "digital",
+      "voltage": 5
+    },
+    {
+      "id": "SO",
+      "label": "SO",
+      "type": "digital",
+      "voltage": 5
+    }
+  ],
+  "model": "model.glb",
+  "thumbnail": "thumbnail.png",
+  "symbol": "symbol.svg",
+  "datasheet": null
+}

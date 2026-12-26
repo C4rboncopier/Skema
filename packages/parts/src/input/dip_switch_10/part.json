@@ -1,0 +1,160 @@
+{
+  "id": "dip_switch_10",
+  "name": "DIP switch 10-way",
+  "category": "input",
+  "fidelity": "logic-level",
+  "description": "Ten tiny switches in one block, for settings you change rarely.",
+  "limits": [
+    "Presses are clean: contact bounce is not simulated."
+  ],
+  "properties": {
+    "switch_pairs": [
+      [
+        "1",
+        "20"
+      ],
+      [
+        "2",
+        "19"
+      ],
+      [
+        "3",
+        "18"
+      ],
+      [
+        "4",
+        "17"
+      ],
+      [
+        "5",
+        "16"
+      ],
+      [
+        "6",
+        "15"
+      ],
+      [
+        "7",
+        "14"
+      ],
+      [
+        "8",
+        "13"
+      ],
+      [
+        "9",
+        "12"
+      ],
+      [
+        "10",
+        "11"
+      ]
+    ]
+  },
+  "pins": [
+    {
+      "id": "1",
+      "label": "1",
+      "type": "passive"
+    },
+    {
+      "id": "2",
+      "label": "2",
+      "type": "passive"
+    },
+    {
+      "id": "3",
+      "label": "3",
+      "type": "passive"
+    },
+    {
+      "id": "4",
+      "label": "4",
+      "type": "passive"
+    },
+    {
+      "id": "5",
+      "label": "5",
+      "type": "passive"
+    },
+    {
+      "id": "6",
+      "label": "6",
+      "type": "passive"
+    },
+    {
+      "id": "7",
+      "label": "7",
+      "type": "passive"
+    },
+    {
+      "id": "8",
+      "label": "8",
+      "type": "passive"
+    },
+    {
+      "id": "9",
+      "label": "9",
+      "type": "passive"
+    },
+    {
+      "id": "10",
+      "label": "10",
+      "type": "passive"
+    },
+    {
+      "id": "11",
+      "label": "11",
+      "type": "passive"
+    },
+    {
+      "id": "12",
+      "label": "12",
+      "type": "passive"
+    },
+    {
+      "id": "13",
+      "label": "13",
+      "type": "passive"
+    },
+    {
+      "id": "14",
+      "label": "14",
+      "type": "passive"
+    },
+    {
+      "id": "15",
+      "label": "15",
+      "type": "passive"
+    },
+    {
+      "id": "16",
+      "label": "16",
+      "type": "passive"
+    },
+    {
+      "id": "17",
+      "label": "17",
+      "type": "passive"
+    },
+    {
+      "id": "18",
+      "label": "18",
+      "type": "passive"
+    },
+    {
+      "id": "19",
+      "label": "19",
+      "type": "passive"
+    },
+    {
+      "id": "20",
+      "label": "20",
+      "type": "passive"
+    }
+  ],
+  "model": "model.glb",
+  "thumbnail": "thumbnail.png",
+  "symbol": "symbol.svg",
+  "datasheet": null
+}

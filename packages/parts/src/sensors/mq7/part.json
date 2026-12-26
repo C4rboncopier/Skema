@@ -1,0 +1,66 @@
+{
+  "id": "mq7",
+  "name": "Carbon monoxide sensor MQ-7",
+  "category": "sensors",
+  "fidelity": "behavioural",
+  "properties": {
+    "heater_v": 5,
+    "rl_ohm": 10000,
+    "r0_ohm": 27000,
+    "threshold_ppm": 100,
+    "curve": {
+      "a": 99.042,
+      "b": -1.518
+    }
+  },
+  "description": "Reacts to carbon monoxide, the gas of a bad stove. AO rises with the concentration.",
+  "controls": [
+    {
+      "kind": "slider",
+      "id": "co",
+      "label": "Carbon monoxide",
+      "min": 0,
+      "max": 1000,
+      "step": 5,
+      "start": 5,
+      "springBack": false,
+      "action": {
+        "kind": "script"
+      },
+      "unit": "ppm"
+    }
+  ],
+  "limits": [
+    "It has no warm-up time and no heating cycle. Set the gas with the control; a fire in the room counts too."
+  ],
+  "pins": [
+    {
+      "id": "VCC",
+      "label": "VCC",
+      "type": "power",
+      "voltage": 5
+    },
+    {
+      "id": "GND",
+      "label": "GND",
+      "type": "gnd",
+      "voltage": 0
+    },
+    {
+      "id": "DO",
+      "label": "DO",
+      "type": "digital",
+      "voltage": 5
+    },
+    {
+      "id": "AO",
+      "label": "AO",
+      "type": "analog",
+      "voltage": 5
+    }
+  ],
+  "model": "model.glb",
+  "thumbnail": "thumbnail.png",
+  "symbol": "symbol.svg",
+  "datasheet": null
+}

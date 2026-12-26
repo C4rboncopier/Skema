@@ -1,0 +1,193 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Lint, typecheck, test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      # Models are in Git LFS and checkout skips them. Pull only the ones tests read, to keep
+      # LFS bandwidth low.
+      - name: Fetch LFS models used by tests
+        run: git lfs pull --include="packages/parts/src/prototyping/breadboard_830/model.glb"
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run format:check
+      - run: npm run typecheck
+      - run: npm test
+
+  build:
+    name: Build installers (${{ matrix.os }})
+    needs: check
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      # The build stops when these are still placeholders. The cache keeps LFS bandwidth low.
+      - name: Cache part models and pictures
+        uses: actions/cache@v4
+        with:
+          path: .git/lfs
+          key: lfs-parts-${{ hashFiles('packages/parts/src/**/*.glb', 'packages/parts/src/**/*.png') }}
+          enableCrossOsArchive: true
+      - name: Fetch part models and pictures
+        run: git lfs pull --include="packages/**"
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: apps/desktop/src-tauri -> target
+      - name: Linux system libraries for Tauri
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf
+      - run: npm ci
+      - name: Cache prefetched Arduino toolchain
+        uses: actions/cache@v4
+        with:
+          path: |
+            apps/desktop/src-tauri/binaries
+            apps/desktop/src-tauri/resources/arduino-data
+            apps/desktop/src-tauri/resources/arduino-bundle
+          key: arduino-toolchain-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('apps/desktop/toolchains.json', 'apps/desktop/scripts/prefetch-toolchains.mjs') }}
+      - name: Prefetch arduino-cli and AVR core
+        run: node apps/desktop/scripts/prefetch-toolchains.mjs
+      - name: Build unsigned installers
+        # arduino-data ships as one zip (ADR-076), so linuxdeploy no longer scans thousands of AVR
+        # files and the AppImage bundle is back on Linux.
+        run: npm run build -- --ci
+      - name: Report installer sizes
+        shell: bash
+        run: |
+          {
+            echo "### Installer sizes (${{ runner.os }})"
+            find apps/desktop/src-tauri/target/release/bundle -type f \( -name '*.exe' -o -name '*.msi' -o -name '*.dmg' -o -name '*.deb' -o -name '*.rpm' -o -name '*.AppImage' \) -exec du -m {} \; | awk -F'\t' '{ print "- " $2 ": " $1 " MB" }'
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: skema-${{ runner.os }}
+          path: apps/desktop/src-tauri/target/release/bundle/
+          if-no-files-found: error
+          retention-days: 14
+
+  e2e:
+    name: App e2e (${{ matrix.os }})
+    needs: check
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      # The build stops when these are still placeholders. The cache keeps LFS bandwidth low.
+      - name: Cache part models and pictures
+        uses: actions/cache@v4
+        with:
+          path: .git/lfs
+          key: lfs-parts-${{ hashFiles('packages/parts/src/**/*.glb', 'packages/parts/src/**/*.png') }}
+          enableCrossOsArchive: true
+      - name: Fetch part models and pictures
+        run: git lfs pull --include="packages/**"
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: apps/desktop/src-tauri -> target
+      - name: Linux system libraries (Tauri, WebKit driver, virtual display)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf xvfb socat
+          # The WebKit WebDriver package was renamed (webkit2gtk-driver -> webkitgtk-webdriver) in newer Ubuntu images.
+          if apt-cache show webkitgtk-webdriver >/dev/null 2>&1; then
+            sudo apt-get install -y webkitgtk-webdriver
+          else
+            sudo apt-get install -y webkit2gtk-driver
+          fi
+      - run: npm ci
+      - name: Cache prefetched Arduino toolchain
+        uses: actions/cache@v4
+        with:
+          path: |
+            apps/desktop/src-tauri/binaries
+            apps/desktop/src-tauri/resources/arduino-data
+            apps/desktop/src-tauri/resources/arduino-bundle
+          key: arduino-toolchain-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('apps/desktop/toolchains.json', 'apps/desktop/scripts/prefetch-toolchains.mjs') }}
+      - run: node apps/desktop/scripts/prefetch-toolchains.mjs
+      - run: npm run build -- --ci --no-bundle
+      # tauri-driver and the Windows Edge driver are installed on the runner only, never locally.
+      - run: cargo install tauri-driver --locked
+      - name: Edge driver (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          cargo install --git https://github.com/chippers/msedgedriver-tool
+          & "$HOME/.cargo/bin/msedgedriver-tool.exe"
+          # Wrapper so msedgedriver writes a verbose log (printed below if e2e fails).
+          "@echo off`r`n`"%~dp0msedgedriver.exe`" --verbose --log-path=`"%~dp0msedgedriver.log`" %*" | Out-File -Encoding ascii msedgedriver-verbose.cmd
+          "EDGE_DRIVER=$PWD/msedgedriver-verbose.cmd" | Out-File -FilePath $env:GITHUB_ENV -Append
+      - run: npm ci
+        working-directory: e2e
+      - name: Run e2e (Linux, virtual display)
+        if: runner.os == 'Linux'
+        run: xvfb-run -a npm test
+        working-directory: e2e
+      - name: Run e2e (Windows)
+        if: runner.os == 'Windows'
+        run: npm test
+        working-directory: e2e
+      - name: Diagnose e2e (Windows)
+        if: failure() && runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          Write-Host "== msedgedriver log (last 120 lines)"
+          if (Test-Path msedgedriver.log) { Get-Content msedgedriver.log -Tail 120 }
+          Write-Host "== Edge / WebView2 policies"
+          reg query "HKLM\SOFTWARE\Policies\Microsoft\Edge" /s 2>$null
+          reg query "HKLM\SOFTWARE\Policies\Microsoft\Edge\WebView2" /s 2>$null
+          reg query "HKCU\SOFTWARE\Policies\Microsoft\Edge" /s 2>$null
+          Write-Host "== Start the app with a fixed debugging port and a fresh profile"
+          Get-Process skema, msedgewebview2 -ErrorAction SilentlyContinue | Stop-Process -Force
+          $env:WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS = '--remote-debugging-port=9222'
+          $env:WEBVIEW2_USER_DATA_FOLDER = "$env:RUNNER_TEMP\wv2-diag"
+          $env:SKEMA_E2E = '1'
+          $app = Start-Process -PassThru -FilePath apps/desktop/src-tauri/target/release/skema.exe `
+            -RedirectStandardError app-stderr.txt -RedirectStandardOutput app-stdout.txt
+          Start-Sleep -Seconds 25
+          Write-Host "app exited: $($app.HasExited) code: $($app.ExitCode)"
+          Get-Content app-stderr.txt, app-stdout.txt -ErrorAction SilentlyContinue | Select-Object -Last 60
+          try { (Invoke-WebRequest -UseBasicParsing http://127.0.0.1:9222/json/version).Content } catch { Write-Host "no DevTools on 9222: $_" }
+          Write-Host "== WebView2 browser command lines"
+          Get-CimInstance Win32_Process -Filter "Name='msedgewebview2.exe'" | Where-Object { $_.CommandLine -notmatch '--type=' } | ForEach-Object { $_.CommandLine }
+          Write-Host "== diag profile"
+          Get-ChildItem -Recurse "$env:RUNNER_TEMP\wv2-diag" -Depth 2 -ErrorAction SilentlyContinue | Select-Object -First 30 | ForEach-Object { $_.FullName }
+          Get-ChildItem "$env:LOCALAPPDATA\io.github.c4rboncopier.skema" -ErrorAction SilentlyContinue | ForEach-Object { $_.FullName }
+          if (-not $app.HasExited) { Stop-Process -Id $app.Id -Force }

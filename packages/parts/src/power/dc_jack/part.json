@@ -1,0 +1,31 @@
+{
+  "id": "dc_jack",
+  "name": "DC jack with wall supply",
+  "category": "power",
+  "fidelity": "behavioural",
+  "properties": {
+    "v_nominal": 9
+  },
+  "description": "A wall supply with a round plug. Choose its voltage; the usual ones are 5, 9 and 12 V.",
+  "limits": [
+    "It has no current limit, so a short circuit is only reported."
+  ],
+  "pins": [
+    {
+      "id": "positive",
+      "label": "+",
+      "type": "power",
+      "voltage": 9
+    },
+    {
+      "id": "negative",
+      "label": "-",
+      "type": "gnd",
+      "voltage": 0
+    }
+  ],
+  "model": "model.glb",
+  "thumbnail": "thumbnail.png",
+  "symbol": "symbol.svg",
+  "datasheet": null
+}

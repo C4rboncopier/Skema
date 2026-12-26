@@ -1,0 +1,61 @@
+{
+  "id": "button_estop",
+  "name": "Emergency stop button",
+  "category": "input",
+  "fidelity": "behavioural",
+  "properties": {},
+  "description": "Stays down when hit, until you turn it back. NC opens at once, to cut the power of motors; NO closes, to tell the board.",
+  "controls": [
+    {
+      "kind": "switch",
+      "id": "stop",
+      "label": "Pressed",
+      "action": {
+        "kind": "script"
+      },
+      "start": false,
+      "spot": {
+        "position": [
+          0.0,
+          0.073,
+          0.0
+        ],
+        "sizeMm": [
+          40,
+          40
+        ],
+        "rotationDeg": 0,
+        "featureId": "cap"
+      }
+    }
+  ],
+  "limits": [
+    "Click it again to turn it back up."
+  ],
+  "pins": [
+    {
+      "id": "NC_1",
+      "label": "NC 1",
+      "type": "passive"
+    },
+    {
+      "id": "NC_2",
+      "label": "NC 2",
+      "type": "passive"
+    },
+    {
+      "id": "NO_1",
+      "label": "NO 1",
+      "type": "passive"
+    },
+    {
+      "id": "NO_2",
+      "label": "NO 2",
+      "type": "passive"
+    }
+  ],
+  "model": "model.glb",
+  "thumbnail": "thumbnail.png",
+  "symbol": "symbol.svg",
+  "datasheet": null
+}

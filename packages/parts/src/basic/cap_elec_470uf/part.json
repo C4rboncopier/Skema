@@ -1,0 +1,31 @@
+{
+  "id": "cap_elec_470uf",
+  "name": "Electrolytic capacitor 470µF",
+  "category": "basic",
+  "fidelity": "behavioural",
+  "properties": {
+    "capacitance": 0.00047,
+    "voltage_max": 16,
+    "polarized": true
+  },
+  "description": "A capacitor with a plus and a minus side that stores charge: it sets the time of a 555, and smooths a supply next to a motor.",
+  "limits": [
+    "It sets the timing of an NE555. Smoothing and other charging circuits are not simulated."
+  ],
+  "pins": [
+    {
+      "id": "positive",
+      "label": "+",
+      "type": "passive"
+    },
+    {
+      "id": "negative",
+      "label": "-",
+      "type": "passive"
+    }
+  ],
+  "model": "model.glb",
+  "thumbnail": "thumbnail.png",
+  "symbol": "symbol.svg",
+  "datasheet": null
+}

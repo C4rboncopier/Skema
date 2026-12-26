@@ -1,0 +1,49 @@
+{
+  "id": "servo_sg90",
+  "name": "Micro servo 9 g (SG90 compatible)",
+  "category": "actuators",
+  "fidelity": "behavioural",
+  "description": "Turns its arm to the angle your sketch asks for, from 0 to 180 degrees.",
+  "limits": [
+    "It never strains: weight on the arm is not simulated."
+  ],
+  "properties": {
+    "min_pulse_us": 500,
+    "max_pulse_us": 2400,
+    "range_deg": 180,
+    "speed_s_per_60deg": 0.1
+  },
+  "pins": [
+    {
+      "id": "GND",
+      "label": "GND (brown)",
+      "type": "gnd",
+      "voltage": 0
+    },
+    {
+      "id": "VCC",
+      "label": "VCC (red)",
+      "type": "power",
+      "voltage": 5
+    },
+    {
+      "id": "SIG",
+      "label": "SIG (orange)",
+      "type": "digital",
+      "voltage": 5,
+      "direction": "input"
+    }
+  ],
+  "plug": {
+    "kind": "servo",
+    "pins": [
+      "GND",
+      "VCC",
+      "SIG"
+    ]
+  },
+  "model": "model.glb",
+  "thumbnail": "thumbnail.png",
+  "symbol": "symbol.svg",
+  "datasheet": null
+}

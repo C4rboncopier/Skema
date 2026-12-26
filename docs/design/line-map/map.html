@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width" /><title>
+    Skema, Line map mockup
+  </title>
+  <style>
+    @font-face {
+      font-family: HK;
+      src: url(fonts/HankenGrotesk-wght.ttf);
+      font-weight: 100 900;
+    }
+    @font-face {
+      font-family: JB;
+      src: url(fonts/jetbrains-mono-latin-wght-normal.woff2);
+      font-weight: 100 800;
+    }
+    :root {
+      --bg: #14161f;
+      --panel: #1c1f2b;
+      --up: #292d3c;
+      --rule: #303548;
+      --text: #f1f2f7;
+      --mute: #a4aabd;
+      --ink: #f1f2f7;
+      --onInk: #14161f;
+      --red: #ff6266;
+      --amber: #ffb02e;
+      --teal: #22c7bd;
+      --violet: #a78bff;
+      --blue: #5aa2ff;
+      --k: #b7a1ff;
+      --s: #22c7bd;
+      --n: #ffb02e;
+      --f: #8dbdff;
+      --c: #ff9a9c;
+    }
+    [data-theme='light'] {
+      --bg: #f4f5f8;
+      --panel: #fff;
+      --up: #eceef4;
+      --rule: #dde0ea;
+      --text: #171a26;
+      --mute: #5a6075;
+      --ink: #171a26;
+      --onInk: #fff;
+      --red: #de2f35;
+      --amber: #c77400;
+      --teal: #008f8f;
+      --violet: #7c3aed;
+      --blue: #1767e0;
+      --k: #6d2fd6;
+      --s: #007272;
+      --n: #8f4a00;
+      --f: #1259c7;
+      --c: #c4262c;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+    }
+    html,
+    body {
+      height: 100%;
+    }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font:
+        13.5px/1.42 HK,
+        sans-serif;
+      overflow: hidden;
+      display: grid;
+      grid-template: 56px 1fr clamp(210px, 32vh, 292px) / 1fr 372px;
+      font-variant-numeric: tabular-nums;
+    }
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: 0;
+      cursor: pointer;
+    }
+    button:focus-visible,
+    input:focus-visible {
+      outline: 2px solid var(--blue);
+      outline-offset: 2px;
+    }
+    ::selection {
+      background: var(--blue);
+      color: var(--onInk);
+    }
+    .i {
+      width: 17px;
+      height: 17px;
+      flex: none;
+      display: block;
+    }
+    .top {
+      grid-column: 1/3;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0 18px;
+      background: var(--panel);
+    }
+    .top svg.logo {
+      width: 40px;
+      height: 30px;
+    }
+    .top strong {
+      font-weight: 750;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+    }
+    .top .nm {
+      font-weight: 550;
+    }
+    .top .nm small {
+      color: var(--mute);
+      font-size: 13px;
+      font-weight: 450;
+      margin-left: 8px;
+    }
+    .top nav {
+      margin-left: auto;
+      display: flex;
+      gap: 4px;
+    }
+    .top nav button {
+      height: 34px;
+      padding: 0 14px;
+      border-radius: 17px;
+      color: var(--mute);
+      font-weight: 600;
+    }
+    .top nav button:hover {
+      color: var(--text);
+    }
+    .top nav .on {
+      background: var(--ink);
+      color: var(--onInk);
+    }
+    .stage {
+      position: relative;
+      overflow: hidden;
+    }
+    .stage > img {
+      position: absolute;
+      left: 50%;
+      top: calc(50% - 8px);
+      height: max(100%, 470px);
+      transform: translate(-50%, -50%);
+    }
+    .add {
+      position: absolute;
+      left: 18px;
+      top: 16px;
+      display: grid;
+      gap: 8px;
+      width: 196px;
+    }
+    .add label {
+      display: flex;
+      gap: 9px;
+      align-items: center;
+      height: 38px;
+      padding: 0 14px;
+      border-radius: 19px;
+      background: var(--panel);
+      color: var(--mute);
+      box-shadow: 0 4px 14px -4px rgb(10 14 40/0.25);
+    }
+    .add input {
+      all: unset;
+      width: 0;
+      flex: 1;
+      color: var(--text);
+    }
+    .add input::placeholder {
+      color: var(--mute);
+    }
+    .add div {
+      background: var(--panel);
+      border-radius: 16px;
+      padding: 6px;
+      box-shadow: 0 4px 14px -4px rgb(10 14 40/0.25);
+    }
+    .add div button {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      padding: 3px 8px;
+      border-radius: 11px;
+      height: 42px;
+      font-weight: 550;
+    }
+    .add div button:hover {
+      background: var(--up);
+    }
+    .add img {
+      width: 42px;
+      height: 32px;
+      object-fit: contain;
+    }
+    .dock {
+      position: absolute;
+      left: 50%;
+      bottom: 16px;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 4px;
+      background: var(--panel);
+      border-radius: 26px;
+      padding: 6px;
+      box-shadow: 0 8px 22px -8px rgb(10 14 40/0.4);
+      align-items: center;
+    }
+    .dock button {
+      height: 40px;
+      min-width: 40px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 0 11px;
+      color: var(--mute);
+      font-weight: 600;
+    }
+    .dock button:hover {
+      background: var(--up);
+      color: var(--text);
+    }
+    .dock .go,
+    .dock .go:hover {
+      background: var(--ink);
+      color: var(--onInk);
+      padding: 0 18px;
+    }
+    .dock time {
+      font-weight: 650;
+      font-size: 16px;
+      padding: 0 10px;
+    }
+    .dock hr {
+      width: 1px;
+      height: 22px;
+      border: 0;
+      background: var(--rule);
+      margin: 0 4px;
+    }
+    .side {
+      grid-row: 2/4;
+      grid-column: 2;
+      background: var(--panel);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      border-left: 1px solid var(--rule);
+    }
+    .who {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      padding: 16px 18px 12px;
+    }
+    .who img {
+      width: 58px;
+      height: 44px;
+      object-fit: contain;
+    }
+    .who h2 {
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      line-height: 1.2;
+    }
+    .who small {
+      color: var(--mute);
+      font-size: 13px;
+    }
+    .pins {
+      padding: 2px 18px 12px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px 16px;
+    }
+    .pin {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 550;
+    }
+    .pin:before {
+      content: '';
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      border: 4px solid var(--l);
+    }
+    .pin span {
+      margin-left: auto;
+      color: var(--mute);
+      font-weight: 450;
+    }
+    .seg {
+      display: flex;
+      gap: 4px;
+      padding: 10px 14px 4px;
+      border-top: 1px solid var(--rule);
+    }
+    .seg button {
+      height: 32px;
+      padding: 0 12px;
+      border-radius: 16px;
+      color: var(--mute);
+      font-weight: 600;
+    }
+    .seg .on {
+      background: var(--up);
+      color: var(--text);
+    }
+    .code {
+      font:
+        12px/1.74 JB,
+        monospace;
+      flex: 1;
+      overflow: hidden;
+      padding: 6px 0;
+    }
+    .ln {
+      display: flex;
+      white-space: pre;
+    }
+    .ln b {
+      width: 40px;
+      padding-right: 13px;
+      text-align: right;
+      color: var(--mute);
+      opacity: 0.85;
+      font-weight: 400;
+      flex: none;
+    }
+    .ln.now {
+      background: var(--up);
+    }
+    .k {
+      color: var(--k);
+    }
+    .s {
+      color: var(--s);
+    }
+    .n {
+      color: var(--n);
+    }
+    .f {
+      color: var(--f);
+    }
+    .c {
+      color: var(--c);
+    }
+    .map {
+      background: var(--panel);
+      border-top: 1px solid var(--rule);
+      position: relative;
+    }
+    .map svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .map text {
+      font: 600 14px HK;
+      fill: var(--text);
+    }
+    .map .v {
+      font-weight: 450;
+      fill: var(--mute);
+      font-size: 13px;
+    }
+    .map .big {
+      font-size: 22px;
+      font-weight: 750;
+      letter-spacing: -0.02em;
+    }
+    .map .ln2 {
+      fill: none;
+      stroke-width: 7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .st {
+      fill: var(--panel);
+      stroke: var(--ink);
+      stroke-width: 4;
+    }
+    .map .lab {
+      font-size: 12.5px;
+      font-weight: 650;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .pulse {
+        animation: go 2.4s linear infinite;
+      }
+      @keyframes go {
+        to {
+          stroke-dashoffset: -260;
+        }
+      }
+    }
+  </style>
+  <header class="top">
+    <svg class="logo" viewBox="0 0 40 30" fill="none" stroke-width="4" stroke-linejoin="round">
+      <path d="M37 4H18l-5 5v1l5 5h6" stroke="var(--red)" />
+      <path d="M16 15h6l5 5v1l-5 5H3" stroke="var(--blue)" />
+      <circle
+        cx="20"
+        cy="15"
+        r="4.400"
+        fill="var(--panel)"
+        stroke="var(--ink)"
+        stroke-width="3"
+      /></svg
+    ><strong>Skema</strong><span class="nm">Parking sensor<small>Saved</small></span>
+    <nav>
+      <button class="on">3D</button><button>Breadboard</button><button>Dashboard</button
+      ><button>Room</button><button>Ask AI</button>
+    </nav>
+  </header>
+  <main class="stage">
+    <img data-scene="map" alt="The parking sensor project from above" />
+    <div class="add">
+      <label
+        ><i data-i="search"></i><input placeholder="Add a part" aria-label="Add a part"
+      /></label>
+      <div>
+        <button><img src="assets/uno.png" alt="" />Uno R3</button
+        ><button><img src="assets/ultrasonic_hcsr04.png" alt="" />Distance</button
+        ><button><img src="assets/relay_1ch.png" alt="" />Relay</button
+        ><button><img src="assets/dht22.png" alt="" />DHT22</button>
+      </div>
+    </div>
+    <div class="dock">
+      <button class="go"><i data-i="square"></i>Stop</button
+      ><button aria-label="Pause"><i data-i="pause"></i></button
+      ><button aria-label="Step 1 ms"><i data-i="step-forward"></i></button><time>00:12.480</time
+      ><button>1×</button>
+      <hr />
+      <button aria-label="Select"><i data-i="mouse-pointer-2"></i></button
+      ><button aria-label="Move"><i data-i="move"></i></button
+      ><button aria-label="Wire"><i data-i="cable"></i></button>
+    </div>
+  </main>
+  <section class="map">
+    <svg viewBox="0 0 1068 292" preserveAspectRatio="xMidYMid meet">
+      <path class="ln2" stroke="var(--amber)" d="M96 108H250l22 22h56" />
+      <path class="ln2" stroke="var(--teal)" d="M96 152H328" />
+      <path class="ln2" stroke="var(--violet)" d="M328 141H560" />
+      <path class="ln2" stroke="var(--blue)" d="M560 130h40l44-44H980" />
+      <path class="ln2" stroke="var(--amber)" d="M560 152h40l56 56H760" />
+      <path
+        class="ln2 pulse"
+        stroke="var(--panel)"
+        style="stroke-width: 3"
+        stroke-dasharray="6 254"
+        d="M96 152H328"
+      />
+      <path
+        class="ln2 pulse"
+        stroke="var(--panel)"
+        style="stroke-width: 3"
+        stroke-dasharray="6 254"
+        d="M328 141H560"
+      />
+      <path
+        class="ln2 pulse"
+        stroke="var(--panel)"
+        style="stroke-width: 3"
+        stroke-dasharray="6 254"
+        d="M560 130h40l44-44H980"
+      />
+      <rect class="st" x="85" y="93" width="22" height="74" rx="11" />
+      <rect class="st" x="317" y="115" width="22" height="52" rx="11" style="fill: var(--ink)" />
+      <rect class="st" x="549" y="115" width="22" height="52" rx="11" />
+      <circle class="st" cx="760" cy="208" r="11" />
+      <circle class="st" cx="760" cy="86" r="11" />
+      <circle class="st" cx="980" cy="86" r="11" />
+      <text x="96" y="72" text-anchor="middle">Distance sensor</text>
+      <text class="big" x="96" y="200" text-anchor="middle">42 cm</text>
+      <text x="328" y="94" text-anchor="middle">Uno</text>
+      <text class="v" x="328" y="192" text-anchor="middle">line 16</text>
+      <text x="560" y="94" text-anchor="middle">Pi 4 gateway</text>
+      <text class="v" x="560" y="192" text-anchor="middle">main.py</text>
+      <text x="760" y="60" text-anchor="middle">Broker</text>
+      <text class="v" x="760" y="122" text-anchor="middle">parking/distance</text>
+      <text x="980" y="60" text-anchor="middle">Dashboard</text>
+      <text class="v" x="980" y="122" text-anchor="middle">3 widgets</text>
+      <text x="784" y="206">Occupied relay</text>
+      <text class="big" x="784" y="230">On</text>
+      <text class="lab" x="180" y="98" text-anchor="middle" style="fill: var(--n)">Trig D9</text>
+      <text class="lab" x="180" y="174" text-anchor="middle" style="fill: var(--s)">Echo D10</text>
+      <text class="lab" x="444" y="128" text-anchor="middle" style="fill: var(--k)">
+        Serial, 9600 baud
+      </text>
+      <text class="lab" x="870" y="76" text-anchor="middle" style="fill: var(--f)">MQTT</text>
+      <text class="lab" x="640" y="180" style="fill: var(--n)">GPIO17</text>
+    </svg>
+  </section>
+  <aside class="side">
+    <div class="who">
+      <img src="assets/uno.png" alt="" />
+      <div>
+        <h2>Uno</h2>
+        <small>Running, 32% of its memory used</small>
+      </div>
+    </div>
+    <div class="pins">
+      <div class="pin" style="--l: var(--amber)">D9<span>pulse</span></div>
+      <div class="pin" style="--l: var(--teal)">D10<span>2,436 µs</span></div>
+      <div class="pin" style="--l: var(--violet)">D1<span>sending</span></div>
+      <div class="pin" style="--l: var(--red)">5V<span>15 mA</span></div>
+    </div>
+    <div class="seg">
+      <button class="on">Code</button><button>Serial</button><button>Properties</button>
+    </div>
+    <div class="code" data-code="16"></div>
+  </aside>
+  <script src="icons.js"></script>
+  <script src="shared.js"></script>
+</html>

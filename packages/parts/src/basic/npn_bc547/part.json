@@ -1,0 +1,38 @@
+{
+  "id": "npn_bc547",
+  "name": "NPN transistor BC547",
+  "category": "basic",
+  "fidelity": "behavioural",
+  "properties": {
+    "type": "npn",
+    "hfe": 290,
+    "vce_max": 45,
+    "ic_max_a": 0.1,
+    "package": "TO-92"
+  },
+  "description": "A small NPN transistor for up to 100 mA: a little current into the base switches a bigger one on.",
+  "limits": [
+    "It works as a switch: on or off, not as an amplifier."
+  ],
+  "pins": [
+    {
+      "id": "C",
+      "label": "C",
+      "type": "passive"
+    },
+    {
+      "id": "B",
+      "label": "B",
+      "type": "passive"
+    },
+    {
+      "id": "E",
+      "label": "E",
+      "type": "passive"
+    }
+  ],
+  "model": "model.glb",
+  "thumbnail": "thumbnail.png",
+  "symbol": "symbol.svg",
+  "datasheet": null
+}

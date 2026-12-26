@@ -1,0 +1,82 @@
+{
+  "id": "relay_2ch",
+  "category": "actuators",
+  "fidelity": "behavioural",
+  "pins": [
+    {
+      "id": "GND",
+      "label": "GND",
+      "type": "gnd",
+      "voltage": 0
+    },
+    {
+      "id": "IN1",
+      "label": "IN1",
+      "type": "digital",
+      "voltage": 5
+    },
+    {
+      "id": "IN2",
+      "label": "IN2",
+      "type": "digital",
+      "voltage": 5
+    },
+    {
+      "id": "VCC",
+      "label": "VCC",
+      "type": "power",
+      "voltage": 5
+    },
+    {
+      "id": "NO1",
+      "label": "NO1",
+      "type": "terminal",
+      "voltage": 250
+    },
+    {
+      "id": "COM1",
+      "label": "COM1",
+      "type": "terminal",
+      "voltage": 250
+    },
+    {
+      "id": "NC1",
+      "label": "NC1",
+      "type": "terminal",
+      "voltage": 250
+    },
+    {
+      "id": "NO2",
+      "label": "NO2",
+      "type": "terminal",
+      "voltage": 250
+    },
+    {
+      "id": "COM2",
+      "label": "COM2",
+      "type": "terminal",
+      "voltage": 250
+    },
+    {
+      "id": "NC2",
+      "label": "NC2",
+      "type": "terminal",
+      "voltage": 250
+    }
+  ],
+  "model": "model.glb",
+  "thumbnail": "thumbnail.png",
+  "symbol": "symbol.svg",
+  "datasheet": null,
+  "name": "Relay module 2-channel 5 V",
+  "properties": {
+    "trigger": "low",
+    "coil_v": 5,
+    "contact_a": 10
+  },
+  "description": "Two switches for lamps, pumps or locks, each worked by one pin. A LOW input switches it on.",
+  "limits": [
+    "The click has no delay, and the contacts do not wear or spark.",
+    "The jumper between JD-VCC and VCC stays on, so the coils run from VCC."
+  ]
+}

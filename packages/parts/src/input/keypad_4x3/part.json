@@ -1,0 +1,93 @@
+{
+  "id": "keypad_4x3",
+  "name": "Keypad 4x3 membrane",
+  "category": "input",
+  "fidelity": "logic-level",
+  "description": "Twelve keys in 4 rows and 3 columns, like a telephone, read over 7 wires.",
+  "limits": [
+    "Presses are clean: contact bounce is not simulated."
+  ],
+  "properties": {
+    "layout": [
+      [
+        "1",
+        "2",
+        "3"
+      ],
+      [
+        "4",
+        "5",
+        "6"
+      ],
+      [
+        "7",
+        "8",
+        "9"
+      ],
+      [
+        "*",
+        "0",
+        "#"
+      ]
+    ],
+    "rows": [
+      "R1",
+      "R2",
+      "R3",
+      "R4"
+    ],
+    "cols": [
+      "C1",
+      "C2",
+      "C3"
+    ]
+  },
+  "pins": [
+    {
+      "id": "R1",
+      "label": "R1",
+      "type": "digital",
+      "voltage": 5
+    },
+    {
+      "id": "R2",
+      "label": "R2",
+      "type": "digital",
+      "voltage": 5
+    },
+    {
+      "id": "R3",
+      "label": "R3",
+      "type": "digital",
+      "voltage": 5
+    },
+    {
+      "id": "R4",
+      "label": "R4",
+      "type": "digital",
+      "voltage": 5
+    },
+    {
+      "id": "C1",
+      "label": "C1",
+      "type": "digital",
+      "voltage": 5
+    },
+    {
+      "id": "C2",
+      "label": "C2",
+      "type": "digital",
+      "voltage": 5
+    },
+    {
+      "id": "C3",
+      "label": "C3",
+      "type": "digital",
+      "voltage": 5
+    }
+  ],
+  "model": "model.glb",
+  "thumbnail": "thumbnail.png",
+  "symbol": "symbol.svg",
+  "datasheet": null
+}

@@ -1,0 +1,43 @@
+{
+  "id": "ir_remote_21",
+  "name": "IR remote 21-key (NEC)",
+  "category": "input",
+  "fidelity": "behavioural",
+  "description": "A small remote control. Click its keys while the project runs, and an IR receiver sees them.",
+  "limits": [
+    "It uses the NEC code only.",
+    "It is never too far away and never blocked by a wall."
+  ],
+  "properties": {
+    "protocol": "NEC",
+    "address": 0,
+    "keys": {
+      "CH-": 69,
+      "CH": 70,
+      "CH+": 71,
+      "|<<": 68,
+      ">>|": 64,
+      ">||": 67,
+      "-": 7,
+      "+": 21,
+      "EQ": 9,
+      "0": 22,
+      "100+": 25,
+      "200+": 13,
+      "1": 12,
+      "2": 24,
+      "3": 94,
+      "4": 8,
+      "5": 28,
+      "6": 90,
+      "7": 66,
+      "8": 82,
+      "9": 74
+    }
+  },
+  "pins": [],
+  "model": "model.glb",
+  "thumbnail": "thumbnail.png",
+  "symbol": "symbol.svg",
+  "datasheet": null
+}

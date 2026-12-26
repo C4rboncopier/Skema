@@ -1,0 +1,280 @@
+<!doctype html><meta charset="utf-8" /><title>Scene renderer for the mockups</title>
+<style>
+  body {
+    margin: 0;
+  }
+  canvas {
+    display: block;
+  }
+</style>
+<script type="importmap">
+  {
+    "imports": {
+      "three": "/node_modules/three/build/three.module.js",
+      "three/addons/": "/node_modules/three/examples/jsm/"
+    }
+  }
+</script>
+<script type="module">
+  import * as T from 'three'
+  import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
+  import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
+  const q = new URLSearchParams(location.search)
+  const kind = q.get('kind'),
+    dark = q.get('theme') === 'dark'
+  const L = {
+    studio: dark
+      ? { bg: '#1b1d22', ground: '#1f2127', key: 2.6, env: 0.42, shadow: 0.55 }
+      : { bg: '#e6e8ec', ground: '#eceef1', key: 2.6, env: 0.75, shadow: 0.22 },
+    mat: dark
+      ? {
+          bg: '#0c1512',
+          ground: '#0c1512',
+          key: 2.3,
+          env: 0.45,
+          shadow: 0.5,
+          mat: '#0f4a3c',
+          line: '#e7d36a',
+        }
+      : {
+          bg: '#dfe5df',
+          ground: '#dfe5df',
+          key: 2.8,
+          env: 0.75,
+          shadow: 0.3,
+          mat: '#1b7a62',
+          line: '#ffe98a',
+        },
+    map: dark
+      ? { bg: '#14161f', ground: '#14161f', key: 2.4, env: 0.5, shadow: 0.5, dot: '#343849' }
+      : { bg: '#f4f5f8', ground: '#f4f5f8', key: 2.6, env: 0.85, shadow: 0.2, dot: '#c3c8d6' },
+  }[kind]
+  const r = new T.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true })
+  r.setPixelRatio(2)
+  r.setSize(innerWidth, innerHeight)
+  document.body.append(r.domElement)
+  r.toneMapping = T.ACESFilmicToneMapping
+  r.shadowMap.enabled = true
+  r.shadowMap.type = T.PCFSoftShadowMap
+  const s = new T.Scene()
+  s.background = new T.Color(L.bg)
+  s.environment = new T.PMREMGenerator(r).fromScene(new RoomEnvironment(), 0.04).texture
+  s.environmentIntensity = L.env
+  const key = new T.DirectionalLight('#fff', L.key)
+  key.position.set(-0.25, 0.6, 0.3)
+  key.castShadow = true
+  key.shadow.mapSize.set(4096, 4096)
+  key.shadow.radius = 7
+  key.shadow.blurSamples = 25
+  key.shadow.bias = -0.0002
+  key.shadow.normalBias = 0.0004
+  Object.assign(key.shadow.camera, {
+    left: -0.45,
+    right: 0.45,
+    top: 0.45,
+    bottom: -0.45,
+    near: 0.1,
+    far: 1.5,
+  })
+  s.add(key)
+  // Ground: shadows only, so its colour is exactly the page's.
+  const g = new T.Mesh(new T.PlaneGeometry(8, 8), new T.ShadowMaterial({ opacity: L.shadow }))
+  g.rotation.x = -Math.PI / 2
+  g.receiveShadow = true
+  s.add(g)
+  const flat = (tex, w, h, y) => {
+    const m = new T.Mesh(
+      new T.PlaneGeometry(w, h),
+      new T.MeshBasicMaterial({ map: tex, transparent: true, toneMapped: false }),
+    )
+    m.rotation.x = -Math.PI / 2
+    m.position.y = y
+    s.add(m)
+    return m
+  }
+  const canvas = (w, h, draw) => {
+    const c = document.createElement('canvas')
+    c.width = w
+    c.height = h
+    draw(c.getContext('2d'))
+    const t = new T.CanvasTexture(c)
+    t.colorSpace = T.SRGBColorSpace
+    t.anisotropy = 16
+    return t
+  }
+  if (kind === 'mat') {
+    const W = 60,
+      H = 44,
+      k = 80
+    flat(
+      canvas(W * k, H * k, (c) => {
+        c.fillStyle = L.mat
+        c.beginPath()
+        c.roundRect(0, 0, W * k, H * k, 90)
+        c.fill()
+        c.strokeStyle = L.line
+        c.fillStyle = L.line
+        c.font = '600 58px sans-serif'
+        c.textAlign = 'center'
+        for (let x = 3; x <= W - 3; x++) {
+          const b = (x - 3) % 5 === 0
+          c.globalAlpha = b ? 0.5 : 0.16
+          c.lineWidth = b ? 5 : 3
+          c.beginPath()
+          c.moveTo(x * k, 3 * k)
+          c.lineTo(x * k, (H - 3) * k)
+          c.stroke()
+          if (b) {
+            c.globalAlpha = 0.8
+            c.fillText(x - 3, x * k, (H - 1.7) * k)
+          }
+        }
+        for (let y = 3; y <= H - 3; y++) {
+          const b = (y - 3) % 5 === 0
+          c.globalAlpha = b ? 0.5 : 0.16
+          c.lineWidth = b ? 5 : 3
+          c.beginPath()
+          c.moveTo(3 * k, y * k)
+          c.lineTo((W - 3) * k, y * k)
+          c.stroke()
+          if (b) {
+            c.globalAlpha = 0.8
+            c.fillText(y - 3, 2.1 * k, y * k + 20)
+          }
+        }
+      }),
+      0.6,
+      0.44,
+      -0.0004,
+    ).position.z = -0.03
+  }
+  if (kind === 'map') {
+    const t = canvas(256, 256, (c) => {
+      c.fillStyle = L.dot
+      c.beginPath()
+      c.arc(128, 128, 9, 0, 7)
+      c.fill()
+    })
+    t.wrapS = t.wrapT = T.RepeatWrapping
+    t.repeat.set(80, 80)
+    flat(t, 1.6, 1.6, -0.0004)
+  }
+  const parts = {
+    pi: ['boards/pi4b', -0.075, 0],
+    uno: ['boards/uno', 0.055, 0],
+    bb: ['prototyping/breadboard_170', -0.005, -0.075],
+    relay: ['actuators/relay_1ch', -0.165, -0.015, Math.PI],
+    sonar: ['sensors/ultrasonic_hcsr04', 0.075, 0.085],
+  }
+  const loader = new GLTFLoader(),
+    at = {}
+  for (const [id, [path, x, z, ry = 0]] of Object.entries(parts)) {
+    const o = (await loader.loadAsync(`/packages/parts/src/${path}/model.glb`)).scene
+    o.position.set(x, 0, z)
+    o.rotation.y = ry
+    o.traverse((m) => {
+      if (m.isMesh) {
+        m.castShadow = m.receiveShadow = true
+        if (/^sense_/.test(m.name) || /^sense_/.test(m.parent?.name ?? '')) m.visible = false
+      }
+    })
+    s.add(o)
+    o.updateMatrixWorld(true)
+    const box = new T.Box3().setFromObject(o)
+    o.position.y -= Math.min(0, box.min.y)
+    o.updateMatrixWorld(true)
+    at[id] = o
+  }
+  const pin = (id, p) => {
+    const n = at[id].getObjectByName('pin_' + p)
+    const v = new T.Vector3()
+    ;(n ?? at[id]).getWorldPosition(v)
+    return v
+  }
+  const bb = (c, row) => {
+    const a = pin('bb', 'a1'),
+      j = pin('bb', 'j17')
+    return new T.Vector3(a.x + ((j.x - a.x) * (c - 1)) / 16, a.y, a.z + (j.z - a.z) * row)
+  }
+  const wires = [
+    [pin('uno', 'D1'), bb(13, 0.1), 0],
+    [pin('pi', 'GPIO15'), bb(4, 0.1), 0],
+    [pin('uno', 'GND_3'), bb(15, 0.3), 3],
+    [pin('pi', 'GND_1'), bb(2, 0.3), 3],
+    [pin('sonar', 'VCC'), pin('uno', '5V'), 1],
+    [pin('sonar', 'GND'), pin('uno', 'GND_1'), 3],
+    [pin('sonar', 'TRIG'), pin('uno', 'D9'), 2],
+    [pin('sonar', 'ECHO'), pin('uno', 'D10'), 4],
+    [pin('relay', 'VCC'), pin('pi', '5V_1'), 1],
+    [pin('relay', 'GND'), pin('pi', 'GND_2'), 3],
+    [pin('relay', 'IN'), pin('pi', 'GPIO17'), 2],
+  ]
+  const col = {
+    studio: ['#7a5cff', '#e5484d', '#f5a524', '#2b2d33', '#12a594'],
+    mat: ['#f2f2ea', '#e5484d', '#ffd84a', '#1c1f1e', '#4fb7ff'],
+    map: ['#8a4dff', '#ef3e42', '#ff9d0a', dark ? '#8d93a8' : '#31364a', '#00a3a3'],
+  }[kind]
+  for (const [a, b, c] of wires) {
+    const d = a.distanceTo(b),
+      up = 0.018 + d * 0.24
+    const curve = new T.CatmullRomCurve3([
+      a.clone(),
+      a.clone().setY(a.y + 0.012),
+      a
+        .clone()
+        .lerp(b, 0.3)
+        .setY(Math.max(a.y, b.y) + up),
+      a
+        .clone()
+        .lerp(b, 0.7)
+        .setY(Math.max(a.y, b.y) + up),
+      b.clone().setY(b.y + 0.012),
+      b.clone(),
+    ])
+    const w = new T.Mesh(
+      new T.TubeGeometry(curve, 64, 0.00085, 12),
+      new T.MeshStandardMaterial({ color: col[c], roughness: 0.5 }),
+    )
+    w.castShadow = true
+    s.add(w)
+    for (const p of [a, b]) {
+      const h = new T.Mesh(
+        new T.BoxGeometry(0.0025, 0.011, 0.0025),
+        new T.MeshStandardMaterial({ color: '#17181a', roughness: 0.6 }),
+      )
+      h.position.copy(p).y += 0.0075
+      h.castShadow = true
+      s.add(h)
+    }
+  }
+  const A = innerWidth / innerHeight,
+    num = (k, d) => Number(q.get(k) ?? d)
+  let cam
+  if (kind === 'map') {
+    const h = num('size', 0.17)
+    cam = new T.OrthographicCamera(-h * A, h * A, h, -h, 0.01, 5)
+    cam.position.set(0.6, 0.62, 0.6)
+  } else {
+    cam = new T.PerspectiveCamera(num('fov', 26), A, 0.01, 8)
+    cam.position.set(num('x', 0.16), num('y', 0.42), num('z', 0.62))
+  }
+  cam.lookAt(num('tx', -0.02), 0, num('tz', -0.03))
+  cam.updateMatrixWorld()
+  r.render(s, cam)
+  // Where things land on screen, for labels in the mockups.
+  const px = (v) => {
+    const p = v.clone().project(cam)
+    return [Math.round(((p.x + 1) / 2) * innerWidth), Math.round(((1 - p.y) / 2) * innerHeight)]
+  }
+  window.at = Object.fromEntries(
+    Object.entries({
+      pi: at.pi.position,
+      uno: at.uno.position,
+      relay: at.relay.position,
+      sonar: at.sonar.position,
+      d9: pin('uno', 'D9'),
+      gpio17: pin('pi', 'GPIO17'),
+    }).map(([k, v]) => [k, px(v)]),
+  )
+  window.ready = true
+</script>

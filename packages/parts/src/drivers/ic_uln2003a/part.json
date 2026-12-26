@@ -1,0 +1,209 @@
+{
+  "id": "ic_uln2003a",
+  "name": "ULN2003A seven Darlington switches",
+  "category": "drivers",
+  "fidelity": "logic-level",
+  "properties": {},
+  "description": "Seven switches to ground for relays, motors and lamps (DIP-16). Up to 500 mA each.",
+  "info": {
+    "function": "Seven switches to ground for relays, motors and lamps (DIP-16). Up to 500 mA each.",
+    "package": "DIP-16",
+    "pinout": [
+      {
+        "pin": 1,
+        "id": "1B",
+        "label": "1B"
+      },
+      {
+        "pin": 2,
+        "id": "2B",
+        "label": "2B"
+      },
+      {
+        "pin": 3,
+        "id": "3B",
+        "label": "3B"
+      },
+      {
+        "pin": 4,
+        "id": "4B",
+        "label": "4B"
+      },
+      {
+        "pin": 5,
+        "id": "5B",
+        "label": "5B"
+      },
+      {
+        "pin": 6,
+        "id": "6B",
+        "label": "6B"
+      },
+      {
+        "pin": 7,
+        "id": "7B",
+        "label": "7B"
+      },
+      {
+        "pin": 8,
+        "id": "GND",
+        "label": "GND"
+      },
+      {
+        "pin": 9,
+        "id": "COM",
+        "label": "COM"
+      },
+      {
+        "pin": 10,
+        "id": "7C",
+        "label": "7C"
+      },
+      {
+        "pin": 11,
+        "id": "6C",
+        "label": "6C"
+      },
+      {
+        "pin": 12,
+        "id": "5C",
+        "label": "5C"
+      },
+      {
+        "pin": 13,
+        "id": "4C",
+        "label": "4C"
+      },
+      {
+        "pin": 14,
+        "id": "3C",
+        "label": "3C"
+      },
+      {
+        "pin": 15,
+        "id": "2C",
+        "label": "2C"
+      },
+      {
+        "pin": 16,
+        "id": "1C",
+        "label": "1C"
+      }
+    ],
+    "truthTable": {
+      "headers": [
+        "B",
+        "C"
+      ],
+      "rows": [
+        [
+          "H",
+          "connected to GND"
+        ],
+        [
+          "L",
+          "off"
+        ]
+      ]
+    },
+    "notes": [
+      "It only pulls down: the load goes between the supply and C.",
+      "COM goes to the supply of the load, for the built-in diodes.",
+      "On a breadboard the chip straddles the centre gap: pin 1 (by the notch) in row e or f at the left, the other row across the gap."
+    ]
+  },
+  "pins": [
+    {
+      "id": "1B",
+      "label": "1B",
+      "type": "digital",
+      "direction": "input"
+    },
+    {
+      "id": "2B",
+      "label": "2B",
+      "type": "digital",
+      "direction": "input"
+    },
+    {
+      "id": "3B",
+      "label": "3B",
+      "type": "digital",
+      "direction": "input"
+    },
+    {
+      "id": "4B",
+      "label": "4B",
+      "type": "digital",
+      "direction": "input"
+    },
+    {
+      "id": "5B",
+      "label": "5B",
+      "type": "digital",
+      "direction": "input"
+    },
+    {
+      "id": "6B",
+      "label": "6B",
+      "type": "digital",
+      "direction": "input"
+    },
+    {
+      "id": "7B",
+      "label": "7B",
+      "type": "digital",
+      "direction": "input"
+    },
+    {
+      "id": "GND",
+      "label": "GND",
+      "type": "passive",
+      "direction": "ground"
+    },
+    {
+      "id": "COM",
+      "label": "COM",
+      "type": "passive"
+    },
+    {
+      "id": "7C",
+      "label": "7C",
+      "type": "passive"
+    },
+    {
+      "id": "6C",
+      "label": "6C",
+      "type": "passive"
+    },
+    {
+      "id": "5C",
+      "label": "5C",
+      "type": "passive"
+    },
+    {
+      "id": "4C",
+      "label": "4C",
+      "type": "passive"
+    },
+    {
+      "id": "3C",
+      "label": "3C",
+      "type": "passive"
+    },
+    {
+      "id": "2C",
+      "label": "2C",
+      "type": "passive"
+    },
+    {
+      "id": "1C",
+      "label": "1C",
+      "type": "passive"
+    }
+  ],
+  "model": "model.glb",
+  "thumbnail": "thumbnail.png",
+  "symbol": "symbol.svg",
+  "datasheet": null
+}

@@ -1,0 +1,38 @@
+{
+  "id": "nmos_2n7000",
+  "name": "N-channel MOSFET 2N7000",
+  "category": "basic",
+  "fidelity": "behavioural",
+  "properties": {
+    "type": "nmos",
+    "vgs_th": 2.0,
+    "rds_on_ohm": 1.8,
+    "vds_max": 60,
+    "package": "TO-92"
+  },
+  "description": "A small MOSFET for up to 200 mA. A voltage on the gate switches it on, with no gate current.",
+  "limits": [
+    "It works as a switch: on or off."
+  ],
+  "pins": [
+    {
+      "id": "S",
+      "label": "S",
+      "type": "passive"
+    },
+    {
+      "id": "G",
+      "label": "G",
+      "type": "passive"
+    },
+    {
+      "id": "D",
+      "label": "D",
+      "type": "passive"
+    }
+  ],
+  "model": "model.glb",
+  "thumbnail": "thumbnail.png",
+  "symbol": "symbol.svg",
+  "datasheet": null
+}

@@ -1,0 +1,97 @@
+{
+  "arduinoCli": {
+    "version": "1.6.0",
+    "baseUrl": "https://github.com/arduino/arduino-cli/releases/download/v1.6.0",
+    "targets": {
+      "x86_64-pc-windows-msvc": {
+        "archive": "arduino-cli_1.6.0_Windows_64bit.zip",
+        "sha256": "2769b9b282ce597db9679d8ec14d726d57004ca4205ef4d7a795bf36b6cdc9d8",
+        "binaryName": "arduino-cli.exe"
+      },
+      "aarch64-pc-windows-msvc": {
+        "archive": "arduino-cli_1.6.0_Windows_ARM64.zip",
+        "sha256": "ac31be09fcb5ca34af5450ba5a3106ea23394561d6a187cb9f4074756d18b0c6",
+        "binaryName": "arduino-cli.exe"
+      },
+      "aarch64-apple-darwin": {
+        "archive": "arduino-cli_1.6.0_macOS_ARM64.tar.gz",
+        "sha256": "dc70f037fcbc8e7add892282bed5bab5eac317ff00bf0dd2f21e4a8e1d338a1c",
+        "binaryName": "arduino-cli"
+      },
+      "x86_64-apple-darwin": {
+        "archive": "arduino-cli_1.6.0_macOS_64bit.tar.gz",
+        "sha256": "af6a30cf5f57cc076b45fe55c6fd389440156f70706e7f8d3302a11a9fe32913",
+        "binaryName": "arduino-cli"
+      },
+      "x86_64-unknown-linux-gnu": {
+        "archive": "arduino-cli_1.6.0_Linux_64bit.tar.gz",
+        "sha256": "321ee249f44c78053234fec0f36101092bc6021bf24939e15e0cc2449c5ed250",
+        "binaryName": "arduino-cli"
+      },
+      "aarch64-unknown-linux-gnu": {
+        "archive": "arduino-cli_1.6.0_Linux_ARM64.tar.gz",
+        "sha256": "2ed4e1436bb3be1265966af8eba95dd25e28f3a9f92d0a58d371ed14dbaf550f",
+        "binaryName": "arduino-cli"
+      }
+    }
+  },
+  "zig": {
+    "version": "0.17.1",
+    "license": "MIT",
+    "baseUrl": "https://ziglang.org/download/0.17.1",
+    "targets": {
+      "x86_64-pc-windows-msvc": {
+        "archive": "zig-x86_64-windows-0.17.1.zip",
+        "sha256": "b03f477a1943673e02aca0f570e8030dffd536ce1f45cbc4d3326ec31159562e",
+        "sizeBytes": 100343666,
+        "rootDir": "zig-x86_64-windows-0.17.1",
+        "binaryName": "zig.exe"
+      },
+      "aarch64-pc-windows-msvc": {
+        "archive": "zig-aarch64-windows-0.17.1.zip",
+        "sha256": "4789895bdb1e312a2ea73b2a7c0a0cc8d2ab62ba6976e834a7c54cf443377c15",
+        "sizeBytes": 96063469,
+        "rootDir": "zig-aarch64-windows-0.17.1",
+        "binaryName": "zig.exe"
+      },
+      "aarch64-apple-darwin": {
+        "archive": "zig-aarch64-macos-0.17.1.tar.xz",
+        "sha256": "75f1bc7a1e9852f17ec9a0c1895f767c4ec56d46bc8a834920eece1d0359dd8d",
+        "sizeBytes": 54001240,
+        "rootDir": "zig-aarch64-macos-0.17.1",
+        "binaryName": "zig"
+      },
+      "x86_64-apple-darwin": {
+        "archive": "zig-x86_64-macos-0.17.1.tar.xz",
+        "sha256": "9af07b20319fbd0c92ee46ad23e81d6a782b1aaea2cfb8dcbff35f1d2c7ddbb7",
+        "sizeBytes": 59496824,
+        "rootDir": "zig-x86_64-macos-0.17.1",
+        "binaryName": "zig"
+      },
+      "x86_64-unknown-linux-gnu": {
+        "archive": "zig-x86_64-linux-0.17.1.tar.xz",
+        "sha256": "3581863e3cbcfd0fce0efc682ce7e9e93da96668a977791d356a26d2a7e9b17a",
+        "sizeBytes": 57411036,
+        "rootDir": "zig-x86_64-linux-0.17.1",
+        "binaryName": "zig"
+      },
+      "aarch64-unknown-linux-gnu": {
+        "archive": "zig-aarch64-linux-0.17.1.tar.xz",
+        "sha256": "a1546d5646eb184437918d6635ca6b762a0e889eac09cef720ee7a1ed3fe7795",
+        "sizeBytes": 52977364,
+        "rootDir": "zig-aarch64-linux-0.17.1",
+        "binaryName": "zig"
+      }
+    }
+  },
+  "cores": {
+    "avr": {
+      "id": "arduino:avr",
+      "version": "1.8.6"
+    }
+  },
+  "additionalUrls": [
+    "https://espressif.github.io/arduino-esp32/package_esp32_index.json",
+    "https://github.com/earlephilhower/arduino-pico/releases/download/global/package_rp2040_index.json"
+  ]
+}

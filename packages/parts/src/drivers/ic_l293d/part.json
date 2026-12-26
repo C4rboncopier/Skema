@@ -1,0 +1,245 @@
+{
+  "id": "ic_l293d",
+  "name": "L293D dual motor driver",
+  "category": "drivers",
+  "fidelity": "logic-level",
+  "properties": {
+    "vcc_range": [
+      4.5,
+      7
+    ]
+  },
+  "description": "Runs two DC motors both ways, or one stepper (DIP-16). Up to 600 mA for each output.",
+  "info": {
+    "function": "Runs two DC motors both ways, or one stepper (DIP-16). Up to 600 mA for each output.",
+    "package": "DIP-16",
+    "pinout": [
+      {
+        "pin": 1,
+        "id": "EN12",
+        "label": "EN1,2"
+      },
+      {
+        "pin": 2,
+        "id": "1A",
+        "label": "1A"
+      },
+      {
+        "pin": 3,
+        "id": "1Y",
+        "label": "1Y"
+      },
+      {
+        "pin": 4,
+        "id": "GND",
+        "label": "GND"
+      },
+      {
+        "pin": 5,
+        "id": "GND2",
+        "label": "GND"
+      },
+      {
+        "pin": 6,
+        "id": "2Y",
+        "label": "2Y"
+      },
+      {
+        "pin": 7,
+        "id": "2A",
+        "label": "2A"
+      },
+      {
+        "pin": 8,
+        "id": "VS",
+        "label": "VS (motor)"
+      },
+      {
+        "pin": 9,
+        "id": "EN34",
+        "label": "EN3,4"
+      },
+      {
+        "pin": 10,
+        "id": "3A",
+        "label": "3A"
+      },
+      {
+        "pin": 11,
+        "id": "3Y",
+        "label": "3Y"
+      },
+      {
+        "pin": 12,
+        "id": "GND3",
+        "label": "GND"
+      },
+      {
+        "pin": 13,
+        "id": "GND4",
+        "label": "GND"
+      },
+      {
+        "pin": 14,
+        "id": "4Y",
+        "label": "4Y"
+      },
+      {
+        "pin": 15,
+        "id": "4A",
+        "label": "4A"
+      },
+      {
+        "pin": 16,
+        "id": "VCC",
+        "label": "VCC"
+      }
+    ],
+    "truthTable": {
+      "headers": [
+        "EN",
+        "A",
+        "Y"
+      ],
+      "rows": [
+        [
+          "H",
+          "H",
+          "H"
+        ],
+        [
+          "H",
+          "L",
+          "L"
+        ],
+        [
+          "L",
+          "x",
+          "off"
+        ]
+      ]
+    },
+    "notes": [
+      "Supply 4.5 V to 7 V between VCC and GND.",
+      "VCC is 5 V for the chip, VS is the motor supply (4.5 V to 36 V). Join all grounds.",
+      "About 1.4 V is lost inside, so a 6 V supply gives the motor about 3.2 V.",
+      "PWM on EN1,2 or EN3,4 sets the speed.",
+      "On a breadboard the chip straddles the centre gap: pin 1 (by the notch) in row e or f at the left, the other row across the gap."
+    ]
+  },
+  "pins": [
+    {
+      "id": "EN12",
+      "label": "EN1,2",
+      "type": "digital",
+      "direction": "input"
+    },
+    {
+      "id": "1A",
+      "label": "1A",
+      "type": "digital",
+      "direction": "input"
+    },
+    {
+      "id": "1Y",
+      "label": "1Y",
+      "type": "digital",
+      "direction": "output"
+    },
+    {
+      "id": "GND",
+      "label": "GND",
+      "type": "passive",
+      "direction": "ground"
+    },
+    {
+      "id": "GND2",
+      "label": "GND",
+      "type": "passive",
+      "direction": "ground"
+    },
+    {
+      "id": "2Y",
+      "label": "2Y",
+      "type": "digital",
+      "direction": "output"
+    },
+    {
+      "id": "2A",
+      "label": "2A",
+      "type": "digital",
+      "direction": "input"
+    },
+    {
+      "id": "VS",
+      "label": "VS (motor)",
+      "type": "power",
+      "direction": "input",
+      "input_max_v": 36
+    },
+    {
+      "id": "EN34",
+      "label": "EN3,4",
+      "type": "digital",
+      "direction": "input"
+    },
+    {
+      "id": "3A",
+      "label": "3A",
+      "type": "digital",
+      "direction": "input"
+    },
+    {
+      "id": "3Y",
+      "label": "3Y",
+      "type": "digital",
+      "direction": "output"
+    },
+    {
+      "id": "GND3",
+      "label": "GND",
+      "type": "passive",
+      "direction": "ground"
+    },
+    {
+      "id": "GND4",
+      "label": "GND",
+      "type": "passive",
+      "direction": "ground"
+    },
+    {
+      "id": "4Y",
+      "label": "4Y",
+      "type": "digital",
+      "direction": "output"
+    },
+    {
+      "id": "4A",
+      "label": "4A",
+      "type": "digital",
+      "direction": "input"
+    },
+    {
+      "id": "VCC",
+      "label": "VCC",
+      "type": "power",
+      "direction": "input",
+      "input_max_v": 7
+    }
+  ],
+  "connectivity": {
+    "kind": "groups",
+    "groups": [
+      [
+        "GND",
+        "GND2",
+        "GND3",
+        "GND4"
+      ]
+    ]
+  },
+  "model": "model.glb",
+  "thumbnail": "thumbnail.png",
+  "symbol": "symbol.svg",
+  "datasheet": null
+}

@@ -1,0 +1,43 @@
+{
+  "id": "bme280",
+  "name": "Weather sensor BME280",
+  "category": "sensors",
+  "fidelity": "behavioural",
+  "properties": {
+    "i2c_address": "0x76"
+  },
+  "description": "Measures temperature, humidity and air pressure over I2C, and so also the height above the sea.",
+  "limits": [
+    "Only I2C is simulated, not SPI. Filtering and forced-mode timing are simplified."
+  ],
+  "pins": [
+    {
+      "id": "VCC",
+      "label": "VCC",
+      "type": "power",
+      "voltage": 5
+    },
+    {
+      "id": "GND",
+      "label": "GND",
+      "type": "gnd",
+      "voltage": 0
+    },
+    {
+      "id": "SCL",
+      "label": "SCL",
+      "type": "i2c",
+      "voltage": 5
+    },
+    {
+      "id": "SDA",
+      "label": "SDA",
+      "type": "i2c",
+      "voltage": 5
+    }
+  ],
+  "model": "model.glb",
+  "thumbnail": "thumbnail.png",
+  "symbol": "symbol.svg",
+  "datasheet": null
+}

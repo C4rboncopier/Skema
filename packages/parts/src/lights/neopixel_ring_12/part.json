@@ -1,0 +1,44 @@
+{
+  "id": "neopixel_ring_12",
+  "name": "NeoPixel ring 12 x WS2812B",
+  "category": "lights",
+  "fidelity": "behavioural",
+  "properties": {
+    "pixels": 12,
+    "order": "GRB"
+  },
+  "description": "12 colour LEDs in a circle on one data wire, for clocks and lamps.",
+  "limits": [
+    "Each LED is set by the data it gets; the current it draws is not limited."
+  ],
+  "pins": [
+    {
+      "id": "VCC",
+      "label": "5V",
+      "type": "power",
+      "voltage": 5
+    },
+    {
+      "id": "DIN",
+      "label": "DIN",
+      "type": "digital",
+      "voltage": 5
+    },
+    {
+      "id": "DOUT",
+      "label": "DOUT",
+      "type": "digital",
+      "voltage": 5
+    },
+    {
+      "id": "GND",
+      "label": "GND",
+      "type": "gnd",
+      "voltage": 0
+    }
+  ],
+  "model": "model.glb",
+  "thumbnail": "thumbnail.png",
+  "symbol": "symbol.svg",
+  "datasheet": null
+}

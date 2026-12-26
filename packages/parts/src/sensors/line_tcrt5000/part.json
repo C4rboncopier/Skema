@@ -1,0 +1,59 @@
+{
+  "id": "line_tcrt5000",
+  "name": "Line sensor TCRT5000",
+  "category": "sensors",
+  "fidelity": "behavioural",
+  "properties": {
+    "threshold": 0.5
+  },
+  "description": "Tells light from dark ground by its reflection, for line-following robots. DO goes HIGH over black.",
+  "controls": [
+    {
+      "kind": "slider",
+      "id": "ground",
+      "label": "Ground brightness",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "start": 90,
+      "springBack": false,
+      "action": {
+        "kind": "script"
+      },
+      "unit": "%"
+    }
+  ],
+  "limits": [
+    "Set what is under it with the Ground control: 0 % is black tape, 100 % is white paper."
+  ],
+  "pins": [
+    {
+      "id": "VCC",
+      "label": "VCC",
+      "type": "power",
+      "voltage": 5
+    },
+    {
+      "id": "GND",
+      "label": "GND",
+      "type": "gnd",
+      "voltage": 0
+    },
+    {
+      "id": "DO",
+      "label": "DO",
+      "type": "digital",
+      "voltage": 5
+    },
+    {
+      "id": "AO",
+      "label": "AO",
+      "type": "analog",
+      "voltage": 5
+    }
+  ],
+  "model": "model.glb",
+  "thumbnail": "thumbnail.png",
+  "symbol": "symbol.svg",
+  "datasheet": null
+}

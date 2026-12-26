@@ -1,0 +1,26 @@
+{
+  "id": "arm_base",
+  "name": "Robot arm base (open)",
+  "category": "mechanics",
+  "fidelity": "behavioural",
+  "properties": {},
+  "description": "The stand of a robot arm. A gearbox with its motor hangs under the top plate, and the turntable goes on its shaft. It also holds a barrier, a turning sign or anything else that turns on a motor.",
+  "limits": [
+    "It stands by itself: Skema does not work out whether the arm would tip it over."
+  ],
+  "seats": [
+    {
+      "header": "gear_face",
+      "origin": [
+        0.0,
+        0.112,
+        0.0
+      ]
+    }
+  ],
+  "pins": [],
+  "model": "model.glb",
+  "thumbnail": "thumbnail.png",
+  "symbol": null,
+  "datasheet": null
+}

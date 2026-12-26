@@ -1,0 +1,49 @@
+{
+  "id": "rgb_led_module",
+  "name": "RGB LED module",
+  "category": "lights",
+  "fidelity": "behavioural",
+  "pins": [
+    {
+      "id": "R",
+      "label": "R",
+      "type": "pwm",
+      "voltage": 5
+    },
+    {
+      "id": "G",
+      "label": "G",
+      "type": "pwm",
+      "voltage": 5
+    },
+    {
+      "id": "B",
+      "label": "B",
+      "type": "pwm",
+      "voltage": 5
+    },
+    {
+      "id": "GND",
+      "label": "GND",
+      "type": "gnd",
+      "voltage": 0
+    }
+  ],
+  "model": "model.glb",
+  "thumbnail": "thumbnail.png",
+  "symbol": "symbol.svg",
+  "datasheet": null,
+  "properties": {
+    "common": "cathode",
+    "resistance": 150,
+    "forward_voltage": {
+      "r": 2.0,
+      "g": 3.0,
+      "b": 3.0
+    }
+  },
+  "description": "A red, green and blue lamp in one, with its resistors on the board. HIGH or PWM on R, G and B mixes the colour.",
+  "limits": [
+    "Its colours are mixed from the current through each part of the lamp, so one that has less power looks dimmer."
+  ]
+}

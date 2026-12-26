@@ -1,0 +1,54 @@
+{
+  "id": "button_arcade",
+  "name": "Arcade button 30 mm",
+  "category": "input",
+  "fidelity": "behavioural",
+  "controls": [
+    {
+      "kind": "button",
+      "id": "press",
+      "label": "Press",
+      "action": {
+        "kind": "connect_pins",
+        "pins": [
+          "1",
+          "2"
+        ]
+      },
+      "spot": {
+        "position": [
+          0.0,
+          0.0442,
+          0.0
+        ],
+        "sizeMm": [
+          26,
+          26
+        ],
+        "rotationDeg": 0,
+        "featureId": "cap"
+      }
+    }
+  ],
+  "pins": [
+    {
+      "id": "1",
+      "label": "1",
+      "type": "passive"
+    },
+    {
+      "id": "2",
+      "label": "2",
+      "type": "passive"
+    }
+  ],
+  "model": "model.glb",
+  "thumbnail": "thumbnail.png",
+  "symbol": "symbol.svg",
+  "datasheet": null,
+  "properties": {},
+  "description": "A big round push button for games and machines: its two wires are joined while you press it.",
+  "limits": [
+    "The contact does not bounce."
+  ]
+}

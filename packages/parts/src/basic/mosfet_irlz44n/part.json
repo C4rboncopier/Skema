@@ -1,0 +1,40 @@
+{
+  "id": "mosfet_irlz44n",
+  "name": "N-channel MOSFET (logic level)",
+  "category": "basic",
+  "fidelity": "behavioural",
+  "description": "An electronic switch for bigger loads that a 3.3 V or 5 V pin can turn on directly.",
+  "limits": [
+    "It works as a switch, fully on or off. It does not amplify.",
+    "Current and voltage ratings are not checked.",
+    "PWM on the gate runs a motor or fan at full speed."
+  ],
+  "properties": {
+    "type": "nmos",
+    "vgs_th": 2.0,
+    "rds_on_ohm": 0.022,
+    "vds_max": 55,
+    "package": "TO-220"
+  },
+  "pins": [
+    {
+      "id": "G",
+      "label": "G",
+      "type": "passive"
+    },
+    {
+      "id": "D",
+      "label": "D",
+      "type": "passive"
+    },
+    {
+      "id": "S",
+      "label": "S",
+      "type": "passive"
+    }
+  ],
+  "model": "model.glb",
+  "thumbnail": "thumbnail.png",
+  "symbol": "symbol.svg",
+  "datasheet": null
+}

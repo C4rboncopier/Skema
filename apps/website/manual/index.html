@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Skema manual</title>
+    <meta
+      name="description"
+      content="How to use Skema: placing parts, wiring, code, the live map, networks, dashboards and building it for real."
+    />
+    <meta property="og:title" content="Skema manual" />
+    <meta property="og:description" content="How to use Skema" />
+    <meta name="theme-color" content="#f4f5f8" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#14161f" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/hanken-grotesk.woff" as="font" type="font/woff" crossorigin />
+    <script src="/theme.js"></script>
+    <link rel="stylesheet" href="/src/manual.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to the page</a>
+
+    <header class="top">
+      <a class="brand" href="/" aria-label="Skema, to the front page">
+        <svg class="logo" viewBox="196 176 632 672" aria-hidden="true" fill="none">
+          <g stroke-width="112" stroke-linejoin="round" stroke-linecap="round">
+            <path class="logo-red" pathLength="1" d="M752 262H424L300 386v2l124 124h88" />
+            <path class="logo-blue" pathLength="1" d="M512 512h88l124 124v2L600 762H272" />
+          </g>
+          <circle cx="512" cy="512" r="88" stroke-width="60" />
+        </svg>
+        <span>Skema</span>
+      </a>
+      <button class="theme" type="button" aria-label="Switch between light and dark">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="8" />
+          <path class="theme-half" d="M12 4a8 8 0 0 1 0 16Z" />
+        </svg>
+      </button>
+      <a class="button small" href="/#download">Download</a>
+    </header>
+
+    <main id="main" class="manual">
+      <nav class="manual-nav" aria-label="Chapters">
+        <details class="nav-box" open>
+          <summary>Chapters</summary>
+          <label class="search">
+            <!--search-->
+            <input type="search" placeholder="Search the manual" aria-label="Search the manual" />
+          </label>
+          <ol class="nav-list">
+            <!--manual-nav-->
+          </ol>
+        </details>
+      </nav>
+      <article class="manual-pages">
+        <header class="manual-top">
+          <h1>Manual</h1>
+          <p class="lead">
+            How to build, run and understand a project in Skema. The same help is inside the app,
+            under the ? at the top right.
+          </p>
+        </header>
+        <p class="nothing" hidden>Nothing found. Try one word, such as “relay”.</p>
+        <!--manual-->
+      </article>
+    </main>
+
+    <footer>
+      <!--foot-->
+    </footer>
+    <script type="module" src="/src/manual.ts"></script>
+  </body>
+</html>

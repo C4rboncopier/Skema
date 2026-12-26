@@ -1,0 +1,33 @@
+{
+  "id": "motor_n20",
+  "name": "Gear motor N20 (6 V, 100 rpm)",
+  "category": "actuators",
+  "fidelity": "behavioural",
+  "properties": {
+    "v_nominal": 6.0,
+    "rpm_no_load": 100,
+    "stall_a": 0.7
+  },
+  "description": "A tiny motor with a metal gearbox: slow and strong, for small robots and grippers.",
+  "limits": [
+    "The load on its shaft is not simulated."
+  ],
+  "pins": [
+    {
+      "id": "positive",
+      "label": "+ (red)",
+      "type": "power",
+      "voltage": 6
+    },
+    {
+      "id": "negative",
+      "label": "- (black)",
+      "type": "gnd",
+      "voltage": 0
+    }
+  ],
+  "model": "model.glb",
+  "thumbnail": "thumbnail.png",
+  "symbol": "symbol.svg",
+  "datasheet": null
+}

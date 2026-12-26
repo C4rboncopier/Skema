@@ -1,0 +1,36 @@
+{
+  "id": "pot_trimmer_10k",
+  "name": "Trimmer 10 kΩ",
+  "category": "input",
+  "fidelity": "logic-level",
+  "description": "A small adjusting screw that gives a voltage between its two ends.",
+  "limits": [
+    "It turns evenly from end to end, and its resistance does not load the circuit."
+  ],
+  "properties": {
+    "resistance": 10000,
+    "taper": "linear",
+    "angle_deg": 130
+  },
+  "pins": [
+    {
+      "id": "1",
+      "label": "1",
+      "type": "passive"
+    },
+    {
+      "id": "wiper",
+      "label": "W",
+      "type": "passive"
+    },
+    {
+      "id": "3",
+      "label": "3",
+      "type": "passive"
+    }
+  ],
+  "model": "model.glb",
+  "thumbnail": "thumbnail.png",
+  "symbol": "symbol.svg",
+  "datasheet": null
+}

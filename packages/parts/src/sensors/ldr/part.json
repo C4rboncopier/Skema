@@ -1,0 +1,31 @@
+{
+  "id": "ldr",
+  "name": "Photoresistor (LDR)",
+  "category": "sensors",
+  "fidelity": "behavioural",
+  "description": "Its resistance falls as light gets brighter. Use it with a 10 kΩ resistor to read the light.",
+  "limits": [
+    "The numbers are typical ones. A real sensor needs calibration."
+  ],
+  "properties": {
+    "r_dark_ohm": 1000000.0,
+    "r_10lux_ohm": 10000,
+    "gamma": 0.7
+  },
+  "pins": [
+    {
+      "id": "1",
+      "label": "1",
+      "type": "passive"
+    },
+    {
+      "id": "2",
+      "label": "2",
+      "type": "passive"
+    }
+  ],
+  "model": "model.glb",
+  "thumbnail": "thumbnail.png",
+  "symbol": "symbol.svg",
+  "datasheet": null
+}

@@ -1,0 +1,43 @@
+{
+  "id": "fsr402",
+  "name": "Force sensor FSR 402",
+  "category": "sensors",
+  "fidelity": "behavioural",
+  "controls": [
+    {
+      "kind": "slider",
+      "id": "force",
+      "label": "Force",
+      "min": 0,
+      "max": 20,
+      "step": 0.1,
+      "start": 0,
+      "springBack": false,
+      "action": {
+        "kind": "script"
+      },
+      "unit": "N"
+    }
+  ],
+  "pins": [
+    {
+      "id": "1",
+      "label": "1",
+      "type": "passive"
+    },
+    {
+      "id": "2",
+      "label": "2",
+      "type": "passive"
+    }
+  ],
+  "model": "model.glb",
+  "thumbnail": "thumbnail.png",
+  "symbol": "symbol.svg",
+  "datasheet": null,
+  "properties": {},
+  "description": "A pad that lets more current through the harder it is pressed: no force is an open circuit, 1 N is about 6 kΩ and 10 N about 1 kΩ. For grippers and doors.",
+  "limits": [
+    "Press it with its slider. Parts of the scene do not press it."
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "id": "regulator_7805",
+  "name": "Voltage regulator 7805",
+  "category": "power",
+  "fidelity": "behavioural",
+  "description": "Turns 7 V or more into a steady 5 V.",
+  "limits": [
+    "Heat and the 1 A limit are not simulated.",
+    "Below about 7 V in, the output drops."
+  ],
+  "properties": {
+    "vout": 5,
+    "vin_min": 7,
+    "vin_max": 35,
+    "iout_max_a": 1,
+    "dropout_v": 2,
+    "package": "TO-220"
+  },
+  "pins": [
+    {
+      "id": "IN",
+      "label": "IN",
+      "type": "power",
+      "direction": "input"
+    },
+    {
+      "id": "GND",
+      "label": "GND",
+      "type": "gnd"
+    },
+    {
+      "id": "OUT",
+      "label": "OUT",
+      "type": "power"
+    }
+  ],
+  "model": "model.glb",
+  "thumbnail": "thumbnail.png",
+  "symbol": "symbol.svg",
+  "datasheet": null
+}

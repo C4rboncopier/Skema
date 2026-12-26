@@ -1,0 +1,54 @@
+{
+  "id": "switch_rocker",
+  "name": "Rocker switch",
+  "category": "input",
+  "fidelity": "behavioural",
+  "properties": {},
+  "description": "An on and off switch for a whole circuit: its two wires stay joined until you switch it back.",
+  "controls": [
+    {
+      "kind": "switch",
+      "id": "on",
+      "label": "On",
+      "action": {
+        "kind": "connect_pins",
+        "pins": [
+          "1",
+          "2"
+        ]
+      },
+      "start": false,
+      "spot": {
+        "position": [
+          0.0,
+          0.0176,
+          0.0
+        ],
+        "sizeMm": [
+          18,
+          13
+        ],
+        "rotationDeg": 0
+      }
+    }
+  ],
+  "limits": [
+    "The contact does not bounce."
+  ],
+  "pins": [
+    {
+      "id": "1",
+      "label": "1",
+      "type": "passive"
+    },
+    {
+      "id": "2",
+      "label": "2",
+      "type": "passive"
+    }
+  ],
+  "model": "model.glb",
+  "thumbnail": "thumbnail.png",
+  "symbol": "symbol.svg",
+  "datasheet": null
+}

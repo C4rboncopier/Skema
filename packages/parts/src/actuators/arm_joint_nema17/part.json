@@ -1,0 +1,92 @@
+{
+  "id": "arm_joint_nema17",
+  "name": "Robot arm joint (NEMA 17 with gears)",
+  "category": "actuators",
+  "fidelity": "behavioural",
+  "properties": {
+    "steps_per_turn": 200,
+    "coil_a": 1.68,
+    "holding_ncm": 39,
+    "gear_ratio": 10
+  },
+  "description": "A closed joint of a robot arm. Inside are a stepper motor and a planetary gearbox in one piece: 10 turns of the motor are one turn of the joint, with almost ten times the force. It needs a stepper driver such as the A4988 or a CNC shield.",
+  "mount": {
+    "header": "arm_joint",
+    "headerPins": [
+      "A1",
+      "A2",
+      "B1",
+      "B2"
+    ],
+    "pinMap": {
+      "A1": "J1_A1",
+      "A2": "J1_A2",
+      "B1": "J1_B1",
+      "B2": "J1_B2"
+    }
+  },
+  "limits": [
+    "Buy it as a geared stepper motor: NEMA 17, 39 mm long, with a 10 to 1 planetary gearbox of 41 mm. The housing round it is a shape of Skema that you would print.",
+    "The gearbox of the real one takes 3.5 N·m at most. Skema does not check the load.",
+    "It loses steps above about 10 turns of the motor a second, not under a load."
+  ],
+  "seats": [
+    {
+      "header": "arm_flange",
+      "origin": [
+        0.0,
+        0.09,
+        0.0
+      ],
+      "turns": true
+    }
+  ],
+  "gear": 10,
+  "cable": {
+    "J1_A1": "J2_A1",
+    "J1_A2": "J2_A2",
+    "J1_B1": "J2_B1",
+    "J1_B2": "J2_B2",
+    "J2_A1": "J3_A1",
+    "J2_A2": "J3_A2",
+    "J2_B1": "J3_B1",
+    "J2_B2": "J3_B2",
+    "TOOL_PLUS": "TOOL_PLUS",
+    "TOOL_MINUS": "TOOL_MINUS"
+  },
+  "plug": {
+    "kind": "stepper_4pin",
+    "pins": [
+      "A1",
+      "A2",
+      "B1",
+      "B2"
+    ]
+  },
+  "pins": [
+    {
+      "id": "A1",
+      "label": "A+ (black)",
+      "type": "passive"
+    },
+    {
+      "id": "A2",
+      "label": "A- (green)",
+      "type": "passive"
+    },
+    {
+      "id": "B1",
+      "label": "B+ (red)",
+      "type": "passive"
+    },
+    {
+      "id": "B2",
+      "label": "B- (blue)",
+      "type": "passive"
+    }
+  ],
+  "model": "model.glb",
+  "thumbnail": "thumbnail.png",
+  "symbol": "symbol.svg",
+  "datasheet": null
+}

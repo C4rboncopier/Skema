@@ -1,0 +1,40 @@
+{
+  "id": "arm_turntable",
+  "name": "Robot arm turntable (open)",
+  "category": "mechanics",
+  "fidelity": "behavioural",
+  "properties": {},
+  "description": "The part of a robot arm that turns on the base. Its upright plate holds the gearbox and the motor of the shoulder.",
+  "mount": {
+    "header": "hub",
+    "headerPins": [],
+    "stops": [
+      -170,
+      170
+    ]
+  },
+  "limits": [
+    "It turns up to 170 degrees each way, so that the wires do not wind up. A motor that drives on loses steps."
+  ],
+  "seats": [
+    {
+      "header": "gear_face",
+      "origin": [
+        0.0,
+        0.041,
+        -0.028
+      ],
+      "rotation": [
+        0.7071067811865476,
+        0,
+        0,
+        0.7071067811865476
+      ]
+    }
+  ],
+  "pins": [],
+  "model": "model.glb",
+  "thumbnail": "thumbnail.png",
+  "symbol": null,
+  "datasheet": null
+}

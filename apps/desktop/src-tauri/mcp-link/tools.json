@@ -1,0 +1,6896 @@
+[
+  {
+    "name": "get_project",
+    "title": "get project",
+    "description": "Overview of the open project: name, every placed part (id, library part, name), boards with their firmware file, source file paths and counts. Start here, then use the specific inspect commands.",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {}
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "get_scene_graph",
+    "title": "get scene graph",
+    "description": "The 3D scene: every part with its position (metres), rotation (quaternion) and properties, plus environment, zones and moving objects (`people`: persons, cars, balls and own 3D files) and water (`environment.water`: tanks, pots, taps, hoses, rain) and fire (`environment.fire`: candles, fires, smoke sources, burnable boxes). Room model files are listed without their data.",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {}
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "get_wiring",
+    "title": "get wiring",
+    "description": "All wires, and the nets they form (groups of pins joined by wires, written \"partId.pinId\"). Breadboard strips are not expanded: wires into the same breadboard strip appear as separate nets.",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {}
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "get_building_guide",
+    "title": "get building guide",
+    "description": "How to build a clean, correctly connected circuit in Skema: breadboard hole coordinates, rail numbering, which parts seat in holes, wire ends, colours, custom parts and the checks to run. Read it once before placing or wiring parts.",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {}
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "rename_project",
+    "title": "rename project",
+    "description": "Rename the open project. (Changes the project.)",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        }
+      },
+      "required": [
+        "name"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "add_part",
+    "title": "add part",
+    "description": "Place a part from the library in the scene. partId is a library id such as \"uno\" or \"led_5mm\"; id must be new and unique in the project. An expansion board (a shield such as \"shield_lcd_keypad\") can be mounted on a host board instead of placed on its own: pass mountOn {hostId, header?}; it snaps onto the host, its pins join the host pins (no wires) and it moves with the host. (Changes the project.)",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "partId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "transform": {
+          "type": "object",
+          "properties": {
+            "position": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "items": false,
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "rotation": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "items": false,
+              "minItems": 4,
+              "maxItems": 4
+            },
+            "scale": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          },
+          "required": [
+            "position",
+            "rotation",
+            "scale"
+          ]
+        },
+        "mountOn": {
+          "type": "object",
+          "properties": {
+            "hostId": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Id of the host part instance (a board, or a shield with pass-through headers)."
+            },
+            "header": {
+              "description": "Which header of the host; default: the one the board is made for (arduino_r3 for Uno shields).",
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "hostId"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "partId",
+        "name"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "add_device",
+    "title": "add device",
+    "description": "Place a programmable board (Uno, Mega, ESP32, Pico, Raspberry Pi...) AND link it to a firmware file in one undoable step. Use write_file afterwards to set the code. id defaults to a free \"board-N\". (Changes the project.)",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "partId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "transform": {
+          "type": "object",
+          "properties": {
+            "position": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "items": false,
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "rotation": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "items": false,
+              "minItems": 4,
+              "maxItems": 4
+            },
+            "scale": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          },
+          "required": [
+            "position",
+            "rotation",
+            "scale"
+          ]
+        },
+        "language": {
+          "default": "arduino",
+          "type": "string",
+          "enum": [
+            "arduino",
+            "micropython",
+            "python"
+          ]
+        },
+        "mainFile": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sketch": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "partId"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "duplicate_part",
+    "title": "duplicate part",
+    "description": "Duplicate a placed part with its overridden properties and pin labels, offset 2 cm to the side by default. (Changes the project.)",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "sourceId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "newId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "transform": {
+          "type": "object",
+          "properties": {
+            "position": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "items": false,
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "rotation": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "items": false,
+              "minItems": 4,
+              "maxItems": 4
+            },
+            "scale": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          },
+          "required": [
+            "position",
+            "rotation",
+            "scale"
+          ]
+        }
+      },
+      "required": [
+        "sourceId",
+        "newId",
+        "name"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "remove_part",
+    "title": "remove part",
+    "description": "Delete a placed part. Its wires and its device (firmware link) are removed too. Boards mounted on it stay where they are, unmounted. (Changes the project.)",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "move_part",
+    "title": "move part",
+    "description": "Set the position (metres), rotation (quaternion x,y,z,w) and scale of a part. Everything on it goes along and keeps its place: boards mounted on it (a stack of shields) and, for a breadboard or an Uno, the parts plugged into its holes. A mounted board cannot be moved on its own: move its host, or unmount it first. (Changes the project.)",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "transform": {
+          "type": "object",
+          "properties": {
+            "position": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "items": false,
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "rotation": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "items": false,
+              "minItems": 4,
+              "maxItems": 4
+            },
+            "scale": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          },
+          "required": [
+            "position",
+            "rotation",
+            "scale"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "transform"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "mount_part",
+    "title": "mount part",
+    "description": "Mount an expansion board (a shield, a HAT or a board that sits in a base board) on a host part, or screw a piece of a robot arm onto the next: the gearbox gearbox_nema17_4to1 onto arm_base, arm_turntable or arm_upper_140; a stepper_nema17 and then arm_turntable, arm_upper_140 or arm_fore_120 onto the gearbox; arm_magnet_holder onto arm_fore_120; electromagnet onto the holder. Pieces on a gearbox turn with its motor. The board snaps onto the host's header, each of its header pins joins the host pin with the same id (no wires needed), and it moves with the host. A second board can stack on a board that has pass-through headers. Use this instead of wiring when a shield exists for the job. Two boards that use the same host pin, or a board that does not fit its host, show up as Problems (check_circuit). (Changes the project.)",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The expansion board to mount."
+        },
+        "hostId": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The host part instance (a board, or a shield with pass-through headers)."
+        },
+        "header": {
+          "description": "Which header of the host; default: the one the board is made for.",
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "id",
+        "hostId"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "unmount_part",
+    "title": "unmount part",
+    "description": "Lift a mounted expansion board off its host. Without a transform it is placed 8 cm beside the host (along the host's X axis); boards stacked on it go with it. Wires to the board stay. (Changes the project.)",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "transform": {
+          "type": "object",
+          "properties": {
+            "position": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "items": false,
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "rotation": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "items": false,
+              "minItems": 4,
+              "maxItems": 4
+            },
+            "scale": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          },
+          "required": [
+            "position",
+            "rotation",
+            "scale"
+          ]
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "rename_part",
+    "title": "rename part",
+    "description": "Change the display name of a placed part. (Changes the project.)",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        }
+      },
+      "required": [
+        "id",
+        "name"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "set_part_property",
+    "title": "set part property",
+    "description": "Override one property of a placed part, such as color or resistance. value null removes the override. (Changes the project.)",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "value": {}
+      },
+      "required": [
+        "id",
+        "key",
+        "value"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "set_pin_label",
+    "title": "set pin label",
+    "description": "Give a pin of a placed part a custom label. An empty label removes it. (Changes the project.)",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "pinId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "label": {
+          "type": "string",
+          "maxLength": 40
+        }
+      },
+      "required": [
+        "id",
+        "pinId",
+        "label"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "add_wire",
+    "title": "add wire",
+    "description": "Connect two pins with a wire. from/to name a placed part id and a pin id from its part definition. Each pin or breadboard hole accepts only one wire end (and cannot already hold a part leg). (Changes the project.)",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "from": {
+          "type": "object",
+          "properties": {
+            "partInstanceId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "pinId": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "partInstanceId",
+            "pinId"
+          ]
+        },
+        "to": {
+          "type": "object",
+          "properties": {
+            "partInstanceId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "pinId": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "partInstanceId",
+            "pinId"
+          ]
+        },
+        "color": {
+          "default": "#e5484d",
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "bends": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "items": false,
+            "minItems": 2,
+            "maxItems": 2
+          }
+        },
+        "style": {
+          "type": "string",
+          "enum": [
+            "curved",
+            "straight",
+            "bent"
+          ]
+        },
+        "netName": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "bends3d": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "items": false,
+            "minItems": 3,
+            "maxItems": 3
+          }
+        },
+        "endA": {
+          "type": "string",
+          "enum": [
+            "male",
+            "female",
+            "clip"
+          ]
+        },
+        "endB": {
+          "type": "string",
+          "enum": [
+            "male",
+            "female",
+            "clip"
+          ]
+        },
+        "bendCorner": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "x",
+            "z"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "from",
+        "to"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "connect_pins",
+    "title": "connect pins",
+    "description": "Wire one pin to another: from and to are {partInstanceId, pinId} (pin ids come from get_part_datasheet; breadboard holes like \"a1\" work too). The wire id is made for you. A pin or hole takes only one wire. (Changes the project.)",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "from": {
+          "type": "object",
+          "properties": {
+            "partInstanceId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "pinId": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "partInstanceId",
+            "pinId"
+          ]
+        },
+        "to": {
+          "type": "object",
+          "properties": {
+            "partInstanceId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "pinId": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "partInstanceId",
+            "pinId"
+          ]
+        },
+        "color": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        }
+      },
+      "required": [
+        "from",
+        "to"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "update_wire",
+    "title": "update wire",
+    "description": "Change an existing wire: plug an end into another pin or hole (from, to), or change its look or label (color, style, netName, bends, bends3d, endA, endB, bendCorner). bendCorner sets which way a bent wire turns: x first, z first or auto (null = auto). (Changes the project.)",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "from": {
+          "type": "object",
+          "properties": {
+            "partInstanceId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "pinId": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "partInstanceId",
+            "pinId"
+          ]
+        },
+        "to": {
+          "type": "object",
+          "properties": {
+            "partInstanceId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "pinId": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "partInstanceId",
+            "pinId"
+          ]
+        },
+        "color": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "style": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "curved",
+                "straight",
+                "bent"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "endA": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "male",
+                "female",
+                "clip"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "endB": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "male",
+                "female",
+                "clip"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "bendCorner": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "auto",
+                "x",
+                "z"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "netName": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 64
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "bends": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "items": false,
+            "minItems": 2,
+            "maxItems": 2
+          }
+        },
+        "bends3d": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "prefixItems": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "items": false,
+                "minItems": 3,
+                "maxItems": 3
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "remove_wire",
+    "title": "remove wire",
+    "description": "Delete a wire. (Changes the project.)",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "write_file",
+    "title": "write file",
+    "description": "Create or update a source file in the project (e.g. \"uno-1/sketch.ino\"). Pass content: null to delete. (Changes the project.)",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "content": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "path",
+        "content"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "rename_file",
+    "title": "rename file",
+    "description": "Rename or move a source file (e.g. \"pi-1/main.py\" to \"pi-1/app.py\"). A device whose main file it was follows it. (Changes the project.)",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "from": {
+          "type": "string",
+          "minLength": 1
+        },
+        "to": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "from",
+        "to"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "register_device",
+    "title": "register device",
+    "description": "Register a programmable board device linking a placed partInstanceId to its main source file. (Changes the project.)",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "partInstanceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "language": {
+          "type": "string",
+          "enum": [
+            "arduino",
+            "micropython",
+            "python"
+          ]
+        },
+        "mainFile": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "id",
+        "partInstanceId",
+        "language",
+        "mainFile"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "unregister_device",
+    "title": "unregister device",
+    "description": "Remove the firmware device binding for a placed part. (Changes the project.)",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "partInstanceId": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "partInstanceId"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "update_environment",
+    "title": "update environment",
+    "description": "Update global ambient environment fields (temperature, humidity, light, soil, gas, air pressure, sound, UV index, magnetic field) and/or day/night cycle settings. (Changes the project.)",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "temperatureC": {
+          "type": "number"
+        },
+        "humidityPct": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "lightLux": {
+          "type": "number",
+          "minimum": 0
+        },
+        "soilMoisturePct": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "gasPpm": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 5000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "pressureHpa": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 300,
+              "maximum": 1100
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "soundDb": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 120
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "uvIndex": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 15
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "magneticMt": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 50
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "dayNight": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "enabled": {
+                  "type": "boolean"
+                },
+                "startHour": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 24
+                },
+                "dayLengthPreset": {
+                  "type": "string",
+                  "enum": [
+                    "24h",
+                    "10m",
+                    "1m",
+                    "custom"
+                  ]
+                },
+                "dayLengthSimSeconds": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                }
+              },
+              "required": [
+                "enabled",
+                "startHour",
+                "dayLengthPreset",
+                "dayLengthSimSeconds"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "add_zone",
+    "title": "add zone",
+    "description": "Add a spatial environment zone. (Changes the project.)",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "shape": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "const": "box"
+                },
+                "min": {
+                  "type": "array",
+                  "prefixItems": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ],
+                  "items": false,
+                  "minItems": 3,
+                  "maxItems": 3
+                },
+                "max": {
+                  "type": "array",
+                  "prefixItems": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ],
+                  "items": false,
+                  "minItems": 3,
+                  "maxItems": 3
+                }
+              },
+              "required": [
+                "kind",
+                "min",
+                "max"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "const": "sphere"
+                },
+                "center": {
+                  "type": "array",
+                  "prefixItems": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ],
+                  "items": false,
+                  "minItems": 3,
+                  "maxItems": 3
+                },
+                "radiusM": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                }
+              },
+              "required": [
+                "kind",
+                "center",
+                "radiusM"
+              ]
+            }
+          ]
+        },
+        "fields": {
+          "type": "object",
+          "properties": {
+            "temperatureC": {
+              "type": "number"
+            },
+            "humidityPct": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "lightLux": {
+              "type": "number",
+              "minimum": 0
+            },
+            "soilMoisturePct": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "gasPpm": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 5000
+            },
+            "pressureHpa": {
+              "type": "number",
+              "minimum": 300,
+              "maximum": 1100
+            },
+            "soundDb": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 120
+            },
+            "uvIndex": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 15
+            },
+            "magneticMt": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 50
+            }
+          }
+        },
+        "priority": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        },
+        "blendRadiusM": {
+          "type": "number",
+          "minimum": 0
+        },
+        "enabled": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "shape",
+        "fields"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "update_zone",
+    "title": "update zone",
+    "description": "Update an environment zone name, shape, field overrides, or enabled state. (Changes the project.)",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "shape": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "const": "box"
+                },
+                "min": {
+                  "type": "array",
+                  "prefixItems": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ],
+                  "items": false,
+                  "minItems": 3,
+                  "maxItems": 3
+                },
+                "max": {
+                  "type": "array",
+                  "prefixItems": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ],
+                  "items": false,
+                  "minItems": 3,
+                  "maxItems": 3
+                }
+              },
+              "required": [
+                "kind",
+                "min",
+                "max"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "const": "sphere"
+                },
+                "center": {
+                  "type": "array",
+                  "prefixItems": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ],
+                  "items": false,
+                  "minItems": 3,
+                  "maxItems": 3
+                },
+                "radiusM": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                }
+              },
+              "required": [
+                "kind",
+                "center",
+                "radiusM"
+              ]
+            }
+          ]
+        },
+        "fields": {
+          "type": "object",
+          "properties": {
+            "temperatureC": {
+              "type": "number"
+            },
+            "humidityPct": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "lightLux": {
+              "type": "number",
+              "minimum": 0
+            },
+            "soilMoisturePct": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "gasPpm": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 5000
+            },
+            "pressureHpa": {
+              "type": "number",
+              "minimum": 300,
+              "maximum": 1100
+            },
+            "soundDb": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 120
+            },
+            "uvIndex": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 15
+            },
+            "magneticMt": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 50
+            }
+          }
+        },
+        "replaceFields": {
+          "type": "boolean"
+        },
+        "priority": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        },
+        "blendRadiusM": {
+          "type": "number",
+          "minimum": 0
+        },
+        "enabled": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "remove_zone",
+    "title": "remove zone",
+    "description": "Remove an environment zone. (Changes the project.)",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "add_person",
+    "title": "add person",
+    "description": "Add a walking person to the 3D world. For cars, balls and own 3D files use add_moving_object. (Changes the project.)",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "waypoints": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "items": false,
+            "minItems": 3,
+            "maxItems": 3
+          }
+        },
+        "speedPreset": {
+          "type": "string",
+          "enum": [
+            "slow",
+            "walk",
+            "run"
+          ]
+        },
+        "speedMps": {
+          "type": "number",
+          "minimum": 0
+        },
+        "loopMode": {
+          "type": "string",
+          "enum": [
+            "loop",
+            "ping-pong",
+            "once"
+          ]
+        },
+        "paused": {
+          "type": "boolean"
+        },
+        "visible": {
+          "type": "boolean"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "person",
+            "car",
+            "ball",
+            "model"
+          ]
+        },
+        "sizeM": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 20
+        },
+        "warm": {
+          "type": "boolean"
+        },
+        "wayBack": {
+          "type": "string",
+          "enum": [
+            "turn",
+            "reverse"
+          ]
+        },
+        "modelId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "waypoints",
+        "speedPreset",
+        "speedMps",
+        "loopMode",
+        "paused",
+        "visible"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "update_person",
+    "title": "update person",
+    "description": "Update a walking person: name, waypoints, speed, loop mode, or visibility. (Changes the project.)",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "waypoints": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "items": false,
+            "minItems": 3,
+            "maxItems": 3
+          }
+        },
+        "speedPreset": {
+          "type": "string",
+          "enum": [
+            "slow",
+            "walk",
+            "run"
+          ]
+        },
+        "speedMps": {
+          "type": "number",
+          "minimum": 0
+        },
+        "loopMode": {
+          "type": "string",
+          "enum": [
+            "loop",
+            "ping-pong",
+            "once"
+          ]
+        },
+        "paused": {
+          "type": "boolean"
+        },
+        "visible": {
+          "type": "boolean"
+        },
+        "kind": {
+          "anyOf": [
+            {
+              "description": "person, car, ball, or model (an imported 3D file, needs modelId).",
+              "type": "string",
+              "enum": [
+                "person",
+                "car",
+                "ball",
+                "model"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "sizeM": {
+          "anyOf": [
+            {
+              "description": "Metres. Person: height. Car: length. Ball: diameter. Model: longest side.",
+              "type": "number",
+              "minimum": 0.01,
+              "maximum": 20
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "warm": {
+          "anyOf": [
+            {
+              "description": "Gives off heat, so PIR sensors see it move. On for person and car.",
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "wayBack": {
+          "anyOf": [
+            {
+              "description": "Back-and-forth paths of cars and models: turn around, or reverse back.",
+              "type": "string",
+              "enum": [
+                "turn",
+                "reverse"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "modelId": {
+          "anyOf": [
+            {
+              "description": "Id from add_model, for kind \"model\".",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "remove_person",
+    "title": "remove person",
+    "description": "Remove a walking person from the 3D world. (Changes the project.)",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "add_moving_object",
+    "title": "add moving object",
+    "description": "Add something that moves along a path while the simulation runs: a person, car, ball, or an imported 3D file. HC-SR04, IR obstacle sensors and cameras see all of them; PIR sensors see only warm ones that move. Only `kind` is needed; the rest gets sensible defaults. (Changes the project.)",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "person",
+            "car",
+            "ball",
+            "model"
+          ]
+        },
+        "sizeM": {
+          "description": "Metres. Person: height. Car: length. Ball: diameter. Model: longest side.",
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 20
+        },
+        "warm": {
+          "description": "Gives off heat, so PIR sensors see it move. On for person and car.",
+          "type": "boolean"
+        },
+        "wayBack": {
+          "description": "Back-and-forth paths of cars and models: turn around, or reverse back.",
+          "type": "string",
+          "enum": [
+            "turn",
+            "reverse"
+          ]
+        },
+        "modelId": {
+          "description": "Id from add_model, for kind \"model\".",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "waypoints": {
+          "description": "Path of the middle of the object on the floor, metres. One point = stands still.",
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "items": false,
+            "minItems": 3,
+            "maxItems": 3
+          }
+        },
+        "speedMps": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 20
+        },
+        "loopMode": {
+          "type": "string",
+          "enum": [
+            "loop",
+            "ping-pong",
+            "once"
+          ]
+        },
+        "paused": {
+          "type": "boolean"
+        },
+        "visible": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "kind"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "update_moving_object",
+    "title": "update moving object",
+    "description": "Update a moving object: name, path (waypoints), speed, loop mode, size, heat, way back, pause or visibility. Changing `kind` keeps the name and path and takes the defaults of the new kind. Works for people too. (Changes the project.)",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "waypoints": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "items": false,
+            "minItems": 3,
+            "maxItems": 3
+          }
+        },
+        "speedPreset": {
+          "type": "string",
+          "enum": [
+            "slow",
+            "walk",
+            "run"
+          ]
+        },
+        "speedMps": {
+          "type": "number",
+          "minimum": 0
+        },
+        "loopMode": {
+          "type": "string",
+          "enum": [
+            "loop",
+            "ping-pong",
+            "once"
+          ]
+        },
+        "paused": {
+          "type": "boolean"
+        },
+        "visible": {
+          "type": "boolean"
+        },
+        "kind": {
+          "anyOf": [
+            {
+              "description": "person, car, ball, or model (an imported 3D file, needs modelId).",
+              "type": "string",
+              "enum": [
+                "person",
+                "car",
+                "ball",
+                "model"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "sizeM": {
+          "anyOf": [
+            {
+              "description": "Metres. Person: height. Car: length. Ball: diameter. Model: longest side.",
+              "type": "number",
+              "minimum": 0.01,
+              "maximum": 20
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "warm": {
+          "anyOf": [
+            {
+              "description": "Gives off heat, so PIR sensors see it move. On for person and car.",
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "wayBack": {
+          "anyOf": [
+            {
+              "description": "Back-and-forth paths of cars and models: turn around, or reverse back.",
+              "type": "string",
+              "enum": [
+                "turn",
+                "reverse"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "modelId": {
+          "anyOf": [
+            {
+              "description": "Id from add_model, for kind \"model\".",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "remove_moving_object",
+    "title": "remove moving object",
+    "description": "Remove a moving object (person, car, ball or own 3D file) from the 3D world, with its imported file. (Changes the project.)",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "add_water_item",
+    "title": "add water item",
+    "description": "Add a water tank, a plant pot or a water tap to the 3D world. Only `kind` is needed; the rest gets sensible defaults (a 20 x 12 x 15 cm tank with 2.5 L, a 14 cm pot, a 6 L/min tap). Water moves while the simulation runs: connect them with add_hose and put parts in them with place_in_water. (Changes the project.)",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "position": {
+          "description": "Middle of the bottom, metres. y above 0 puts it on a stand.",
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "items": false,
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "widthM": {
+          "description": "Tank: width, or diameter when round. Pot: top diameter.",
+          "type": "number",
+          "minimum": 0.03,
+          "maximum": 5
+        },
+        "heightM": {
+          "type": "number",
+          "minimum": 0.03,
+          "maximum": 5
+        },
+        "shape": {
+          "description": "Tank only.",
+          "type": "string",
+          "enum": [
+            "box",
+            "round"
+          ]
+        },
+        "depthM": {
+          "description": "Tank only: front to back, for a box.",
+          "type": "number",
+          "minimum": 0.03,
+          "maximum": 5
+        },
+        "litres": {
+          "description": "Tank only: water at the start.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 125000
+        },
+        "ntu": {
+          "description": "Tank only: cloudiness at the start, 0 to 3000 NTU.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 3000
+        },
+        "saltPpt": {
+          "description": "Tank only: salt at the start in g/L (sea water = 35).",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 40
+        },
+        "leak": {
+          "description": "Tank only: a leak in the wall.",
+          "type": "string",
+          "enum": [
+            "off",
+            "drip",
+            "hole"
+          ]
+        },
+        "leakHeightM": {
+          "description": "Tank only: height of the leak.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "lid": {
+          "description": "Tank only: keeps rain out.",
+          "type": "boolean"
+        },
+        "sensorHolder": {
+          "description": "Tank only: holder on the rim that points an HC-SR04 at the water.",
+          "type": "boolean"
+        },
+        "soilMoisturePct": {
+          "description": "Pot only: soil moisture at the start.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "drying": {
+          "description": "Pot only: how fast the soil dries out.",
+          "type": "string",
+          "enum": [
+            "off",
+            "slow",
+            "fast"
+          ]
+        },
+        "flowLpm": {
+          "description": "Tap only: litres per minute.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "open": {
+          "description": "Tap only: open at the start.",
+          "type": "boolean"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "tank",
+            "pot",
+            "tap"
+          ]
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        }
+      },
+      "required": [
+        "kind"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "update_water_item",
+    "title": "update water item",
+    "description": "Change a tank, plant pot or tap: name, place, size, water, cloudiness, salt, leak, lid, soil moisture or flow. These are the start values of a run. Parts standing in a tank or pot move along with it. (Changes the project.)",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "position": {
+          "description": "Middle of the bottom, metres. y above 0 puts it on a stand.",
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "items": false,
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "widthM": {
+          "description": "Tank: width, or diameter when round. Pot: top diameter.",
+          "type": "number",
+          "minimum": 0.03,
+          "maximum": 5
+        },
+        "heightM": {
+          "type": "number",
+          "minimum": 0.03,
+          "maximum": 5
+        },
+        "shape": {
+          "description": "Tank only.",
+          "type": "string",
+          "enum": [
+            "box",
+            "round"
+          ]
+        },
+        "depthM": {
+          "description": "Tank only: front to back, for a box.",
+          "type": "number",
+          "minimum": 0.03,
+          "maximum": 5
+        },
+        "litres": {
+          "description": "Tank only: water at the start.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 125000
+        },
+        "ntu": {
+          "description": "Tank only: cloudiness at the start, 0 to 3000 NTU.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 3000
+        },
+        "saltPpt": {
+          "description": "Tank only: salt at the start in g/L (sea water = 35).",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 40
+        },
+        "leak": {
+          "description": "Tank only: a leak in the wall.",
+          "type": "string",
+          "enum": [
+            "off",
+            "drip",
+            "hole"
+          ]
+        },
+        "leakHeightM": {
+          "description": "Tank only: height of the leak.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "lid": {
+          "description": "Tank only: keeps rain out.",
+          "type": "boolean"
+        },
+        "sensorHolder": {
+          "description": "Tank only: holder on the rim that points an HC-SR04 at the water.",
+          "type": "boolean"
+        },
+        "soilMoisturePct": {
+          "description": "Pot only: soil moisture at the start.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "drying": {
+          "description": "Pot only: how fast the soil dries out.",
+          "type": "string",
+          "enum": [
+            "off",
+            "slow",
+            "fast"
+          ]
+        },
+        "flowLpm": {
+          "description": "Tap only: litres per minute.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "open": {
+          "description": "Tap only: open at the start.",
+          "type": "boolean"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "remove_water_item",
+    "title": "remove water item",
+    "description": "Remove a tank, plant pot or tap with its hoses. Parts that stood in it stay. (Changes the project.)",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "add_hose",
+    "title": "add hose",
+    "description": "Lay a water hose. `from`: a pump, valve or flow sensor ({\"kind\":\"part\",\"id\"}), or a tank (its outlet at the bottom, water flows down by itself) or tap ({\"kind\":\"item\",\"id\"}). `to`: a tank or pot (item), a valve or flow sensor (part, in line: give it a second hose for its outlet), or {\"kind\":\"floor\",\"position\"}. The mini pump has no inlet hose: it stands in the tank it empties (place_in_water). (Changes the project.)",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "from": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "const": "item"
+                },
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                }
+              },
+              "required": [
+                "kind",
+                "id"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "const": "part"
+                },
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                }
+              },
+              "required": [
+                "kind",
+                "id"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "const": "floor"
+                },
+                "position": {
+                  "type": "array",
+                  "prefixItems": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ],
+                  "items": false,
+                  "minItems": 3,
+                  "maxItems": 3
+                }
+              },
+              "required": [
+                "kind",
+                "position"
+              ]
+            }
+          ]
+        },
+        "to": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "const": "item"
+                },
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                }
+              },
+              "required": [
+                "kind",
+                "id"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "const": "part"
+                },
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                }
+              },
+              "required": [
+                "kind",
+                "id"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "const": "floor"
+                },
+                "position": {
+                  "type": "array",
+                  "prefixItems": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ],
+                  "items": false,
+                  "minItems": 3,
+                  "maxItems": 3
+                }
+              },
+              "required": [
+                "kind",
+                "position"
+              ]
+            }
+          ]
+        }
+      },
+      "required": [
+        "from",
+        "to"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "remove_hose",
+    "title": "remove hose",
+    "description": "Remove a water hose. (Changes the project.)",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "set_rain",
+    "title": "set rain",
+    "description": "Rain in the 3D world: off, light (2 mm per hour), medium (10) or heavy (50). It fills open tanks and pots and wets rain sensors, also while the simulation runs. `rainHourSec` is how many simulated seconds one hour of rain takes (default 60). (Changes the project.)",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "rain": {
+          "type": "string",
+          "enum": [
+            "off",
+            "light",
+            "medium",
+            "heavy"
+          ]
+        },
+        "rainHourSec": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 3600
+        }
+      }
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "place_in_water",
+    "title": "place in water",
+    "description": "Put a part where it belongs in a tank or pot: a pump, water level, turbidity or salinity sensor on the bottom, a float switch near the rim, an HC-SR04 in the holder on the rim looking down at the water, a soil sensor in the soil of a pot. `offset` [x, z] in metres from the middle keeps several parts apart. (Changes the project.)",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "partId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Id of the placed part."
+        },
+        "itemId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Id of the tank or pot."
+        },
+        "offset": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2
+        }
+      },
+      "required": [
+        "partId",
+        "itemId"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "restore_water",
+    "title": "restore water",
+    "description": "Put back all tanks, pots, taps, hoses and rain as they were (used by undo). (Changes the project.)",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "water": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "rain": {
+                  "type": "string",
+                  "enum": [
+                    "off",
+                    "light",
+                    "medium",
+                    "heavy"
+                  ]
+                },
+                "rainHourSec": {
+                  "type": "number",
+                  "minimum": 1,
+                  "maximum": 3600
+                },
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "oneOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "const": "tank"
+                          },
+                          "id": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 64
+                          },
+                          "name": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 100
+                          },
+                          "position": {
+                            "type": "array",
+                            "prefixItems": [
+                              {
+                                "type": "number"
+                              },
+                              {
+                                "type": "number"
+                              },
+                              {
+                                "type": "number"
+                              }
+                            ],
+                            "items": false,
+                            "minItems": 3,
+                            "maxItems": 3
+                          },
+                          "shape": {
+                            "type": "string",
+                            "enum": [
+                              "box",
+                              "round"
+                            ]
+                          },
+                          "widthM": {
+                            "type": "number",
+                            "minimum": 0.03,
+                            "maximum": 5
+                          },
+                          "depthM": {
+                            "type": "number",
+                            "minimum": 0.03,
+                            "maximum": 5
+                          },
+                          "heightM": {
+                            "type": "number",
+                            "minimum": 0.03,
+                            "maximum": 5
+                          },
+                          "litres": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 125000
+                          },
+                          "ntu": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 3000
+                          },
+                          "saltPpt": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 40
+                          },
+                          "leak": {
+                            "type": "string",
+                            "enum": [
+                              "off",
+                              "drip",
+                              "hole"
+                            ]
+                          },
+                          "leakHeightM": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 5
+                          },
+                          "lid": {
+                            "type": "boolean"
+                          },
+                          "sensorHolder": {
+                            "type": "boolean"
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "id",
+                          "name",
+                          "position",
+                          "shape",
+                          "widthM",
+                          "depthM",
+                          "heightM",
+                          "litres"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "const": "pot"
+                          },
+                          "id": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 64
+                          },
+                          "name": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 100
+                          },
+                          "position": {
+                            "type": "array",
+                            "prefixItems": [
+                              {
+                                "type": "number"
+                              },
+                              {
+                                "type": "number"
+                              },
+                              {
+                                "type": "number"
+                              }
+                            ],
+                            "items": false,
+                            "minItems": 3,
+                            "maxItems": 3
+                          },
+                          "widthM": {
+                            "type": "number",
+                            "minimum": 0.03,
+                            "maximum": 3
+                          },
+                          "heightM": {
+                            "type": "number",
+                            "minimum": 0.03,
+                            "maximum": 3
+                          },
+                          "soilMoisturePct": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 100
+                          },
+                          "drying": {
+                            "type": "string",
+                            "enum": [
+                              "off",
+                              "slow",
+                              "fast"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "id",
+                          "name",
+                          "position",
+                          "widthM",
+                          "heightM",
+                          "soilMoisturePct"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "const": "tap"
+                          },
+                          "id": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 64
+                          },
+                          "name": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 100
+                          },
+                          "position": {
+                            "type": "array",
+                            "prefixItems": [
+                              {
+                                "type": "number"
+                              },
+                              {
+                                "type": "number"
+                              },
+                              {
+                                "type": "number"
+                              }
+                            ],
+                            "items": false,
+                            "minItems": 3,
+                            "maxItems": 3
+                          },
+                          "flowLpm": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 100
+                          },
+                          "open": {
+                            "type": "boolean"
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "id",
+                          "name",
+                          "position",
+                          "flowLpm"
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "hoses": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 64
+                      },
+                      "from": {
+                        "oneOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "kind": {
+                                "type": "string",
+                                "const": "item"
+                              },
+                              "id": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 64
+                              }
+                            },
+                            "required": [
+                              "kind",
+                              "id"
+                            ]
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "kind": {
+                                "type": "string",
+                                "const": "part"
+                              },
+                              "id": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 64
+                              }
+                            },
+                            "required": [
+                              "kind",
+                              "id"
+                            ]
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "kind": {
+                                "type": "string",
+                                "const": "floor"
+                              },
+                              "position": {
+                                "type": "array",
+                                "prefixItems": [
+                                  {
+                                    "type": "number"
+                                  },
+                                  {
+                                    "type": "number"
+                                  },
+                                  {
+                                    "type": "number"
+                                  }
+                                ],
+                                "items": false,
+                                "minItems": 3,
+                                "maxItems": 3
+                              }
+                            },
+                            "required": [
+                              "kind",
+                              "position"
+                            ]
+                          }
+                        ]
+                      },
+                      "to": {
+                        "oneOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "kind": {
+                                "type": "string",
+                                "const": "item"
+                              },
+                              "id": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 64
+                              }
+                            },
+                            "required": [
+                              "kind",
+                              "id"
+                            ]
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "kind": {
+                                "type": "string",
+                                "const": "part"
+                              },
+                              "id": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 64
+                              }
+                            },
+                            "required": [
+                              "kind",
+                              "id"
+                            ]
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "kind": {
+                                "type": "string",
+                                "const": "floor"
+                              },
+                              "position": {
+                                "type": "array",
+                                "prefixItems": [
+                                  {
+                                    "type": "number"
+                                  },
+                                  {
+                                    "type": "number"
+                                  },
+                                  {
+                                    "type": "number"
+                                  }
+                                ],
+                                "items": false,
+                                "minItems": 3,
+                                "maxItems": 3
+                              }
+                            },
+                            "required": [
+                              "kind",
+                              "position"
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "from",
+                      "to"
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "transforms": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              "transform": {
+                "type": "object",
+                "properties": {
+                  "position": {
+                    "type": "array",
+                    "prefixItems": [
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "number"
+                      }
+                    ],
+                    "items": false,
+                    "minItems": 3,
+                    "maxItems": 3
+                  },
+                  "rotation": {
+                    "type": "array",
+                    "prefixItems": [
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "number"
+                      }
+                    ],
+                    "items": false,
+                    "minItems": 4,
+                    "maxItems": 4
+                  },
+                  "scale": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  }
+                },
+                "required": [
+                  "position",
+                  "rotation",
+                  "scale"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "transform"
+            ]
+          }
+        }
+      },
+      "required": [
+        "water"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "add_fire_item",
+    "title": "add fire item",
+    "description": "Add a candle, a fire, a smoke source or a burnable box to the 3D world. Only `kind` is needed. While the simulation runs, fires give heat, light and smoke to the sensors around them, spread to burnable boxes and models (update_model `burn`), and go out when a hose (add_hose to the floor under them) or rain wets them. At most 8 fires and smoke sources. (Changes the project.)",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "position": {
+          "description": "Middle of the bottom, metres. y above 0 puts it on a table.",
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "items": false,
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "sizeM": {
+          "description": "Fire only: width, 0.05 to 1 m.",
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 1
+        },
+        "smoke": {
+          "description": "Fire and smoke source: 0 (low) to 1 (heavy).",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "start": {
+          "description": "Not for boxes: lit when the run starts (run), after delaySec (delay), or by hand (hand).",
+          "type": "string",
+          "enum": [
+            "run",
+            "delay",
+            "hand"
+          ]
+        },
+        "delaySec": {
+          "description": "Seconds before it starts, with start \"delay\".",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 3600
+        },
+        "growSec": {
+          "description": "Fire only: seconds until it has its full size; 0 = at once.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 3600
+        },
+        "boxM": {
+          "description": "Box only: width, height and depth, metres.",
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "number",
+              "minimum": 0.02,
+              "maximum": 5
+            },
+            {
+              "type": "number",
+              "minimum": 0.02,
+              "maximum": 5
+            },
+            {
+              "type": "number",
+              "minimum": 0.02,
+              "maximum": 5
+            }
+          ],
+          "items": false,
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "canBurn": {
+          "description": "Box only: false makes it a plain box.",
+          "type": "boolean"
+        },
+        "burn": {
+          "description": "Box only: material (paper lights fastest, then fabric, then wood) and burn time.",
+          "type": "object",
+          "properties": {
+            "material": {
+              "type": "string",
+              "enum": [
+                "paper",
+                "wood",
+                "fabric"
+              ]
+            },
+            "burnSec": {
+              "type": "number",
+              "minimum": 1,
+              "maximum": 3600
+            }
+          },
+          "required": [
+            "material",
+            "burnSec"
+          ]
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "candle",
+            "fire",
+            "smoke",
+            "box"
+          ]
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        }
+      },
+      "required": [
+        "kind"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "update_fire_item",
+    "title": "update fire item",
+    "description": "Change a candle, fire, smoke source or burnable box: name, place, size, smoke, start, growth, material or burn time. These are the start values of a run. (Changes the project.)",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "position": {
+          "description": "Middle of the bottom, metres. y above 0 puts it on a table.",
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "items": false,
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "sizeM": {
+          "description": "Fire only: width, 0.05 to 1 m.",
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 1
+        },
+        "smoke": {
+          "description": "Fire and smoke source: 0 (low) to 1 (heavy).",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "start": {
+          "description": "Not for boxes: lit when the run starts (run), after delaySec (delay), or by hand (hand).",
+          "type": "string",
+          "enum": [
+            "run",
+            "delay",
+            "hand"
+          ]
+        },
+        "delaySec": {
+          "description": "Seconds before it starts, with start \"delay\".",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 3600
+        },
+        "growSec": {
+          "description": "Fire only: seconds until it has its full size; 0 = at once.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 3600
+        },
+        "boxM": {
+          "description": "Box only: width, height and depth, metres.",
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "number",
+              "minimum": 0.02,
+              "maximum": 5
+            },
+            {
+              "type": "number",
+              "minimum": 0.02,
+              "maximum": 5
+            },
+            {
+              "type": "number",
+              "minimum": 0.02,
+              "maximum": 5
+            }
+          ],
+          "items": false,
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "canBurn": {
+          "description": "Box only: false makes it a plain box.",
+          "type": "boolean"
+        },
+        "burn": {
+          "description": "Box only: material (paper lights fastest, then fabric, then wood) and burn time.",
+          "type": "object",
+          "properties": {
+            "material": {
+              "type": "string",
+              "enum": [
+                "paper",
+                "wood",
+                "fabric"
+              ]
+            },
+            "burnSec": {
+              "type": "number",
+              "minimum": 1,
+              "maximum": 3600
+            }
+          },
+          "required": [
+            "material",
+            "burnSec"
+          ]
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "remove_fire_item",
+    "title": "remove fire item",
+    "description": "Remove a candle, fire, smoke source or burnable box. (Changes the project.)",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "set_smoke_room",
+    "title": "set smoke room",
+    "description": "The room the smoke collects in: `roomM` [width, depth, height] in metres around the middle of the scene (default 4 x 4 x 2.5), and how fast the smoke clears (slow, normal, fast). (Changes the project.)",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "roomM": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "number",
+              "minimum": 1,
+              "maximum": 50
+            },
+            {
+              "type": "number",
+              "minimum": 1,
+              "maximum": 50
+            },
+            {
+              "type": "number",
+              "minimum": 1,
+              "maximum": 20
+            }
+          ],
+          "items": false,
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "clearing": {
+          "type": "string",
+          "enum": [
+            "slow",
+            "normal",
+            "fast"
+          ]
+        }
+      }
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "restore_fire",
+    "title": "restore fire",
+    "description": "Put back all fires, smoke sources and burnable boxes as they were (used by undo). (Changes the project.)",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "fire": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 64
+                      },
+                      "name": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 100
+                      },
+                      "kind": {
+                        "type": "string",
+                        "enum": [
+                          "candle",
+                          "fire",
+                          "smoke",
+                          "box"
+                        ]
+                      },
+                      "position": {
+                        "type": "array",
+                        "prefixItems": [
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "number"
+                          }
+                        ],
+                        "items": false,
+                        "minItems": 3,
+                        "maxItems": 3
+                      },
+                      "sizeM": {
+                        "type": "number",
+                        "minimum": 0.05,
+                        "maximum": 1
+                      },
+                      "smoke": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      "start": {
+                        "type": "string",
+                        "enum": [
+                          "run",
+                          "delay",
+                          "hand"
+                        ]
+                      },
+                      "delaySec": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 3600
+                      },
+                      "growSec": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 3600
+                      },
+                      "boxM": {
+                        "type": "array",
+                        "prefixItems": [
+                          {
+                            "type": "number",
+                            "minimum": 0.02,
+                            "maximum": 5
+                          },
+                          {
+                            "type": "number",
+                            "minimum": 0.02,
+                            "maximum": 5
+                          },
+                          {
+                            "type": "number",
+                            "minimum": 0.02,
+                            "maximum": 5
+                          }
+                        ],
+                        "items": false,
+                        "minItems": 3,
+                        "maxItems": 3
+                      },
+                      "canBurn": {
+                        "type": "boolean"
+                      },
+                      "burn": {
+                        "type": "object",
+                        "properties": {
+                          "material": {
+                            "type": "string",
+                            "enum": [
+                              "paper",
+                              "wood",
+                              "fabric"
+                            ]
+                          },
+                          "burnSec": {
+                            "type": "number",
+                            "minimum": 1,
+                            "maximum": 3600
+                          }
+                        },
+                        "required": [
+                          "material",
+                          "burnSec"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "name",
+                      "kind",
+                      "position"
+                    ]
+                  }
+                },
+                "roomM": {
+                  "type": "array",
+                  "prefixItems": [
+                    {
+                      "type": "number",
+                      "minimum": 1,
+                      "maximum": 50
+                    },
+                    {
+                      "type": "number",
+                      "minimum": 1,
+                      "maximum": 50
+                    },
+                    {
+                      "type": "number",
+                      "minimum": 1,
+                      "maximum": 20
+                    }
+                  ],
+                  "items": false,
+                  "minItems": 3,
+                  "maxItems": 3
+                },
+                "clearing": {
+                  "type": "string",
+                  "enum": [
+                    "slow",
+                    "normal",
+                    "fast"
+                  ]
+                }
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "fire"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "add_model",
+    "title": "add model",
+    "description": "Add an imported 3D room or object model to the scene. (Changes the project.)",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "sourceFileName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourcePath": {
+          "type": "string"
+        },
+        "sourceFormat": {
+          "type": "string",
+          "enum": [
+            "glb",
+            "gltf",
+            "obj",
+            "stl"
+          ]
+        },
+        "unitScale": {
+          "type": "string",
+          "enum": [
+            "mm",
+            "cm",
+            "m",
+            "in"
+          ]
+        },
+        "glbBase64": {
+          "type": "string",
+          "minLength": 1
+        },
+        "transform": {
+          "type": "object",
+          "properties": {
+            "position": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "items": false,
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "rotation": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "items": false,
+              "minItems": 4,
+              "maxItems": 4
+            },
+            "scale": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          },
+          "required": [
+            "position",
+            "rotation",
+            "scale"
+          ]
+        },
+        "orientationDeg": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "items": false,
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "locked": {
+          "type": "boolean"
+        },
+        "visible": {
+          "type": "boolean"
+        },
+        "role": {
+          "type": "string",
+          "enum": [
+            "room",
+            "obstacle",
+            "prop"
+          ]
+        },
+        "sizeM": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "items": false,
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "triangleCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "setup": {
+          "type": "object",
+          "properties": {
+            "surfaces": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "meshName": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "material": {
+                    "type": "string",
+                    "enum": [
+                      "wood",
+                      "glass",
+                      "concrete",
+                      "metal",
+                      "fabric",
+                      "plant"
+                    ]
+                  }
+                },
+                "required": [
+                  "meshName",
+                  "material"
+                ]
+              }
+            },
+            "mountPoints": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64
+                  },
+                  "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100
+                  },
+                  "position": {
+                    "type": "array",
+                    "prefixItems": [
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "number"
+                      }
+                    ],
+                    "items": false,
+                    "minItems": 3,
+                    "maxItems": 3
+                  },
+                  "normal": {
+                    "type": "array",
+                    "prefixItems": [
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "number"
+                      }
+                    ],
+                    "items": false,
+                    "minItems": 3,
+                    "maxItems": 3
+                  }
+                },
+                "required": [
+                  "id",
+                  "name",
+                  "position",
+                  "normal"
+                ]
+              }
+            },
+            "movingParts": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64
+                  },
+                  "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100
+                  },
+                  "meshName": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "hinge",
+                      "slide"
+                    ]
+                  },
+                  "axis": {
+                    "type": "string",
+                    "enum": [
+                      "x",
+                      "y",
+                      "z"
+                    ]
+                  },
+                  "min": {
+                    "type": "number"
+                  },
+                  "max": {
+                    "type": "number"
+                  },
+                  "value": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "id",
+                  "name",
+                  "meshName",
+                  "kind",
+                  "axis",
+                  "min",
+                  "max",
+                  "value"
+                ]
+              }
+            },
+            "colliders": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64
+                  },
+                  "min": {
+                    "type": "array",
+                    "prefixItems": [
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "number"
+                      }
+                    ],
+                    "items": false,
+                    "minItems": 3,
+                    "maxItems": 3
+                  },
+                  "max": {
+                    "type": "array",
+                    "prefixItems": [
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "number"
+                      }
+                    ],
+                    "items": false,
+                    "minItems": 3,
+                    "maxItems": 3
+                  },
+                  "kind": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id",
+                  "min",
+                  "max"
+                ]
+              }
+            }
+          },
+          "required": [
+            "surfaces",
+            "mountPoints",
+            "movingParts",
+            "colliders"
+          ]
+        },
+        "burn": {
+          "type": "object",
+          "properties": {
+            "material": {
+              "type": "string",
+              "enum": [
+                "paper",
+                "wood",
+                "fabric"
+              ]
+            },
+            "burnSec": {
+              "type": "number",
+              "minimum": 1,
+              "maximum": 3600
+            }
+          },
+          "required": [
+            "material",
+            "burnSec"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "sourceFileName",
+        "sourceFormat",
+        "unitScale",
+        "glbBase64",
+        "transform",
+        "orientationDeg",
+        "locked",
+        "visible",
+        "role",
+        "sizeM",
+        "triangleCount"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "update_model",
+    "title": "update model",
+    "description": "Update an imported 3D model transform, lock/visibility, role, whether it can burn, or Model Setup data. (Changes the project.)",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "transform": {
+          "type": "object",
+          "properties": {
+            "position": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "items": false,
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "rotation": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "items": false,
+              "minItems": 4,
+              "maxItems": 4
+            },
+            "scale": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          },
+          "required": [
+            "position",
+            "rotation",
+            "scale"
+          ]
+        },
+        "orientationDeg": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "items": false,
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "locked": {
+          "type": "boolean"
+        },
+        "visible": {
+          "type": "boolean"
+        },
+        "role": {
+          "type": "string",
+          "enum": [
+            "room",
+            "obstacle",
+            "prop"
+          ]
+        },
+        "unitScale": {
+          "type": "string",
+          "enum": [
+            "mm",
+            "cm",
+            "m",
+            "in"
+          ]
+        },
+        "sizeM": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "items": false,
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "glbBase64": {
+          "type": "string",
+          "minLength": 1
+        },
+        "setup": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "surfaces": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "meshName": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "material": {
+                        "type": "string",
+                        "enum": [
+                          "wood",
+                          "glass",
+                          "concrete",
+                          "metal",
+                          "fabric",
+                          "plant"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "meshName",
+                      "material"
+                    ]
+                  }
+                },
+                "mountPoints": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 64
+                      },
+                      "name": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 100
+                      },
+                      "position": {
+                        "type": "array",
+                        "prefixItems": [
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "number"
+                          }
+                        ],
+                        "items": false,
+                        "minItems": 3,
+                        "maxItems": 3
+                      },
+                      "normal": {
+                        "type": "array",
+                        "prefixItems": [
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "number"
+                          }
+                        ],
+                        "items": false,
+                        "minItems": 3,
+                        "maxItems": 3
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "name",
+                      "position",
+                      "normal"
+                    ]
+                  }
+                },
+                "movingParts": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 64
+                      },
+                      "name": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 100
+                      },
+                      "meshName": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "kind": {
+                        "type": "string",
+                        "enum": [
+                          "hinge",
+                          "slide"
+                        ]
+                      },
+                      "axis": {
+                        "type": "string",
+                        "enum": [
+                          "x",
+                          "y",
+                          "z"
+                        ]
+                      },
+                      "min": {
+                        "type": "number"
+                      },
+                      "max": {
+                        "type": "number"
+                      },
+                      "value": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "name",
+                      "meshName",
+                      "kind",
+                      "axis",
+                      "min",
+                      "max",
+                      "value"
+                    ]
+                  }
+                },
+                "colliders": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 64
+                      },
+                      "min": {
+                        "type": "array",
+                        "prefixItems": [
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "number"
+                          }
+                        ],
+                        "items": false,
+                        "minItems": 3,
+                        "maxItems": 3
+                      },
+                      "max": {
+                        "type": "array",
+                        "prefixItems": [
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "number"
+                          }
+                        ],
+                        "items": false,
+                        "minItems": 3,
+                        "maxItems": 3
+                      },
+                      "kind": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "min",
+                      "max"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "surfaces",
+                "mountPoints",
+                "movingParts",
+                "colliders"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "burn": {
+          "description": "Lets fire spread to an obstacle or prop; null = it cannot burn.",
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "material": {
+                  "type": "string",
+                  "enum": [
+                    "paper",
+                    "wood",
+                    "fabric"
+                  ]
+                },
+                "burnSec": {
+                  "type": "number",
+                  "minimum": 1,
+                  "maximum": 3600
+                }
+              },
+              "required": [
+                "material",
+                "burnSec"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "remove_model",
+    "title": "remove model",
+    "description": "Remove an imported 3D model from the scene. (Changes the project.)",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "add_dashboard_widget",
+    "title": "add dashboard widget",
+    "description": "Add a widget to the MQTT dashboard: a gauge, line_chart, switch or value_tile placed on the 12-column grid (x/w in columns, y/h in rows) and bound to an MQTT topic. `field` picks a number out of JSON payloads (e.g. \"data.raw\"). (Changes the project.)",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "gauge",
+            "line_chart",
+            "switch",
+            "value_tile"
+          ]
+        },
+        "x": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 11
+        },
+        "y": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000
+        },
+        "w": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 12
+        },
+        "h": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 50
+        },
+        "title": {
+          "default": "",
+          "type": "string",
+          "maxLength": 100
+        },
+        "topic": {
+          "default": "",
+          "type": "string",
+          "maxLength": 256
+        },
+        "field": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "unit": {
+          "type": "string",
+          "maxLength": 16
+        },
+        "min": {
+          "type": "number"
+        },
+        "max": {
+          "type": "number"
+        },
+        "windowSec": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 86400
+        },
+        "onPayload": {
+          "type": "string",
+          "maxLength": 256
+        },
+        "offPayload": {
+          "type": "string",
+          "maxLength": 256
+        },
+        "publishTopic": {
+          "type": "string",
+          "maxLength": 256
+        },
+        "index": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "x",
+        "y",
+        "w",
+        "h"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "update_dashboard_widget",
+    "title": "update dashboard widget",
+    "description": "Change a dashboard widget’s settings (title, topic, field, unit, min, max, windowSec, onPayload, offPayload, publishTopic). Pass null or an empty string to clear an optional setting. (Changes the project.)",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "topic": {
+          "type": "string",
+          "maxLength": 256
+        },
+        "field": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 128
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 16
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "min": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "max": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "windowSec": {
+          "anyOf": [
+            {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 86400
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "onPayload": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 256
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "offPayload": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 256
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "publishTopic": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 256
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "move_dashboard_widget",
+    "title": "move dashboard widget",
+    "description": "Move and/or resize a dashboard widget on the 12-column grid (x/w in columns, y/h in rows). (Changes the project.)",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "x": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 11
+        },
+        "y": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000
+        },
+        "w": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 12
+        },
+        "h": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 50
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "remove_dashboard_widget",
+    "title": "remove dashboard widget",
+    "description": "Delete a widget from the MQTT dashboard. (Changes the project.)",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "set_sensor_curve",
+    "title": "set sensor curve",
+    "description": "Give a sensor a scripted value curve while the simulation runs (dayNight, dryingSoil, noise, steps), or remove it with curve null. dayLengthSec makes one curve day last that many simulated seconds (600 = a day in 10 minutes). (Changes the project.)",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "partInstanceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "field": {
+          "type": "string",
+          "enum": [
+            "temperatureC",
+            "humidityPct",
+            "lightLux",
+            "soilMoisturePct",
+            "gasPpm",
+            "pressureHpa",
+            "soundDb",
+            "uvIndex",
+            "magneticMt"
+          ]
+        },
+        "curve": {
+          "anyOf": [
+            {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "const": "dayNight"
+                    },
+                    "min": {
+                      "type": "number"
+                    },
+                    "max": {
+                      "type": "number"
+                    },
+                    "peakHour": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 24
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "min",
+                    "max"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "const": "dryingSoil"
+                    },
+                    "start": {
+                      "type": "number"
+                    },
+                    "ratePerHour": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "min": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "start",
+                    "ratePerHour"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "const": "noise"
+                    },
+                    "base": {
+                      "type": "number"
+                    },
+                    "amount": {
+                      "type": "number",
+                      "minimum": 0
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "base",
+                    "amount"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "const": "steps"
+                    },
+                    "steps": {
+                      "maxItems": 200,
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "atHour": {
+                            "type": "number",
+                            "minimum": 0
+                          },
+                          "value": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "atHour",
+                          "value"
+                        ]
+                      }
+                    },
+                    "loop": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "steps"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "dayLengthSec": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 86400
+        }
+      },
+      "required": [
+        "partInstanceId",
+        "field",
+        "curve"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "batch",
+    "title": "batch",
+    "description": "Run several changing commands as ONE undoable step, in order (for example add a board, a resistor and an LED, then wire them). If any step fails, nothing changes. Steps are {name, input} using the other command names. (Changes the project.)",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "steps": {
+          "minItems": 1,
+          "maxItems": 200,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "input": {}
+            },
+            "required": [
+              "name",
+              "input"
+            ]
+          }
+        }
+      },
+      "required": [
+        "steps"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "list_parts",
+    "title": "list parts",
+    "description": "Search the part library (built-in and the user's custom parts). Returns part ids you can pass to add_part / add_device. Filter by category or a name search.",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "category": {
+          "type": "string"
+        },
+        "search": {
+          "type": "string"
+        }
+      }
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "get_part_datasheet",
+    "title": "get part datasheet",
+    "description": "Pins (ids, labels, types, voltage) and default properties of a library part; ICs also carry info (package pinout by pin number, truth table, notes). Read it before wiring so you use real pin ids.",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "partId": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "partId"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "check_circuit",
+    "title": "check circuit",
+    "description": "Electrical rule check of the current circuit: shorts, 5 V into 3.3 V pins, LED without resistor, pin over-current. Errors would block Run.",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {}
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "compile",
+    "title": "compile",
+    "description": "Compile the firmware of a board with the local toolchain (arduino-cli / Zig). Slow (seconds to a minute); the first ESP32 compile may need a download the user must confirm. Returns errors with file and line. (Changes the project.)",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "boardId": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Placed part id of the board"
+        }
+      },
+      "required": [
+        "boardId"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "get_compile_errors",
+    "title": "get compile errors",
+    "description": "Diagnostics of the last compile of a board, without compiling again.",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "boardId": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Placed part id of the board"
+        }
+      },
+      "required": [
+        "boardId"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "start",
+    "title": "start",
+    "description": "Start (or resume) the simulation. Compiles boards that need it first, and refuses to run when the circuit has blocking errors (see check_circuit). While it runs, parts, wires and code are locked. (Changes the project.)",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {}
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "pause",
+    "title": "pause",
+    "description": "Pause the running simulation. (Changes the project.)",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {}
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "step",
+    "title": "step",
+    "description": "Advance a paused (or not yet started) simulation by one small step, then stay paused. (Changes the project.)",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {}
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "stop",
+    "title": "stop",
+    "description": "Stop the simulation and unlock editing. Live readings are cleared. (Changes the project.)",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {}
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "set_speed",
+    "title": "set speed",
+    "description": "Set simulation speed: 0.25, 0.5, 1, 2 or 4 times real time. (Changes the project.)",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "speed": {
+          "anyOf": [
+            {
+              "type": "number",
+              "const": 0.25
+            },
+            {
+              "type": "number",
+              "const": 0.5
+            },
+            {
+              "type": "number",
+              "const": 1
+            },
+            {
+              "type": "number",
+              "const": 2
+            },
+            {
+              "type": "number",
+              "const": 4
+            }
+          ]
+        }
+      },
+      "required": [
+        "speed"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "get_status",
+    "title": "get status",
+    "description": "Simulation status: idle, compiling, running or paused, speed, simulated time, last error.",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {}
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "read_serial",
+    "title": "read serial",
+    "description": "Lines a board printed on Serial. Pass afterId (the last id you saw) to read only new lines.",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "boardId": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Placed part id of the board"
+        },
+        "afterId": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        },
+        "limit": {
+          "default": 100,
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 500
+        }
+      },
+      "required": [
+        "boardId"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "read_real_serial",
+    "title": "read real serial",
+    "description": "Lines a REAL board (plugged in by USB) printed on Serial. Read-only, and only while the user has that port open in the Serial Monitor (Source = Real); otherwise open is false: ask the user to open it. You can't open ports or upload.",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "afterId": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        },
+        "limit": {
+          "default": 100,
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 500
+        }
+      }
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "read_terminal",
+    "title": "read terminal",
+    "description": "Recent output lines of a Raspberry Pi (or other Linux board) terminal.",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "partId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "limit": {
+          "default": 100,
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 500
+        }
+      },
+      "required": [
+        "partId"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "read_pins",
+    "title": "read pins",
+    "description": "Live pin states while the simulation is on: per part, per pin id, a label (e.g. \"5 V\") and a tone: high, low, pwm, analog, conflict or floating. Leave partId out for all parts.",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "partId": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "get_mqtt_messages",
+    "title": "get mqtt messages",
+    "description": "Latest MQTT messages seen by the simulated broker, newest last. Optionally one topic.",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "topic": {
+          "type": "string"
+        },
+        "limit": {
+          "default": 50,
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 500
+        }
+      }
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "get_sensor_values",
+    "title": "get sensor values",
+    "description": "What each sensor in the scene currently reads (temperature, light, distance...), and while running the litres, cloudiness, salt or soil moisture of every tank and pot (`water`) and the flow in each hose in L/min, and of every fire and burnable thing how strongly it burns (`fire`) with the smoke in ppm.",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {}
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "screenshot_view",
+    "title": "screenshot view",
+    "description": "A PNG image of the 3D viewport as the user sees it (base64).",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {}
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "trigger_event",
+    "title": "trigger event",
+    "description": "Poke the running simulation like a user would: press or release a button, turn a potentiometer or the little screw on a module (ratio 0..1), work a control of a user-built part (set_control), switch a router on or off, do something to a tank, pot or tap (water), light a fire, put it out or make more smoke (fire), cut a board's Wi-Fi link, or type into a board's Serial. Only while running or paused. (Changes the project.)",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "press_button"
+            },
+            "partId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "pressed": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "kind",
+            "partId",
+            "pressed"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "set_potentiometer"
+            },
+            "partId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "ratio": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "screw": {
+              "description": "Onboard potentiometer of a module (sensitivity, delay, vout, contrast); default its first one.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "partId",
+            "ratio"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "set_control"
+            },
+            "partId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "control": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Control id of a user-built part."
+            },
+            "value": {
+              "description": "button/switch: true or false. slider/number: a number. text: text. tap: the object name, or null to take it away.",
+              "type": [
+                "boolean",
+                "number",
+                "string",
+                "null"
+              ]
+            },
+            "holdMs": {
+              "description": "button and tap only: let go by itself after this much simulated time.",
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 60000
+            }
+          },
+          "required": [
+            "kind",
+            "partId",
+            "control",
+            "value"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "router_power"
+            },
+            "routerId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "enabled": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "kind",
+            "routerId",
+            "enabled"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "water"
+            },
+            "itemId": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Id of a tank, pot or tap."
+            },
+            "action": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "const": "add"
+                    },
+                    "litres": {
+                      "type": "number",
+                      "exclusiveMinimum": 0,
+                      "maximum": 1000
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "litres"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "const": "empty"
+                    }
+                  },
+                  "required": [
+                    "kind"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "const": "dirt"
+                    },
+                    "ntu": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 3000
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "ntu"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "const": "salt"
+                    },
+                    "ppt": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 40
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "ppt"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "const": "leak"
+                    },
+                    "leak": {
+                      "type": "string",
+                      "enum": [
+                        "off",
+                        "drip",
+                        "hole"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "leak"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "const": "tap"
+                    },
+                    "open": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "open"
+                  ]
+                }
+              ]
+            }
+          },
+          "required": [
+            "kind",
+            "itemId",
+            "action"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "fire"
+            },
+            "itemId": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Id of a candle, fire, smoke source, burnable box or burnable model."
+            },
+            "action": {
+              "type": "string",
+              "enum": [
+                "light",
+                "put_out",
+                "more_smoke"
+              ]
+            }
+          },
+          "required": [
+            "kind",
+            "itemId",
+            "action"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "cut_wifi_link"
+            },
+            "boardId": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Placed part id of the board"
+            },
+            "cut": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "kind",
+            "boardId",
+            "cut"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "send_serial"
+            },
+            "boardId": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Placed part id of the board"
+            },
+            "text": {
+              "type": "string",
+              "maxLength": 1000
+            }
+          },
+          "required": [
+            "kind",
+            "boardId",
+            "text"
+          ]
+        }
+      ],
+      "type": "object"
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "assert",
+    "title": "assert",
+    "description": "Check one thing about the running simulation (serial text, pin state, MQTT message, sensor range, elapsed sim time). Returns passed and why. Does not stop the run.",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "serial_contains"
+            },
+            "boardId": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Placed part id of the board"
+            },
+            "text": {
+              "type": "string",
+              "minLength": 1
+            },
+            "regex": {
+              "default": false,
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "kind",
+            "boardId",
+            "text"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "pin_tone"
+            },
+            "partId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "pinId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "tone": {
+              "type": "string",
+              "enum": [
+                "high",
+                "low",
+                "pwm",
+                "analog",
+                "conflict",
+                "floating"
+              ]
+            }
+          },
+          "required": [
+            "kind",
+            "partId",
+            "pinId",
+            "tone"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "mqtt_message"
+            },
+            "topic": {
+              "type": "string",
+              "minLength": 1
+            },
+            "payloadContains": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "topic"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "sensor_between"
+            },
+            "partId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "key": {
+              "type": "string",
+              "minLength": 1
+            },
+            "min": {
+              "type": "number"
+            },
+            "max": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "kind",
+            "partId",
+            "key"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "sim_time_at_least"
+            },
+            "seconds": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "kind",
+            "seconds"
+          ]
+        }
+      ],
+      "type": "object"
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "run_test_suite",
+    "title": "run test suite",
+    "description": "Evaluate a list of assertions against the current simulation state and keep the report (get_test_report). Typical use: start, wait until the sketch has run for a while, then run the suite. Does not stop the run. The report says `deterministic: false` (and lists `nondeterministicSources`) when a camera uses a webcam or a video / image file: such a run does not repeat.",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "name": {
+          "default": "suite",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "assertions": {
+          "minItems": 1,
+          "maxItems": 100,
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "serial_contains"
+                  },
+                  "boardId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Placed part id of the board"
+                  },
+                  "text": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "regex": {
+                    "default": false,
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "boardId",
+                  "text"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "pin_tone"
+                  },
+                  "partId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "pinId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "tone": {
+                    "type": "string",
+                    "enum": [
+                      "high",
+                      "low",
+                      "pwm",
+                      "analog",
+                      "conflict",
+                      "floating"
+                    ]
+                  }
+                },
+                "required": [
+                  "kind",
+                  "partId",
+                  "pinId",
+                  "tone"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "mqtt_message"
+                  },
+                  "topic": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "payloadContains": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "topic"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "sensor_between"
+                  },
+                  "partId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "key": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "min": {
+                    "type": "number"
+                  },
+                  "max": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "partId",
+                  "key"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "sim_time_at_least"
+                  },
+                  "seconds": {
+                    "type": "number",
+                    "minimum": 0
+                  }
+                },
+                "required": [
+                  "kind",
+                  "seconds"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "required": [
+        "assertions"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "get_test_report",
+    "title": "get test report",
+    "description": "The report of the last run_test_suite, or null when none ran in this session.",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {}
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "get_part_spec_schema",
+    "title": "get part spec schema",
+    "description": "The JSON Schema of the custom part spec (board shape, headers, chips, ...), a short guide and a small valid example. Read it before create_custom_part.",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {}
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "create_custom_part",
+    "title": "create custom part",
+    "description": "Make a custom part (a board, sensor or module the library lacks) from a spec: checks it and keeps it as a draft for this session. Nothing is saved yet. Returns partId, the pins, and any errors to fix; calling again with the same name replaces the draft. To give it a live behaviour you can pass `script` (JavaScript, sandboxed, test-run here; fix any error it reports and call again). To let people press, slide, type or tap something on the part while it runs, pass `controls`; then work them with trigger_event kind \"set_control\". For a board, set basedOn to the MCU twin (e.g. \"uno\" for a gizDuino) so sketches compile and run on it.",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "Part name shown in the parts list, e.g. \"gizDuino\"."
+        },
+        "category": {
+          "default": "sensors",
+          "description": "Use \"boards\" for a microcontroller board.",
+          "type": "string",
+          "enum": [
+            "actuators",
+            "basic",
+            "boards",
+            "displays",
+            "drivers",
+            "ics",
+            "input",
+            "lights",
+            "mechanics",
+            "network",
+            "power",
+            "prototyping",
+            "sensors",
+            "shields"
+          ]
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "datasheet": {
+          "description": "Where the facts came from: a link or the name of the PDF.",
+          "type": "string",
+          "maxLength": 500
+        },
+        "madeBy": {
+          "description": "Who made it. Defaults to \"AI\".",
+          "type": "string",
+          "maxLength": 120
+        },
+        "spec": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {},
+          "description": "The part geometry (see get_part_spec_schema): { body, features }."
+        },
+        "pins": {
+          "description": "Optional changes to pins the spec creates. Every pin of a header or screw terminal exists already; list a pin here only to set its label, type or voltage.",
+          "maxItems": 400,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "description": "A pin id that exists in the spec (header or terminal)."
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 40
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "analog",
+                  "anchor",
+                  "digital",
+                  "ethernet",
+                  "gnd",
+                  "i2c",
+                  "nc",
+                  "onewire",
+                  "passive",
+                  "power",
+                  "pwm",
+                  "spi",
+                  "terminal",
+                  "uart"
+                ]
+              },
+              "voltage": {
+                "description": "Logic or supply level in volts.",
+                "type": "number",
+                "minimum": 0,
+                "maximum": 60
+              }
+            },
+            "required": [
+              "id"
+            ]
+          }
+        },
+        "basedOn": {
+          "description": "Make the part behave like an existing part. For a board, name its MCU twin: \"uno\" (ATmega328P, Uno-compatible, e.g. gizDuino), \"nano\", \"pro_mini\" or \"mega2560\". It then compiles and runs sketches as that board. Pin ids must match that part (D13, A0, 5V, ...).",
+          "type": "string"
+        },
+        "controls": {
+          "description": "Hands-on controls people use while the simulation runs: button, switch, slider, number, text, or tap (hold an object from a list against the part, like a card or a finger). A script reads them as inputs.controls.<id>. Without a script, a button or switch can connect two pins (action { kind: \"connect_pins\", pins: [\"OUT\", \"GND\"] }) and a slider can set a pin voltage (action { kind: \"set_voltage\", pin: \"VRX\", atMin: 0, atMax: 5 }).",
+          "maxItems": 32,
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "button"
+                  },
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,31}$"
+                  },
+                  "label": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 40
+                  },
+                  "action": {
+                    "default": {
+                      "kind": "script"
+                    },
+                    "oneOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "const": "script"
+                          }
+                        },
+                        "required": [
+                          "kind"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "const": "connect_pins"
+                          },
+                          "pins": {
+                            "type": "array",
+                            "prefixItems": [
+                              {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              {
+                                "type": "string",
+                                "minLength": 1
+                              }
+                            ],
+                            "items": false,
+                            "minItems": 2,
+                            "maxItems": 2
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "pins"
+                        ]
+                      }
+                    ]
+                  },
+                  "spot": {
+                    "description": "Id of the spec feature people click in 3D, e.g. \"btn1\". Leave out: inspector only.",
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "kind",
+                  "id",
+                  "label"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "switch"
+                  },
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,31}$"
+                  },
+                  "label": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 40
+                  },
+                  "start": {
+                    "default": false,
+                    "type": "boolean"
+                  },
+                  "action": {
+                    "default": {
+                      "kind": "script"
+                    },
+                    "oneOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "const": "script"
+                          }
+                        },
+                        "required": [
+                          "kind"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "const": "connect_pins"
+                          },
+                          "pins": {
+                            "type": "array",
+                            "prefixItems": [
+                              {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              {
+                                "type": "string",
+                                "minLength": 1
+                              }
+                            ],
+                            "items": false,
+                            "minItems": 2,
+                            "maxItems": 2
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "pins"
+                        ]
+                      }
+                    ]
+                  },
+                  "spot": {
+                    "description": "Id of the spec feature people click in 3D, e.g. \"btn1\". Leave out: inspector only.",
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "kind",
+                  "id",
+                  "label"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "slider"
+                  },
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,31}$"
+                  },
+                  "label": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 40
+                  },
+                  "min": {
+                    "type": "number"
+                  },
+                  "max": {
+                    "type": "number"
+                  },
+                  "step": {
+                    "default": 1,
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "unit": {
+                    "type": "string",
+                    "maxLength": 12
+                  },
+                  "start": {
+                    "type": "number"
+                  },
+                  "springBack": {
+                    "default": false,
+                    "type": "boolean"
+                  },
+                  "action": {
+                    "default": {
+                      "kind": "script"
+                    },
+                    "oneOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "const": "script"
+                          }
+                        },
+                        "required": [
+                          "kind"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "const": "set_voltage"
+                          },
+                          "pin": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "atMin": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 50
+                          },
+                          "atMax": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 50
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "pin",
+                          "atMin",
+                          "atMax"
+                        ]
+                      }
+                    ]
+                  },
+                  "spot": {
+                    "description": "Id of the spec feature people click in 3D, e.g. \"btn1\". Leave out: inspector only.",
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "kind",
+                  "id",
+                  "label",
+                  "min",
+                  "max",
+                  "start"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "number"
+                  },
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,31}$"
+                  },
+                  "label": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 40
+                  },
+                  "min": {
+                    "type": "number"
+                  },
+                  "max": {
+                    "type": "number"
+                  },
+                  "step": {
+                    "default": 1,
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "unit": {
+                    "type": "string",
+                    "maxLength": 12
+                  },
+                  "start": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "id",
+                  "label",
+                  "min",
+                  "max",
+                  "start"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "text"
+                  },
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,31}$"
+                  },
+                  "label": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 40
+                  },
+                  "start": {
+                    "default": "",
+                    "type": "string",
+                    "maxLength": 200
+                  },
+                  "maxLength": {
+                    "default": 40,
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 200
+                  }
+                },
+                "required": [
+                  "kind",
+                  "id",
+                  "label"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "tap"
+                  },
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,31}$"
+                  },
+                  "label": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 40
+                  },
+                  "objects": {
+                    "minItems": 1,
+                    "maxItems": 32,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 40
+                        },
+                        "value": {
+                          "anyOf": [
+                            {
+                              "type": "number"
+                            },
+                            {
+                              "type": "string",
+                              "maxLength": 200
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "name",
+                        "value"
+                      ]
+                    }
+                  },
+                  "spot": {
+                    "description": "Id of the spec feature people click in 3D, e.g. \"btn1\". Leave out: inspector only.",
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "kind",
+                  "id",
+                  "label",
+                  "objects"
+                ]
+              }
+            ]
+          }
+        },
+        "template": {
+          "description": "A small built-in behaviour (digital or analog output) instead of basedOn.",
+          "type": "string",
+          "enum": [
+            "digital_out",
+            "analog_out"
+          ]
+        },
+        "script": {
+          "description": "JavaScript behaviour instead of basedOn/template: `module.exports = { create(ctx) { return { step(inputs) { return { pinDrives: { OUT: { mode: \"output_high\" } }, analogVoltages: { AO: 1.2 } } }, reset() {} } } }`. inputs = { timeMs, dtMs, pins: { ID: { digital, voltage, level } }, environment, controls: { ID: value } }. It runs in a sandbox (no network, no storage, no real time; Math.random is seeded), about every 5 ms of simulated time, and is test-run before the part can be saved. Pin ids must be pins of the part.",
+          "type": "string",
+          "maxLength": 65536
+        }
+      },
+      "required": [
+        "name",
+        "spec"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "validate_custom_part",
+    "title": "validate custom part",
+    "description": "Check a part draft the way the Part Builder does before Save: spec limits, pin ids, voltages, overlaps, the \"based on\" pins, size. Errors block saving; warnings are worth a look. Each message says what to change.",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "partId": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The partId create_custom_part returned (custom_<name>_<hash>)."
+        }
+      },
+      "required": [
+        "partId"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "preview_custom_part",
+    "title": "preview custom part",
+    "description": "A PNG picture of the draft 3D model with a yellow dot on every pin (turntable angle with yawDeg). Look at it to check the layout before saving.",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "partId": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The partId create_custom_part returned (custom_<name>_<hash>)."
+        },
+        "yawDeg": {
+          "default": 30,
+          "type": "number",
+          "minimum": -360,
+          "maximum": 360
+        },
+        "pitchDeg": {
+          "default": 38,
+          "type": "number",
+          "minimum": 0,
+          "maximum": 90
+        },
+        "width": {
+          "default": 480,
+          "type": "integer",
+          "minimum": 120,
+          "maximum": 1024
+        },
+        "height": {
+          "default": 330,
+          "type": "integer",
+          "minimum": 90,
+          "maximum": 1024
+        }
+      },
+      "required": [
+        "partId"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "save_custom_part_local",
+    "title": "save custom part local",
+    "description": "Save a valid part draft to the user's My parts on this PC (the same place the Part Builder saves to), marked \"AI-made, unverified\". Nothing is uploaded. After this the part id can be used with add_part / add_device. Saving a draft with the name of an existing part replaces it. (Changes the project.)",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "partId": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The partId create_custom_part returned (custom_<name>_<hash>)."
+        }
+      },
+      "required": [
+        "partId"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "upload_custom_part",
+    "title": "upload custom part",
+    "description": "Ask to share a saved custom part from My parts through Skema cloud as private, unlisted or public. It never uploads by itself: the app opens My parts and the user must click Upload there. Needs write access and a signed-in user. (Changes the project.)",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "partId": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The partId create_custom_part returned (custom_<name>_<hash>)."
+        },
+        "visibility": {
+          "type": "string",
+          "enum": [
+            "private",
+            "unlisted",
+            "public"
+          ]
+        }
+      },
+      "required": [
+        "partId",
+        "visibility"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "skema_status",
+    "title": "Skema status",
+    "description": "Checks that the Skema app is open and connected, and whether this connection may change the project. Changes nothing.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  }
+]

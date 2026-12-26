@@ -1,0 +1,58 @@
+{
+  "id": "limit_switch",
+  "name": "Limit switch with lever",
+  "category": "input",
+  "fidelity": "behavioural",
+  "properties": {},
+  "description": "A click switch that a moving machine presses at the end of its way. COM joins NO while pressed, else NC.",
+  "controls": [
+    {
+      "kind": "button",
+      "id": "lever",
+      "label": "Press the lever",
+      "action": {
+        "kind": "connect_pins",
+        "pins": [
+          "COM",
+          "NO"
+        ]
+      },
+      "spot": {
+        "position": [
+          0.003,
+          0.0134,
+          0.0
+        ],
+        "sizeMm": [
+          12,
+          12
+        ],
+        "rotationDeg": 0
+      }
+    }
+  ],
+  "limits": [
+    "Press its lever by hand. Moving parts of the scene do not press it."
+  ],
+  "pins": [
+    {
+      "id": "COM",
+      "label": "COM",
+      "type": "passive"
+    },
+    {
+      "id": "NO",
+      "label": "NO",
+      "type": "passive"
+    },
+    {
+      "id": "NC",
+      "label": "NC",
+      "type": "passive"
+    }
+  ],
+  "model": "model.glb",
+  "thumbnail": "thumbnail.png",
+  "symbol": "symbol.svg",
+  "datasheet": null
+}

@@ -1,0 +1,39 @@
+{
+  "id": "pnp_2n2907",
+  "name": "PNP transistor 2N2907A",
+  "category": "basic",
+  "fidelity": "behavioural",
+  "description": "A small electronic switch for the plus side of a load. It turns on when its base is pulled LOW.",
+  "limits": [
+    "It works as a switch, fully on or off. It does not amplify.",
+    "Current and voltage ratings are not checked."
+  ],
+  "properties": {
+    "type": "pnp",
+    "hfe": 100,
+    "vce_max": -60,
+    "ic_max_a": -0.6,
+    "package": "TO-92"
+  },
+  "pins": [
+    {
+      "id": "E",
+      "label": "E",
+      "type": "passive"
+    },
+    {
+      "id": "B",
+      "label": "B",
+      "type": "passive"
+    },
+    {
+      "id": "C",
+      "label": "C",
+      "type": "passive"
+    }
+  ],
+  "model": "model.glb",
+  "thumbnail": "thumbnail.png",
+  "symbol": "symbol.svg",
+  "datasheet": null
+}

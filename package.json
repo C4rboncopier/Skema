@@ -1,0 +1,43 @@
+{
+  "name": "skema",
+  "type": "module",
+  "private": true,
+  "description": "3D IoT simulator: build a whole IoT system in a 3D scene before buying hardware.",
+  "license": "GPL-3.0-only",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=22",
+    "npm": ">=10"
+  },
+  "scripts": {
+    "dev": "npm run tauri -w @skema/desktop -- dev",
+    "dev:web": "npm run dev -w @skema/desktop",
+    "build": "npm run tauri -w @skema/desktop -- build",
+    "build:web": "npm run build -w @skema/desktop",
+    "tauri": "npm run tauri -w @skema/desktop --",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "vitest run",
+    "test:perf": "node tools/perf/phase5-gate.mjs",
+    "supabase:types": "supabase gen types typescript --local > packages/supabase-client/src/database.types.ts && prettier --write packages/supabase-client/src/database.types.ts",
+    "test:rls": "vitest run --config supabase/tests/vitest.config.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@vue/eslint-config-typescript": "^14.9.0",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.1.0",
+    "eslint-plugin-vue": "^10.13.0",
+    "jsdom": "^31.3.0",
+    "prettier": "^3.10.3",
+    "supabase": "^3.6.0",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.76.0",
+    "vitest": "^5.1.2"
+  }
+}

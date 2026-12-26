@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Skema: build a whole IoT system in 3D</title>
+    <meta
+      name="description"
+      content="A free desktop app for building a whole IoT system in 3D and running your real code in it, before you buy a single part. For Windows."
+    />
+    <meta property="og:title" content="Skema" />
+    <meta property="og:description" content="Wire it. Code it. Watch it move." />
+    <meta name="theme-color" content="#f4f5f8" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#14161f" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/hanken-grotesk.woff" as="font" type="font/woff" crossorigin />
+    <script src="/theme.js"></script>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to the page</a>
+    <svg class="line" aria-hidden="true"></svg>
+
+    <header class="top">
+      <a class="brand" href="#start" aria-label="Skema, to the start of the page">
+        <svg class="logo" viewBox="196 176 632 672" aria-hidden="true" fill="none">
+          <g stroke-width="112" stroke-linejoin="round" stroke-linecap="round">
+            <path class="logo-red" pathLength="1" d="M752 262H424L300 386v2l124 124h88" />
+            <path class="logo-blue" pathLength="1" d="M512 512h88l124 124v2L600 762H272" />
+          </g>
+          <circle cx="512" cy="512" r="88" stroke-width="60" />
+        </svg>
+        <span>Skema</span>
+      </a>
+      <nav class="stops" aria-label="Parts of this page">
+        <span class="stops-name" aria-hidden="true">Start</span>
+        <ol>
+          <li>
+            <a href="#start"><span>Start</span></a>
+          </li>
+          <li>
+            <a href="#code"><span>Your code</span></a>
+          </li>
+          <li>
+            <a href="#room"><span>The room</span></a>
+          </li>
+          <li>
+            <a href="#signals"><span>Live map</span></a>
+          </li>
+          <li>
+            <a href="#inside"><span>Inside Skema</span></a>
+          </li>
+          <li>
+            <a href="#build"><span>Shopping list</span></a>
+          </li>
+          <li>
+            <a href="#parts"><span>Parts</span></a>
+          </li>
+          <li>
+            <a href="#projects"><span>Projects</span></a>
+          </li>
+          <li>
+            <a href="#download"><span>Download</span></a>
+          </li>
+        </ol>
+      </nav>
+      <button class="theme" type="button" aria-label="Switch between light and dark">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="8" />
+          <path class="theme-half" d="M12 4a8 8 0 0 1 0 16Z" />
+        </svg>
+      </button>
+      <a class="button small" href="#download">Download</a>
+    </header>
+
+    <main id="main">
+      <div class="ride">
+        <section class="hero" id="start" data-station>
+          <h1><span>Wire it.</span> <span>Code it.</span> <span>Watch it move.</span></h1>
+          <p class="lead">
+            Skema is a free desktop app for building a whole IoT system in 3D and running your real
+            code in it, before you buy a single part.
+          </p>
+          <div class="actions">
+            <a class="button desk" href="#download">Download for Windows</a>
+            <button class="button send" type="button" data-send>Send to my computer</button>
+            <a class="quiet" href="#code">See it work</a>
+          </div>
+          <p class="fine">No account. Works without internet.</p>
+        </section>
+
+        <div class="stage" data-stage="ride">
+          <picture class="still">
+            <source srcset="/arm-dark.webp" media="(prefers-color-scheme: dark)" />
+            <img src="/arm-light.webp" alt="Robot arm made of parts from Skema" loading="lazy" />
+          </picture>
+        </div>
+
+        <section class="run" id="code" data-station>
+          <div class="run-text">
+            <h2><i class="stop"></i>Your real code runs</h2>
+            <p>
+              The arm runs its own Arduino sketch: it picks up the steel disc, turns, and puts it
+              down on the other station.
+              <span class="scrolls">Scroll to step through the lines.</span>
+            </p>
+          </div>
+          <div class="run-code">
+            <pre
+              class="code"
+              tabindex="0"
+              aria-label="Part of the sketch of the robot arm"
+            ><!--code--></pre>
+            <p class="says" aria-live="off">
+              <span>Serial monitor</span>
+              <output class="said">Waiting</output>
+              <span class="clock">0.0 s</span>
+            </p>
+          </div>
+        </section>
+      </div>
+
+      <section class="room right" id="room" data-station>
+        <div class="words">
+          <h2><i class="stop"></i>The room answers</h2>
+          <p>
+            Skema simulates the place around your parts too. When it is dark and someone moves, this
+            ESP32 switches the lamp on. Five seconds later it is off again.
+          </p>
+          <p class="hint">
+            Click the floor and the visitor walks there. Drag to look around the room.
+          </p>
+          <div class="room-hands">
+            <label
+              >Daylight <input class="daylight" type="range" min="0" max="100" value="20"
+            /></label>
+            <fieldset>
+              <legend>Lamp, from the dashboard</legend>
+              <label
+                ><input type="radio" name="lamp" value="auto" checked /><span>Auto</span></label
+              >
+              <label><input type="radio" name="lamp" value="on" /><span>On</span></label>
+              <label><input type="radio" name="lamp" value="off" /><span>Off</span></label>
+            </fieldset>
+          </div>
+        </div>
+        <div class="figure" data-room>
+          <canvas
+            tabindex="0"
+            role="application"
+            aria-label="A room in 3D with a visitor, a lamp and sensors. The arrow keys walk the visitor."
+          ></canvas>
+          <picture class="still">
+            <source srcset="/room-dark.webp" media="(prefers-color-scheme: dark)" />
+            <img
+              src="/room-light.webp"
+              alt="A room with a lamp, sensors and a visitor"
+              loading="lazy"
+            />
+          </picture>
+          <dl class="tags">
+            <div data-say="motion">
+              <dt>Motion sensor</dt>
+              <dd>Nobody moves</dd>
+            </div>
+            <div data-say="light">
+              <dt>Light sensor</dt>
+              <dd>1406, dark</dd>
+            </div>
+            <div data-say="board">
+              <dt>ESP32</dt>
+              <dd>lamp OFF</dd>
+            </div>
+            <div data-say="lamp">
+              <dt>Lamp</dt>
+              <dd>Off</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="signals" id="signals" data-station>
+        <div class="words">
+          <h2><i class="stop"></i>See every signal</h2>
+          <p>
+            Skema draws your project as a live map. Cut a line, and the arm beside it answers: a
+            joint without its signal stands still.
+          </p>
+        </div>
+        <div class="figure" data-map>
+          <!--map-->
+          <div class="map-foot">
+            <p class="map-says" aria-live="polite"><!--well--></p>
+            <button class="button small map-run" type="button">Run the arm</button>
+          </div>
+        </div>
+        <div class="stage" data-stage="map"></div>
+      </section>
+
+      <section class="inside" id="inside" data-station>
+        <div class="words">
+          <h2><i class="stop"></i>Inside Skema</h2>
+          <p>
+            One window for the whole system: the room, the code, the map and everything your boards
+            say to each other.
+          </p>
+        </div>
+        <div class="views">
+          <div class="tabs" role="tablist" aria-label="Views of Skema">
+            <!--views-->
+          </div>
+          <div class="window-space">
+            <div class="window" id="window" role="img" aria-label="Skema: 3D">
+              <picture>
+                <source srcset="/views/scene-dark.webp" media="(prefers-color-scheme: dark)" />
+                <img
+                  src="/views/scene-light.webp"
+                  alt="Skema with the robot arm project open"
+                  width="2160"
+                  height="1350"
+                  loading="lazy"
+                />
+              </picture>
+            </div>
+          </div>
+          <p class="view-says" aria-live="polite"><!--view-says--></p>
+        </div>
+      </section>
+
+      <section class="build right" id="build" data-station>
+        <div class="words">
+          <h2><i class="stop"></i>Then build it for real</h2>
+          <p>
+            When your project works, Skema writes the shopping list and tells you wire by wire how
+            to put it together. The arm takes
+            <!--steps-->
+            steps.
+          </p>
+          <ul class="list">
+            <!--list-->
+          </ul>
+        </div>
+        <div class="stage" data-stage="list"></div>
+      </section>
+
+      <section class="parts" id="parts" data-station>
+        <div class="words">
+          <h2>
+            <i class="stop"></i><!--parts-count-->
+            parts to build with
+          </h2>
+          <p>
+            <!--boards-->
+            boards and
+            <!--sensors-->
+            sensors, with motors, displays, chips and power supplies. Drag the row to look around.
+          </p>
+        </div>
+        <div class="belt-box">
+          <div
+            class="shelf"
+            data-shelf
+            tabindex="0"
+            role="group"
+            aria-label="Some of the parts. The arrow keys move them."
+          >
+            <ul>
+              <!--shelf-->
+            </ul>
+          </div>
+          <button class="hold" type="button" aria-label="Stop the parts" aria-pressed="false">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path class="bars" d="M9 6v12M15 6v12" />
+              <path class="go" d="M8 5.5v13l10.5-6.5Z" />
+            </svg>
+          </button>
+        </div>
+      </section>
+
+      <section class="projects" id="projects" data-station>
+        <div class="words">
+          <h2>
+            <i class="stop"></i><!--projects-->
+            projects, ready to run
+          </h2>
+          <p>Open one, press Run, and change what you like. Each comes with its wiring and code.</p>
+        </div>
+        <div class="deck-box">
+          <ul class="deck" tabindex="0" aria-label="Example projects. The arrow keys turn them.">
+            <!--deck-->
+          </ul>
+          <div class="deck-hands">
+            <button type="button" data-turn="-1" aria-label="Project before">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m15 5-7 7 7 7" />
+              </svg>
+            </button>
+            <button type="button" data-turn="1" aria-label="Next project">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m9 5 7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="last" id="download" data-station>
+        <div class="words">
+          <h2><i class="stop"></i>Get Skema</h2>
+          <!--download-->
+        </div>
+        <div class="stage" data-stage="end"></div>
+      </section>
+    </main>
+
+    <footer>
+      <!--foot-->
+    </footer>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

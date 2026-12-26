@@ -1,0 +1,53 @@
+{
+  "id": "sound_sensor",
+  "name": "Sound sensor with microphone",
+  "category": "sensors",
+  "fidelity": "behavioural",
+  "properties": {
+    "threshold": 0.5
+  },
+  "description": "A microphone with a level switch: AO follows the sound, DO goes LOW when it is louder than the set level.",
+  "controls": [
+    {
+      "kind": "button",
+      "id": "clap",
+      "label": "Clap",
+      "action": {
+        "kind": "script"
+      }
+    }
+  ],
+  "limits": [
+    "It hears the sound level of the room and the Clap button, not speech or music."
+  ],
+  "pins": [
+    {
+      "id": "VCC",
+      "label": "VCC",
+      "type": "power",
+      "voltage": 5
+    },
+    {
+      "id": "GND",
+      "label": "GND",
+      "type": "gnd",
+      "voltage": 0
+    },
+    {
+      "id": "DO",
+      "label": "DO",
+      "type": "digital",
+      "voltage": 5
+    },
+    {
+      "id": "AO",
+      "label": "AO",
+      "type": "analog",
+      "voltage": 5
+    }
+  ],
+  "model": "model.glb",
+  "thumbnail": "thumbnail.png",
+  "symbol": "symbol.svg",
+  "datasheet": null
+}

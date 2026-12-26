@@ -1,0 +1,61 @@
+{
+  "id": "radar_rcwl0516",
+  "name": "Radar motion sensor RCWL-0516",
+  "category": "sensors",
+  "fidelity": "behavioural",
+  "properties": {
+    "range_m": 5,
+    "delay_s": 2
+  },
+  "description": "Feels movement by radar, also through thin walls and plastic: OUT goes HIGH for two seconds.",
+  "controls": [
+    {
+      "kind": "button",
+      "id": "wave",
+      "label": "Wave a hand",
+      "action": {
+        "kind": "script"
+      }
+    }
+  ],
+  "limits": [
+    "It feels people that walk in the room, all around it, up to its range.",
+    "3V3 is an output of 3.3 V for small loads. CDS is not simulated."
+  ],
+  "pins": [
+    {
+      "id": "3V3",
+      "label": "3V3",
+      "type": "power",
+      "voltage": 3.3
+    },
+    {
+      "id": "GND",
+      "label": "GND",
+      "type": "gnd",
+      "voltage": 0
+    },
+    {
+      "id": "OUT",
+      "label": "OUT",
+      "type": "digital",
+      "voltage": 3.3
+    },
+    {
+      "id": "VIN",
+      "label": "VIN",
+      "type": "power",
+      "voltage": 5
+    },
+    {
+      "id": "CDS",
+      "label": "CDS",
+      "type": "analog",
+      "voltage": 3.3
+    }
+  ],
+  "model": "model.glb",
+  "thumbnail": "thumbnail.png",
+  "symbol": "symbol.svg",
+  "datasheet": null
+}

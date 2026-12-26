@@ -1,0 +1,67 @@
+[package]
+name = "skema"
+version = "0.6.1"
+description = "Skema: 3D IoT simulator"
+authors = ["Cirku contributors", "Skema contributors"]
+license = "GPL-3.0-only"
+repository = "https://github.com/C4rboncopier/skema"
+edition = "2021"
+rust-version = "1.80"
+
+[workspace]
+members = ["mcp-link"]
+
+[lib]
+name = "skema_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+tauri-plugin-fs = "2"
+tauri-plugin-opener = "2"
+tauri-plugin-shell = "2"
+tauri-plugin-deep-link = "2"
+gethostname = "1"
+# Local MCP server for Claude Desktop / Claude Code (ADR-060).
+skema-mcp-link = { path = "mcp-link" }
+# Signed-in session in the OS keychain (Credential Manager, macOS Keychain, Secret Service).
+keyring = { version = "3", features = ["apple-native", "windows-native", "sync-secret-service", "crypto-rust", "vendored"] }
+regex = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+# First-use toolchain downloads (Zig for the ESP32 HAL, ADR-052): OS TLS, zip and tar.xz.
+native-tls = "0.2"
+url = "2"
+ureq = { version = "2", default-features = false, features = ["native-tls"] }
+zip = { version = "2", default-features = false, features = ["deflate"] }
+tar = "0.4"
+lzma-rs = "0.3"
+# Real-internet bridge (Phase 8, ADR-077): MQTT to real brokers, TLS through the OS (native-tls).
+rumqttc = { version = "0.25", default-features = false, features = ["use-native-tls"] }
+# Real boards over USB (ADR-085): the Serial Monitor reads real ports. No libudev (port list
+# comes from `arduino-cli board list`).
+serialport = { version = "4", default-features = false }
+
+[features]
+# Release builds only (ADR-076): the signed-update plugin needs `plugins.updater` from
+# tauri.release.conf.json, so it is not compiled into dev or CI test builds.
+updater = ["dep:tauri-plugin-updater"]
+
+[target.'cfg(not(any(target_os = "android", target_os = "ios")))'.dependencies]
+tauri-plugin-single-instance = { version = "2", features = ["deep-link"] }
+
+[target.'cfg(not(any(target_os = "android", target_os = "ios")))'.dependencies.tauri-plugin-updater]
+version = "2"
+optional = true
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "abort"
+strip = true

@@ -1,0 +1,39 @@
+{
+  "id": "regulator_ams1117",
+  "name": "Voltage regulator 3.3 V (LD1117)",
+  "category": "power",
+  "fidelity": "behavioural",
+  "properties": {
+    "vout": 3.3,
+    "vin_max": 15.0,
+    "iout_max_a": 0.8,
+    "package": "TO-220",
+    "dropout_v": 1.1
+  },
+  "description": "Makes a steady 3.3 V from 4.5 V to 15 V, for ESP boards and 3.3 V sensors.",
+  "limits": [
+    "It does not heat up with the load, but a supply over 15 V burns it."
+  ],
+  "pins": [
+    {
+      "id": "GND",
+      "label": "GND",
+      "type": "gnd"
+    },
+    {
+      "id": "OUT",
+      "label": "OUT",
+      "type": "power"
+    },
+    {
+      "id": "IN",
+      "label": "IN",
+      "type": "power",
+      "direction": "input"
+    }
+  ],
+  "model": "model.glb",
+  "thumbnail": "thumbnail.png",
+  "symbol": "symbol.svg",
+  "datasheet": null
+}

@@ -1,0 +1,39 @@
+{
+  "id": "inductor_100uh",
+  "name": "Inductor 100 µH",
+  "category": "basic",
+  "fidelity": "logic-level",
+  "properties": {
+    "inductance": 0.0001,
+    "max_current_a": 0.5
+  },
+  "description": "A coil that resists quick changes of current, used in filters and voltage converters.",
+  "limits": [
+    "For direct current it is a plain wire here. Filtering is not simulated."
+  ],
+  "pins": [
+    {
+      "id": "1",
+      "label": "1",
+      "type": "passive"
+    },
+    {
+      "id": "2",
+      "label": "2",
+      "type": "passive"
+    }
+  ],
+  "connectivity": {
+    "kind": "groups",
+    "groups": [
+      [
+        "1",
+        "2"
+      ]
+    ]
+  },
+  "model": "model.glb",
+  "thumbnail": "thumbnail.png",
+  "symbol": "symbol.svg",
+  "datasheet": null
+}

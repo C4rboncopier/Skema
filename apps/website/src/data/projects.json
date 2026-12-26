@@ -1,0 +1,107 @@
+[
+  {
+    "id": "robot-arm",
+    "name": "Robot arm",
+    "text": "Three stepper motors move an arm that carries a steel disc with a magnet.",
+    "boards": "Arduino Uno, CNC shield",
+    "picture": true
+  },
+  {
+    "id": "smart-room",
+    "name": "Smart room",
+    "text": "A lamp that comes on when someone walks in and the room is dark.",
+    "boards": "ESP32",
+    "picture": true
+  },
+  {
+    "id": "motor-shield-car",
+    "name": "Motor shield car",
+    "text": "Two motors on a motor shield drive forward and turn.",
+    "boards": "Arduino Uno, motor shield",
+    "picture": true
+  },
+  {
+    "id": "lcd-keypad-menu",
+    "name": "LCD keypad menu",
+    "text": "Up and down move through a menu on the display, Select switches an item on or off.",
+    "boards": "Arduino Uno, LCD keypad shield",
+    "picture": true
+  },
+  {
+    "id": "greenhouse",
+    "name": "Greenhouse",
+    "text": "Waters the plants when the soil is dry and reports soil moisture and light.",
+    "boards": "ESP32",
+    "picture": true
+  },
+  {
+    "id": "sense-hat-weather",
+    "name": "Sense HAT weather display",
+    "text": "A Raspberry Pi shows the room temperature on its LED matrix.",
+    "boards": "Raspberry Pi 4, Sense HAT",
+    "picture": true
+  },
+  {
+    "id": "parking-sensor",
+    "name": "Parking sensor",
+    "text": "An ultrasonic sensor tells a gateway whether the parking spot is taken.",
+    "boards": "Arduino Uno, Raspberry Pi 4",
+    "picture": true
+  },
+  {
+    "id": "fire-alarm",
+    "name": "Fire alarm",
+    "text": "Sees a flame and smells smoke, sounds a buzzer and pumps water on the fire.",
+    "boards": "Arduino Uno",
+    "picture": true
+  },
+  {
+    "id": "esp32-base-pump",
+    "name": "ESP32 base: pump and servo",
+    "text": "An ESP32 on a 12 V base board waters with a pump through a relay and moves a servo.",
+    "boards": "ESP32, base board",
+    "picture": false
+  },
+  {
+    "id": "esp32-cam-stream",
+    "name": "ESP32-CAM stream",
+    "text": "A camera board streams the room; open its address in the Camera tab.",
+    "boards": "ESP32-CAM",
+    "picture": false
+  },
+  {
+    "id": "pi-camera-motion",
+    "name": "Pi camera motion detector",
+    "text": "A Raspberry Pi with a camera spots the person walking by with OpenCV.",
+    "boards": "Raspberry Pi 4, Pi Camera",
+    "picture": false
+  },
+  {
+    "id": "ethernet-dht-server",
+    "name": "Ethernet web server",
+    "text": "A web page on a wired Uno shows the temperature and humidity of a DHT22.",
+    "boards": "Arduino Uno, Ethernet shield",
+    "picture": false
+  },
+  {
+    "id": "sensor-shield-servo",
+    "name": "Sensor shield and servo",
+    "text": "A servo sweeps from 0 to 180 degrees.",
+    "boards": "Arduino Uno, sensor shield",
+    "picture": false
+  },
+  {
+    "id": "half-adder",
+    "name": "Half adder",
+    "text": "Two logic chips add two bits: press A and B and watch the sum and carry LEDs.",
+    "boards": "74HC86, 74HC08",
+    "picture": false
+  },
+  {
+    "id": "plant-monitor",
+    "name": "Plant monitor",
+    "text": "Sends soil moisture and temperature to your own server and waters the plant when your app says so.",
+    "boards": "ESP32",
+    "picture": false
+  }
+]

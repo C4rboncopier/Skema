@@ -1,0 +1,111 @@
+{
+  "id": "xiao_rp2040",
+  "name": "XIAO RP2040",
+  "category": "boards",
+  "fidelity": "cycle-accurate",
+  "properties": {
+    "mcu": "rp2040",
+    "family": "rp2040",
+    "logic_v": 3.3,
+    "flash_mb": 2,
+    "builtin_led": "GP17",
+    "usb_out_pins": [
+      "5V"
+    ]
+  },
+  "description": "The chip of the Pico on a board the size of a thumb, with 11 pins to use.",
+  "limits": [
+    "Its colour LED (NeoPixel on GP12) is not shown; the user LED lights on LOW.",
+    "Wire uses D4 (SDA) and D5 (SCL)."
+  ],
+  "pins": [
+    {
+      "id": "D6",
+      "label": "D6 (GP0)",
+      "type": "digital",
+      "voltage": 3.3
+    },
+    {
+      "id": "D5",
+      "label": "D5 (GP7)",
+      "type": "i2c",
+      "voltage": 3.3
+    },
+    {
+      "id": "D4",
+      "label": "D4 (GP6)",
+      "type": "i2c",
+      "voltage": 3.3
+    },
+    {
+      "id": "D3",
+      "label": "D3 (GP29)",
+      "type": "analog",
+      "voltage": 3.3
+    },
+    {
+      "id": "D2",
+      "label": "D2 (GP28)",
+      "type": "analog",
+      "voltage": 3.3
+    },
+    {
+      "id": "D1",
+      "label": "D1 (GP27)",
+      "type": "analog",
+      "voltage": 3.3
+    },
+    {
+      "id": "D0",
+      "label": "D0 (GP26)",
+      "type": "analog",
+      "voltage": 3.3
+    },
+    {
+      "id": "D7",
+      "label": "D7 (GP1)",
+      "type": "digital",
+      "voltage": 3.3
+    },
+    {
+      "id": "D8",
+      "label": "D8 (GP2)",
+      "type": "digital",
+      "voltage": 3.3
+    },
+    {
+      "id": "D9",
+      "label": "D9 (GP4)",
+      "type": "digital",
+      "voltage": 3.3
+    },
+    {
+      "id": "D10",
+      "label": "D10 (GP3)",
+      "type": "digital",
+      "voltage": 3.3
+    },
+    {
+      "id": "3V3",
+      "label": "3V3",
+      "type": "power",
+      "voltage": 3.3
+    },
+    {
+      "id": "GND",
+      "label": "GND",
+      "type": "gnd",
+      "voltage": 0
+    },
+    {
+      "id": "5V",
+      "label": "5V",
+      "type": "power",
+      "voltage": 5
+    }
+  ],
+  "model": "model.glb",
+  "thumbnail": "thumbnail.png",
+  "symbol": "symbol.svg",
+  "datasheet": null
+}

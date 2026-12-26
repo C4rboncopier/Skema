@@ -1,0 +1,31 @@
+{
+  "id": "cap_ceramic_1uf",
+  "name": "Ceramic capacitor 1 µF",
+  "category": "basic",
+  "fidelity": "behavioural",
+  "properties": {
+    "capacitance": 1e-06,
+    "voltage_max": 50,
+    "polarized": false
+  },
+  "description": "A small capacitor without polarity: next to the supply pins of a chip, or for the timing of a 555.",
+  "limits": [
+    "It sets the timing of an NE555. Filtering and other charging circuits are not simulated."
+  ],
+  "pins": [
+    {
+      "id": "1",
+      "label": "1",
+      "type": "passive"
+    },
+    {
+      "id": "2",
+      "label": "2",
+      "type": "passive"
+    }
+  ],
+  "model": "model.glb",
+  "thumbnail": "thumbnail.png",
+  "symbol": "symbol.svg",
+  "datasheet": null
+}

@@ -1,0 +1,46 @@
+{
+  "id": "gearbox_nema17_4to1",
+  "name": "Planetary gearbox 4:1 for NEMA 17",
+  "category": "mechanics",
+  "fidelity": "behavioural",
+  "properties": {},
+  "description": "Turns four times slower than its NEMA 17 motor and with almost four times the force. Screw a motor onto one side and a piece of a robot arm onto the other: every joint of the arm is one of these.",
+  "mount": {
+    "header": "gear_face",
+    "headerPins": [],
+    "at": [
+      0.0,
+      0.0612,
+      0.0
+    ]
+  },
+  "limits": [
+    "The ratio is exactly 4 to 1. A real one has a little play, about 0.2 degrees.",
+    "It holds any weight: an arm in Skema does not sag, and it does not drop when the motors have no power."
+  ],
+  "seats": [
+    {
+      "header": "nema17",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "header": "hub",
+      "origin": [
+        0.0,
+        0.0662,
+        0.0
+      ],
+      "turns": true
+    }
+  ],
+  "gear": 4,
+  "pins": [],
+  "model": "model.glb",
+  "thumbnail": "thumbnail.png",
+  "symbol": null,
+  "datasheet": null
+}

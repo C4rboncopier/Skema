@@ -1,0 +1,76 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Skema",
+  "version": "0.6.1",
+  "identifier": "io.github.c4rboncopier.skema",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "Skema",
+        "visible": false,
+        "width": 1280,
+        "height": 800,
+        "minWidth": 960,
+        "minHeight": 600
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; img-src 'self' data: blob: https://*.supabase.co https://*.googleusercontent.com https://avatars.githubusercontent.com http://127.0.0.1:54321; style-src 'self' 'unsafe-inline'; worker-src 'self' blob:; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self' blob: ipc: http://ipc.localhost https://*.supabase.co wss://*.supabase.co http://127.0.0.1:54321 ws://127.0.0.1:54321 https://pypi.org https://files.pythonhosted.org https://cdn.jsdelivr.net https://*.sentry.io",
+      "headers": {
+        "Cross-Origin-Opener-Policy": "same-origin",
+        "Cross-Origin-Embedder-Policy": "require-corp"
+      }
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "externalBin": ["binaries/arduino-cli"],
+    "resources": {
+      "resources/arduino-bundle/": "arduino-bundle/",
+      "resources/arduino-libraries/": "arduino-libraries/",
+      "../../../packages/esp32-hal/include/": "esp32-hal/include/",
+      "../../../packages/esp32-hal/src/": "esp32-hal/src/",
+      "../../../LICENSE": "LICENSE",
+      "../../../NOTICE.md": "NOTICE.md"
+    },
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "windows": {
+      "nsis": {
+        "installerHooks": "windows/hooks.nsh"
+      }
+    },
+    "category": "DeveloperTool",
+    "shortDescription": "3D IoT simulator",
+    "longDescription": "Build a whole IoT system (boards running real firmware, sensors, network, MQTT broker and dashboard) in a 3D scene before buying hardware.",
+    "fileAssociations": [
+      {
+        "ext": ["skema"],
+        "name": "Skema Project",
+        "description": "Skema 3D IoT simulator project",
+        "mimeType": "application/vnd.skema.project+json",
+        "role": "Editor"
+      }
+    ]
+  },
+  "plugins": {
+    "deep-link": {
+      "desktop": {
+        "schemes": ["skema"]
+      }
+    }
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "id": "driver_a4988",
+  "name": "Stepper driver A4988",
+  "category": "drivers",
+  "fidelity": "behavioural",
+  "properties": {
+    "current_limit_a": 1.0
+  },
+  "description": "Drives a NEMA 17 stepper from 8 V to 35 V: one rising edge on STEP is one step, DIR sets the way, MS1 to MS3 choose up to 1/16 steps.",
+  "limits": [
+    "RESET is left open on the board: join it to SLEEP, or the motor stays still.",
+    "The current limit is only shown: the coils do not get hot."
+  ],
+  "connectivity": {
+    "kind": "groups",
+    "groups": [
+      [
+        "GND",
+        "GND_M"
+      ]
+    ]
+  },
+  "sockets": [
+    {
+      "kind": "stepper_4pin",
+      "pins": [
+        "A1",
+        "A2",
+        "B1",
+        "B2"
+      ],
+      "label": "the motor pins"
+    }
+  ],
+  "pins": [
+    {
+      "id": "ENABLE",
+      "label": "ENABLE",
+      "type": "digital",
+      "voltage": 5
+    },
+    {
+      "id": "MS1",
+      "label": "MS1",
+      "type": "digital",
+      "voltage": 5
+    },
+    {
+      "id": "MS2",
+      "label": "MS2",
+      "type": "digital",
+      "voltage": 5
+    },
+    {
+      "id": "MS3",
+      "label": "MS3",
+      "type": "digital",
+      "voltage": 5
+    },
+    {
+      "id": "RESET",
+      "label": "RESET",
+      "type": "digital",
+      "voltage": 5
+    },
+    {
+      "id": "SLEEP",
+      "label": "SLEEP",
+      "type": "digital",
+      "voltage": 5
+    },
+    {
+      "id": "STEP",
+      "label": "STEP",
+      "type": "digital",
+      "voltage": 5
+    },
+    {
+      "id": "DIR",
+      "label": "DIR",
+      "type": "digital",
+      "voltage": 5
+    },
+    {
+      "id": "VMOT",
+      "label": "VMOT",
+      "type": "power",
+      "voltage": 12,
+      "input_max_v": 35
+    },
+    {
+      "id": "GND_M",
+      "label": "GND",
+      "type": "gnd",
+      "voltage": 0
+    },
+    {
+      "id": "B2",
+      "label": "2B",
+      "type": "passive"
+    },
+    {
+      "id": "B1",
+      "label": "2A",
+      "type": "passive"
+    },
+    {
+      "id": "A2",
+      "label": "1B",
+      "type": "passive"
+    },
+    {
+      "id": "A1",
+      "label": "1A",
+      "type": "passive"
+    },
+    {
+      "id": "VDD",
+      "label": "VDD",
+      "type": "power",
+      "voltage": 5,
+      "input_max_v": 5.5
+    },
+    {
+      "id": "GND",
+      "label": "GND",
+      "type": "gnd",
+      "voltage": 0
+    }
+  ],
+  "model": "model.glb",
+  "thumbnail": "thumbnail.png",
+  "symbol": "symbol.svg",
+  "datasheet": null
+}

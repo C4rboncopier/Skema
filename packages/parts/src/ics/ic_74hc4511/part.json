@@ -1,0 +1,257 @@
+{
+  "id": "ic_74hc4511",
+  "name": "74HC4511 BCD to 7-segment driver",
+  "category": "ics",
+  "fidelity": "logic-level",
+  "properties": {
+    "vcc_range": [
+      2,
+      6
+    ],
+    "t_pd_ns": 10
+  },
+  "description": "Shows a 4-bit number from 0 to 9 on a common cathode digit (DIP-16). A is the lowest bit.",
+  "info": {
+    "function": "Shows a 4-bit number from 0 to 9 on a common cathode digit (DIP-16). A is the lowest bit.",
+    "package": "DIP-16",
+    "pinout": [
+      {
+        "pin": 1,
+        "id": "B",
+        "label": "B"
+      },
+      {
+        "pin": 2,
+        "id": "C",
+        "label": "C"
+      },
+      {
+        "pin": 3,
+        "id": "LT",
+        "label": "LT"
+      },
+      {
+        "pin": 4,
+        "id": "BL",
+        "label": "BL"
+      },
+      {
+        "pin": 5,
+        "id": "LE",
+        "label": "LE"
+      },
+      {
+        "pin": 6,
+        "id": "D",
+        "label": "D"
+      },
+      {
+        "pin": 7,
+        "id": "A",
+        "label": "A"
+      },
+      {
+        "pin": 8,
+        "id": "GND",
+        "label": "GND"
+      },
+      {
+        "pin": 9,
+        "id": "e",
+        "label": "e"
+      },
+      {
+        "pin": 10,
+        "id": "d",
+        "label": "d"
+      },
+      {
+        "pin": 11,
+        "id": "c",
+        "label": "c"
+      },
+      {
+        "pin": 12,
+        "id": "b",
+        "label": "b"
+      },
+      {
+        "pin": 13,
+        "id": "a",
+        "label": "a"
+      },
+      {
+        "pin": 14,
+        "id": "g",
+        "label": "g"
+      },
+      {
+        "pin": 15,
+        "id": "f",
+        "label": "f"
+      },
+      {
+        "pin": 16,
+        "id": "VCC",
+        "label": "VCC"
+      }
+    ],
+    "truthTable": {
+      "headers": [
+        "LE",
+        "BL",
+        "LT",
+        "D C B A",
+        "Effect"
+      ],
+      "rows": [
+        [
+          "x",
+          "x",
+          "L",
+          "x",
+          "every segment on"
+        ],
+        [
+          "x",
+          "L",
+          "H",
+          "x",
+          "blank"
+        ],
+        [
+          "L",
+          "H",
+          "H",
+          "0 to 9",
+          "the digit"
+        ],
+        [
+          "L",
+          "H",
+          "H",
+          "10 to 15",
+          "blank"
+        ],
+        [
+          "H",
+          "H",
+          "H",
+          "x",
+          "keeps the digit"
+        ]
+      ]
+    },
+    "notes": [
+      "Supply 2 V to 6 V between VCC and GND.",
+      "Input thresholds: LOW below 0.3 x VCC, HIGH above 0.7 x VCC (HC levels). Between them the input keeps its last level.",
+      "Tie every unused input to GND or VCC; a floating CMOS input is undefined on real hardware.",
+      "Active LOW: LT, BL.",
+      "Wire LT and BL to VCC, LE to GND, and a resistor of about 330 Ω in each segment.",
+      "On a breadboard the chip straddles the centre gap: pin 1 (by the notch) in row e or f at the left, the other row across the gap."
+    ]
+  },
+  "pins": [
+    {
+      "id": "B",
+      "label": "B",
+      "type": "digital",
+      "direction": "input"
+    },
+    {
+      "id": "C",
+      "label": "C",
+      "type": "digital",
+      "direction": "input"
+    },
+    {
+      "id": "LT",
+      "label": "LT",
+      "type": "digital",
+      "direction": "input"
+    },
+    {
+      "id": "BL",
+      "label": "BL",
+      "type": "digital",
+      "direction": "input"
+    },
+    {
+      "id": "LE",
+      "label": "LE",
+      "type": "digital",
+      "direction": "input"
+    },
+    {
+      "id": "D",
+      "label": "D",
+      "type": "digital",
+      "direction": "input"
+    },
+    {
+      "id": "A",
+      "label": "A",
+      "type": "digital",
+      "direction": "input"
+    },
+    {
+      "id": "GND",
+      "label": "GND",
+      "type": "passive",
+      "direction": "ground"
+    },
+    {
+      "id": "e",
+      "label": "e",
+      "type": "digital",
+      "direction": "output"
+    },
+    {
+      "id": "d",
+      "label": "d",
+      "type": "digital",
+      "direction": "output"
+    },
+    {
+      "id": "c",
+      "label": "c",
+      "type": "digital",
+      "direction": "output"
+    },
+    {
+      "id": "b",
+      "label": "b",
+      "type": "digital",
+      "direction": "output"
+    },
+    {
+      "id": "a",
+      "label": "a",
+      "type": "digital",
+      "direction": "output"
+    },
+    {
+      "id": "g",
+      "label": "g",
+      "type": "digital",
+      "direction": "output"
+    },
+    {
+      "id": "f",
+      "label": "f",
+      "type": "digital",
+      "direction": "output"
+    },
+    {
+      "id": "VCC",
+      "label": "VCC",
+      "type": "power",
+      "direction": "input",
+      "input_max_v": 7
+    }
+  ],
+  "model": "model.glb",
+  "thumbnail": "thumbnail.png",
+  "symbol": "symbol.svg",
+  "datasheet": null
+}

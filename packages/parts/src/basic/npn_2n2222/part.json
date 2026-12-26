@@ -1,0 +1,40 @@
+{
+  "id": "npn_2n2222",
+  "name": "NPN transistor 2N2222A",
+  "category": "basic",
+  "fidelity": "behavioural",
+  "description": "A small electronic switch for the minus side of a load. A pin turns it on through a resistor of about 1 kΩ.",
+  "limits": [
+    "It works as a switch, fully on or off. It does not amplify.",
+    "Current and voltage ratings are not checked.",
+    "PWM on the base runs a motor or fan at full speed."
+  ],
+  "properties": {
+    "type": "npn",
+    "hfe": 100,
+    "vce_max": 40,
+    "ic_max_a": 0.6,
+    "package": "TO-92"
+  },
+  "pins": [
+    {
+      "id": "E",
+      "label": "E",
+      "type": "passive"
+    },
+    {
+      "id": "B",
+      "label": "B",
+      "type": "passive"
+    },
+    {
+      "id": "C",
+      "label": "C",
+      "type": "passive"
+    }
+  ],
+  "model": "model.glb",
+  "thumbnail": "thumbnail.png",
+  "symbol": "symbol.svg",
+  "datasheet": null
+}

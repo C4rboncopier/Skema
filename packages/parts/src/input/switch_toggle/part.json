@@ -1,0 +1,45 @@
+{
+  "id": "switch_toggle",
+  "name": "Toggle switch SPDT",
+  "category": "input",
+  "fidelity": "logic-level",
+  "description": "A lever switch that connects the middle pin to one side or the other.",
+  "limits": [
+    "Presses are clean: contact bounce is not simulated.",
+    "Its current rating is not checked."
+  ],
+  "properties": {
+    "positions": {
+      "-20": [
+        "COM",
+        "B"
+      ],
+      "20": [
+        "COM",
+        "A"
+      ]
+    },
+    "rating": "6A 125VAC"
+  },
+  "pins": [
+    {
+      "id": "A",
+      "label": "A",
+      "type": "passive"
+    },
+    {
+      "id": "COM",
+      "label": "COM",
+      "type": "passive"
+    },
+    {
+      "id": "B",
+      "label": "B",
+      "type": "passive"
+    }
+  ],
+  "model": "model.glb",
+  "thumbnail": "thumbnail.png",
+  "symbol": "symbol.svg",
+  "datasheet": null
+}

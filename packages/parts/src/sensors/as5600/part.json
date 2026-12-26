@@ -1,0 +1,77 @@
+{
+  "id": "as5600",
+  "name": "Angle sensor AS5600",
+  "category": "sensors",
+  "fidelity": "behavioural",
+  "properties": {
+    "i2c_address": "0x36"
+  },
+  "description": "Reads how far a shaft is turned, without touching it: 4096 steps a turn over I2C, and as a voltage on OUT. For the joints of a robot arm.",
+  "controls": [
+    {
+      "kind": "slider",
+      "id": "angle",
+      "label": "Angle of the magnet",
+      "min": 0,
+      "max": 360,
+      "step": 1,
+      "start": 0,
+      "springBack": false,
+      "action": {
+        "kind": "script"
+      },
+      "unit": "°"
+    }
+  ],
+  "limits": [
+    "Turn its magnet with the slider. The burn commands and the filter settings are not simulated."
+  ],
+  "pins": [
+    {
+      "id": "VCC",
+      "label": "VCC",
+      "type": "power",
+      "voltage": 5
+    },
+    {
+      "id": "GND",
+      "label": "GND",
+      "type": "gnd",
+      "voltage": 0
+    },
+    {
+      "id": "SCL",
+      "label": "SCL",
+      "type": "i2c",
+      "voltage": 5
+    },
+    {
+      "id": "SDA",
+      "label": "SDA",
+      "type": "i2c",
+      "voltage": 5
+    },
+    {
+      "id": "OUT",
+      "label": "OUT",
+      "type": "analog",
+      "voltage": 5
+    },
+    {
+      "id": "DIR",
+      "label": "DIR",
+      "type": "digital",
+      "voltage": 5
+    },
+    {
+      "id": "PGO",
+      "label": "PGO",
+      "type": "digital",
+      "voltage": 5
+    }
+  ],
+  "model": "model.glb",
+  "thumbnail": "thumbnail.png",
+  "symbol": "symbol.svg",
+  "datasheet": null
+}

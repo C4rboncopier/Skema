@@ -1,0 +1,120 @@
+{
+  "id": "led_bar_10",
+  "name": "LED bar with 10 segments",
+  "category": "displays",
+  "fidelity": "logic-level",
+  "properties": {
+    "forward_voltage": 2.0,
+    "max_current_ma": 20
+  },
+  "description": "Ten LEDs in one block for a level meter. The front row is the plus side, the back row the minus side.",
+  "limits": [
+    "Each segment needs its own resistor, like any LED."
+  ],
+  "pins": [
+    {
+      "id": "A1",
+      "label": "A1",
+      "type": "passive"
+    },
+    {
+      "id": "A2",
+      "label": "A2",
+      "type": "passive"
+    },
+    {
+      "id": "A3",
+      "label": "A3",
+      "type": "passive"
+    },
+    {
+      "id": "A4",
+      "label": "A4",
+      "type": "passive"
+    },
+    {
+      "id": "A5",
+      "label": "A5",
+      "type": "passive"
+    },
+    {
+      "id": "A6",
+      "label": "A6",
+      "type": "passive"
+    },
+    {
+      "id": "A7",
+      "label": "A7",
+      "type": "passive"
+    },
+    {
+      "id": "A8",
+      "label": "A8",
+      "type": "passive"
+    },
+    {
+      "id": "A9",
+      "label": "A9",
+      "type": "passive"
+    },
+    {
+      "id": "A10",
+      "label": "A10",
+      "type": "passive"
+    },
+    {
+      "id": "K1",
+      "label": "K1",
+      "type": "passive"
+    },
+    {
+      "id": "K2",
+      "label": "K2",
+      "type": "passive"
+    },
+    {
+      "id": "K3",
+      "label": "K3",
+      "type": "passive"
+    },
+    {
+      "id": "K4",
+      "label": "K4",
+      "type": "passive"
+    },
+    {
+      "id": "K5",
+      "label": "K5",
+      "type": "passive"
+    },
+    {
+      "id": "K6",
+      "label": "K6",
+      "type": "passive"
+    },
+    {
+      "id": "K7",
+      "label": "K7",
+      "type": "passive"
+    },
+    {
+      "id": "K8",
+      "label": "K8",
+      "type": "passive"
+    },
+    {
+      "id": "K9",
+      "label": "K9",
+      "type": "passive"
+    },
+    {
+      "id": "K10",
+      "label": "K10",
+      "type": "passive"
+    }
+  ],
+  "model": "model.glb",
+  "thumbnail": "thumbnail.png",
+  "symbol": "symbol.svg",
+  "datasheet": null
+}

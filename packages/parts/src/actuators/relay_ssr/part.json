@@ -1,0 +1,51 @@
+{
+  "id": "relay_ssr",
+  "name": "Solid state relay module (SSR)",
+  "category": "actuators",
+  "fidelity": "behavioural",
+  "properties": {
+    "trigger": "low",
+    "contact_a": 2
+  },
+  "description": "Switches mains lamps and heaters without a click or a moving contact. A LOW on CH1 switches it on.",
+  "limits": [
+    "A real one switches AC loads only; here it also switches DC.",
+    "It switches at once, not at the next zero crossing."
+  ],
+  "pins": [
+    {
+      "id": "VCC",
+      "label": "DC+",
+      "type": "power",
+      "voltage": 5
+    },
+    {
+      "id": "GND",
+      "label": "DC-",
+      "type": "gnd",
+      "voltage": 0
+    },
+    {
+      "id": "CH1",
+      "label": "CH1",
+      "type": "digital",
+      "voltage": 5
+    },
+    {
+      "id": "OUT1",
+      "label": "OUT1",
+      "type": "terminal",
+      "voltage": 240
+    },
+    {
+      "id": "OUT2",
+      "label": "OUT2",
+      "type": "terminal",
+      "voltage": 240
+    }
+  ],
+  "model": "model.glb",
+  "thumbnail": "thumbnail.png",
+  "symbol": "symbol.svg",
+  "datasheet": null
+}

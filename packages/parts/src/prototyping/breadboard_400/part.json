@@ -1,0 +1,99 @@
+{
+  "id": "breadboard_400",
+  "name": "Breadboard 400",
+  "category": "prototyping",
+  "fidelity": "logic-level",
+  "description": "A half-size breadboard with 400 holes and power rails on both sides.",
+  "limits": [
+    "Contacts are perfect: loose or worn holes are not simulated."
+  ],
+  "properties": {
+    "holes": "from grid extras"
+  },
+  "connectivity": {
+    "kind": "breadboard",
+    "columns": 30,
+    "rowGroups": [
+      "abcde",
+      "fghij"
+    ],
+    "rails": [
+      {
+        "id": "bottom_neg",
+        "polarity": "neg",
+        "holes": 25
+      },
+      {
+        "id": "bottom_pos",
+        "polarity": "pos",
+        "holes": 25
+      },
+      {
+        "id": "top_pos",
+        "polarity": "pos",
+        "holes": 25
+      },
+      {
+        "id": "top_neg",
+        "polarity": "neg",
+        "holes": 25
+      }
+    ]
+  },
+  "pins": [
+    {
+      "id": "a1",
+      "label": "a1",
+      "type": "anchor"
+    },
+    {
+      "id": "j30",
+      "label": "j30",
+      "type": "anchor"
+    },
+    {
+      "id": "bottom_neg_1",
+      "label": "bottom_neg_1",
+      "type": "anchor"
+    },
+    {
+      "id": "bottom_neg_25",
+      "label": "bottom_neg_25",
+      "type": "anchor"
+    },
+    {
+      "id": "bottom_pos_1",
+      "label": "bottom_pos_1",
+      "type": "anchor"
+    },
+    {
+      "id": "bottom_pos_25",
+      "label": "bottom_pos_25",
+      "type": "anchor"
+    },
+    {
+      "id": "top_pos_1",
+      "label": "top_pos_1",
+      "type": "anchor"
+    },
+    {
+      "id": "top_pos_25",
+      "label": "top_pos_25",
+      "type": "anchor"
+    },
+    {
+      "id": "top_neg_1",
+      "label": "top_neg_1",
+      "type": "anchor"
+    },
+    {
+      "id": "top_neg_25",
+      "label": "top_neg_25",
+      "type": "anchor"
+    }
+  ],
+  "model": "model.glb",
+  "thumbnail": "thumbnail.png",
+  "symbol": "symbol.svg",
+  "datasheet": null
+}

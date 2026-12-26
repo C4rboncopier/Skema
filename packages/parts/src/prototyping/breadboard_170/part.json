@@ -1,0 +1,38 @@
+{
+  "id": "breadboard_170",
+  "name": "Breadboard 170",
+  "category": "prototyping",
+  "fidelity": "logic-level",
+  "description": "A mini breadboard with 170 holes and no power rails.",
+  "limits": [
+    "Contacts are perfect: loose or worn holes are not simulated."
+  ],
+  "properties": {
+    "holes": "from grid extras"
+  },
+  "connectivity": {
+    "kind": "breadboard",
+    "columns": 17,
+    "rowGroups": [
+      "abcde",
+      "fghij"
+    ],
+    "rails": []
+  },
+  "pins": [
+    {
+      "id": "a1",
+      "label": "a1",
+      "type": "anchor"
+    },
+    {
+      "id": "j17",
+      "label": "j17",
+      "type": "anchor"
+    }
+  ],
+  "model": "model.glb",
+  "thumbnail": "thumbnail.png",
+  "symbol": "symbol.svg",
+  "datasheet": null
+}

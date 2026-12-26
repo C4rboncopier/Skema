@@ -1,0 +1,41 @@
+{
+  "id": "arm_magnet_holder",
+  "name": "Robot arm magnet holder (open)",
+  "category": "mechanics",
+  "fidelity": "behavioural",
+  "properties": {},
+  "description": "Holds the 20 mm electromagnet at the end of the forearm. It hangs loosely on its pin, so the magnet always looks straight down.",
+  "mount": {
+    "header": "tool",
+    "headerPins": [],
+    "at": [
+      0.0,
+      0.03,
+      0.0
+    ]
+  },
+  "limits": [
+    "It does not swing: it hangs straight down at every moment."
+  ],
+  "seats": [
+    {
+      "header": "magnet",
+      "origin": [
+        0.0,
+        0.015,
+        0.0
+      ],
+      "rotation": [
+        1,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "pins": [],
+  "model": "model.glb",
+  "thumbnail": "thumbnail.png",
+  "symbol": null,
+  "datasheet": null
+}

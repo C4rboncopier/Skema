@@ -1,0 +1,176 @@
+{
+  "map": {
+    "width": 567.2,
+    "height": 268,
+    "stations": [
+      { "id": "cnc-1", "name": "CNC shield", "x": 253.2, "y": 124, "height": 42, "text": "stack" },
+      {
+        "id": "relay-1",
+        "name": "Magnet relay",
+        "x": 253.2,
+        "y": 224,
+        "height": 20,
+        "text": "stack"
+      },
+      {
+        "id": "joint-base",
+        "name": "Base joint",
+        "x": 409.2,
+        "y": 74,
+        "height": 20,
+        "text": "right"
+      },
+      {
+        "id": "joint-shoulder",
+        "name": "Shoulder joint",
+        "x": 409.2,
+        "y": 124,
+        "height": 20,
+        "text": "right"
+      },
+      {
+        "id": "joint-elbow",
+        "name": "Elbow joint",
+        "x": 409.2,
+        "y": 174,
+        "height": 20,
+        "text": "right"
+      },
+      { "id": "magnet-1", "name": "Magnet", "x": 409.2, "y": 224, "height": 20, "text": "right" },
+      { "id": "uno-1", "name": "Uno", "x": 74, "y": 174, "height": 31, "text": "stack" }
+    ],
+    "lines": [
+      {
+        "id": "cnc-1|joint-base|output",
+        "from": "cnc-1",
+        "to": "joint-base",
+        "signal": "output",
+        "label": "4 wires",
+        "labelAt": { "x": 356.79999999999995, "y": 66, "anchor": "middle" },
+        "labelShown": true,
+        "path": "M253.2 113 L298.4 113 L306.4 105 L306.4 82 L314.4 74 L409.2 74",
+        "moved": [false, true, true],
+        "carried": false
+      },
+      {
+        "id": "cnc-1|joint-shoulder|output",
+        "from": "cnc-1",
+        "to": "joint-shoulder",
+        "signal": "output",
+        "label": "4 wires",
+        "labelAt": { "x": 326.2, "y": 116, "anchor": "middle" },
+        "labelShown": true,
+        "path": "M253.2 124 L409.2 124",
+        "moved": [true, false, true],
+        "carried": false
+      },
+      {
+        "id": "cnc-1|joint-elbow|output",
+        "from": "cnc-1",
+        "to": "joint-elbow",
+        "signal": "output",
+        "label": "4 wires",
+        "labelAt": { "x": 356.79999999999995, "y": 166, "anchor": "middle" },
+        "labelShown": true,
+        "path": "M253.2 135 L298.4 135 L306.4 143 L306.4 166 L314.4 174 L409.2 174",
+        "moved": [true, true, false],
+        "carried": false
+      },
+      {
+        "id": "uno-1|cnc-1|bus",
+        "from": "uno-1",
+        "to": "cnc-1",
+        "signal": "bus",
+        "label": "Plugged in",
+        "labelAt": { "x": 177.6, "y": 116, "anchor": "middle" },
+        "labelShown": true,
+        "path": "M74 168.5 L122 168.5 L130 160.5 L130 132 L138 124 L253.2 124",
+        "moved": [false, false, false],
+        "carried": false
+      },
+      {
+        "id": "uno-1|relay-1|output|0",
+        "from": "uno-1",
+        "to": "relay-1",
+        "signal": "output",
+        "label": "A3",
+        "labelAt": { "x": 174, "y": 216, "anchor": "middle" },
+        "labelShown": true,
+        "path": "M74 179.5 L122 179.5 L130 187.5 L130 216 L138 224 L253.2 224",
+        "moved": [true, true, true],
+        "carried": false
+      },
+      {
+        "id": "magnet-1|relay-1|output|0",
+        "from": "magnet-1",
+        "to": "relay-1",
+        "signal": "output",
+        "label": "NO",
+        "labelAt": { "x": 352.8, "y": 216, "anchor": "middle" },
+        "labelShown": true,
+        "path": "M409.2 224 L253.2 224",
+        "moved": [true, true, true],
+        "carried": false
+      }
+    ]
+  },
+  "shopping": [
+    { "partId": "uno", "name": "Uno R3 compatible", "detail": "", "quantity": 1 },
+    {
+      "partId": "shield_cnc_v3",
+      "name": "CNC shield V3 (4 stepper drivers)",
+      "detail": "",
+      "quantity": 1
+    },
+    { "partId": "dc_jack", "name": "DC jack with wall supply", "detail": "", "quantity": 2 },
+    { "partId": "relay_1ch", "name": "Relay module 1-channel 5 V", "detail": "", "quantity": 1 },
+    { "partId": "arm_closed_base", "name": "Robot arm base (closed)", "detail": "", "quantity": 1 },
+    {
+      "partId": "arm_joint_nema17",
+      "name": "Robot arm joint (NEMA 17 with gears)",
+      "detail": "",
+      "quantity": 3
+    },
+    { "partId": "arm_tool_magnet", "name": "Robot arm magnet tool", "detail": "", "quantity": 1 },
+    {
+      "partId": "arm_closed_shoulder",
+      "name": "Robot arm shoulder (closed)",
+      "detail": "",
+      "quantity": 1
+    },
+    {
+      "partId": "arm_closed_fore",
+      "name": "Robot arm, forearm (closed, 120 mm)",
+      "detail": "",
+      "quantity": 1
+    },
+    {
+      "partId": "arm_closed_upper",
+      "name": "Robot arm, upper arm (closed, 140 mm)",
+      "detail": "",
+      "quantity": 1
+    },
+    { "partId": "steel_disc", "name": "Steel disc (40 mm)", "detail": "", "quantity": 1 },
+    { "partId": null, "name": "Jumper wire", "detail": "", "quantity": 20 }
+  ],
+  "steps": 34,
+  "shelf": [
+    { "id": "uno", "name": "Uno R3 compatible" },
+    { "id": "dht22", "name": "DHT22 temperature & humidity" },
+    { "id": "servo_sg90", "name": "Micro servo 9 g (SG90 compatible)" },
+    { "id": "esp32_devkit_v1", "name": "ESP32 DevKit V1 (30-pin)" },
+    { "id": "oled_096_i2c", "name": "OLED 0.96\" 128x64 I2C (SSD1306)" },
+    { "id": "ultrasonic_hcsr04", "name": "Ultrasonic distance sensor (HC-SR04 compatible)" },
+    { "id": "stepper_nema17", "name": "Stepper motor NEMA 17 (40 mm)" },
+    { "id": "pi4b", "name": "Single-board computer (Raspberry Pi 4 B compatible)" },
+    { "id": "keypad_4x4", "name": "Keypad 4x4 membrane" },
+    { "id": "soil_capacitive", "name": "Soil moisture sensor, capacitive" },
+    { "id": "relay_1ch", "name": "Relay module 1-channel 5 V" },
+    { "id": "pico_w", "name": "RP2040 Pico W compatible" },
+    { "id": "neopixel_ring_16", "name": "NeoPixel ring 16 x WS2812B" },
+    { "id": "rfid_rc522", "name": "RFID reader RC522 (13.56 MHz)" },
+    { "id": "traffic_light", "name": "Traffic light module" },
+    { "id": "pump_mini", "name": "Mini water pump 3-5 V" }
+  ],
+  "counts": { "parts": 255, "boards": 18, "sensors": 54, "projects": 15 }
+}

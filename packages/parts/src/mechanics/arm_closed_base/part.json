@@ -1,0 +1,127 @@
+{
+  "id": "arm_closed_base",
+  "name": "Robot arm base (closed)",
+  "category": "mechanics",
+  "fidelity": "behavioural",
+  "properties": {},
+  "description": "The foot of a closed robot arm. The first joint stands inside it. The cables of up to three joints and of the tool run through the arm and end in the sockets at its back, so no wire hangs outside.",
+  "limits": [
+    "Joint 1 is the lowest one, joint 2 the next, and so on up the arm.",
+    "It stands by itself: Skema does not work out whether the arm would tip it over."
+  ],
+  "seats": [
+    {
+      "header": "arm_joint",
+      "origin": [
+        0.0,
+        0.008,
+        0.0
+      ]
+    }
+  ],
+  "plug": [
+    {
+      "kind": "stepper_4pin",
+      "pins": [
+        "J1_A1",
+        "J1_A2",
+        "J1_B1",
+        "J1_B2"
+      ]
+    },
+    {
+      "kind": "stepper_4pin",
+      "pins": [
+        "J2_A1",
+        "J2_A2",
+        "J2_B1",
+        "J2_B2"
+      ]
+    },
+    {
+      "kind": "stepper_4pin",
+      "pins": [
+        "J3_A1",
+        "J3_A2",
+        "J3_B1",
+        "J3_B2"
+      ]
+    }
+  ],
+  "pins": [
+    {
+      "id": "J1_A1",
+      "label": "J1 A+",
+      "type": "passive"
+    },
+    {
+      "id": "J1_A2",
+      "label": "J1 A-",
+      "type": "passive"
+    },
+    {
+      "id": "J1_B1",
+      "label": "J1 B+",
+      "type": "passive"
+    },
+    {
+      "id": "J1_B2",
+      "label": "J1 B-",
+      "type": "passive"
+    },
+    {
+      "id": "J2_A1",
+      "label": "J2 A+",
+      "type": "passive"
+    },
+    {
+      "id": "J2_A2",
+      "label": "J2 A-",
+      "type": "passive"
+    },
+    {
+      "id": "J2_B1",
+      "label": "J2 B+",
+      "type": "passive"
+    },
+    {
+      "id": "J2_B2",
+      "label": "J2 B-",
+      "type": "passive"
+    },
+    {
+      "id": "J3_A1",
+      "label": "J3 A+",
+      "type": "passive"
+    },
+    {
+      "id": "J3_A2",
+      "label": "J3 A-",
+      "type": "passive"
+    },
+    {
+      "id": "J3_B1",
+      "label": "J3 B+",
+      "type": "passive"
+    },
+    {
+      "id": "J3_B2",
+      "label": "J3 B-",
+      "type": "passive"
+    },
+    {
+      "id": "TOOL_PLUS",
+      "label": "Tool +",
+      "type": "passive"
+    },
+    {
+      "id": "TOOL_MINUS",
+      "label": "Tool -",
+      "type": "passive"
+    }
+  ],
+  "model": "model.glb",
+  "thumbnail": "thumbnail.png",
+  "symbol": null,
+  "datasheet": null
+}

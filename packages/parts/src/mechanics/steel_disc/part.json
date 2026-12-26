@@ -1,0 +1,17 @@
+{
+  "id": "steel_disc",
+  "name": "Steel disc (40 mm)",
+  "category": "mechanics",
+  "fidelity": "behavioural",
+  "properties": {},
+  "description": "A flat piece of steel, 40 mm wide and 5 mm high, about 49 g. An electromagnet that is on lifts it; when the magnet lets go, it falls onto the table, a box or another disc.",
+  "limits": [
+    "Only a magnet that looks down picks it up, from 3 mm away or closer.",
+    "It falls straight down and lies flat. It does not roll, and it falls through the parts of a circuit."
+  ],
+  "pins": [],
+  "model": "model.glb",
+  "thumbnail": "thumbnail.png",
+  "symbol": null,
+  "datasheet": null
+}

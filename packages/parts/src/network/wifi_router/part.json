@@ -1,0 +1,23 @@
+{
+  "id": "wifi_router",
+  "name": "Wi-Fi router",
+  "category": "network",
+  "fidelity": "behavioural",
+  "description": "Gives the boards in your room Wi-Fi. Set its name and password, and move it to see the signal change.",
+  "limits": [
+    "Signal strength is an estimate from distance and walls.",
+    "It reaches the real internet only when you turn on **Real network**."
+  ],
+  "properties": {
+    "ssid": "Skema",
+    "password": "",
+    "channel": 6,
+    "tx_power_dbm": 20,
+    "enabled": true
+  },
+  "pins": [],
+  "model": "model.glb",
+  "thumbnail": "thumbnail.png",
+  "symbol": "symbol.svg",
+  "datasheet": null
+}

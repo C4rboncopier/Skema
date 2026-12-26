@@ -1,0 +1,96 @@
+{
+  "id": "tcs34725",
+  "name": "Colour sensor TCS34725",
+  "category": "sensors",
+  "fidelity": "behavioural",
+  "properties": {
+    "i2c_address": "0x29"
+  },
+  "description": "Reads the red, green, blue and total light of what you hold in front of it, over I2C.",
+  "controls": [
+    {
+      "kind": "slider",
+      "id": "red",
+      "label": "Red of the object",
+      "min": 0,
+      "max": 255,
+      "step": 1,
+      "start": 200,
+      "springBack": false,
+      "action": {
+        "kind": "script"
+      }
+    },
+    {
+      "kind": "slider",
+      "id": "green",
+      "label": "Green of the object",
+      "min": 0,
+      "max": 255,
+      "step": 1,
+      "start": 200,
+      "springBack": false,
+      "action": {
+        "kind": "script"
+      }
+    },
+    {
+      "kind": "slider",
+      "id": "blue",
+      "label": "Blue of the object",
+      "min": 0,
+      "max": 255,
+      "step": 1,
+      "start": 200,
+      "springBack": false,
+      "action": {
+        "kind": "script"
+      }
+    }
+  ],
+  "limits": [
+    "Choose the colour of the object with the three controls. The interrupt pin stays quiet."
+  ],
+  "pins": [
+    {
+      "id": "VCC",
+      "label": "VIN",
+      "type": "power",
+      "voltage": 5
+    },
+    {
+      "id": "GND",
+      "label": "GND",
+      "type": "gnd",
+      "voltage": 0
+    },
+    {
+      "id": "SCL",
+      "label": "SCL",
+      "type": "i2c",
+      "voltage": 5
+    },
+    {
+      "id": "SDA",
+      "label": "SDA",
+      "type": "i2c",
+      "voltage": 5
+    },
+    {
+      "id": "INT",
+      "label": "INT",
+      "type": "digital",
+      "voltage": 5
+    },
+    {
+      "id": "LED",
+      "label": "LED",
+      "type": "digital",
+      "voltage": 5
+    }
+  ],
+  "model": "model.glb",
+  "thumbnail": "thumbnail.png",
+  "symbol": "symbol.svg",
+  "datasheet": null
+}

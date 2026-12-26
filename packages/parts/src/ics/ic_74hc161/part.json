@@ -1,0 +1,263 @@
+{
+  "id": "ic_74hc161",
+  "name": "74HC161 4-bit counter",
+  "category": "ics",
+  "fidelity": "logic-level",
+  "properties": {
+    "vcc_range": [
+      2,
+      6
+    ],
+    "t_pd_ns": 10
+  },
+  "description": "Counts clock pulses from 0 to 15 in binary (DIP-16). QA is the lowest bit; RCO is HIGH at 15 to run a second counter.",
+  "info": {
+    "function": "Counts clock pulses from 0 to 15 in binary (DIP-16). QA is the lowest bit; RCO is HIGH at 15 to run a second counter.",
+    "package": "DIP-16",
+    "pinout": [
+      {
+        "pin": 1,
+        "id": "CLR",
+        "label": "CLR"
+      },
+      {
+        "pin": 2,
+        "id": "CLK",
+        "label": "CLK"
+      },
+      {
+        "pin": 3,
+        "id": "A",
+        "label": "A"
+      },
+      {
+        "pin": 4,
+        "id": "B",
+        "label": "B"
+      },
+      {
+        "pin": 5,
+        "id": "C",
+        "label": "C"
+      },
+      {
+        "pin": 6,
+        "id": "D",
+        "label": "D"
+      },
+      {
+        "pin": 7,
+        "id": "ENP",
+        "label": "ENP"
+      },
+      {
+        "pin": 8,
+        "id": "GND",
+        "label": "GND"
+      },
+      {
+        "pin": 9,
+        "id": "LOAD",
+        "label": "LOAD"
+      },
+      {
+        "pin": 10,
+        "id": "ENT",
+        "label": "ENT"
+      },
+      {
+        "pin": 11,
+        "id": "QD",
+        "label": "QD"
+      },
+      {
+        "pin": 12,
+        "id": "QC",
+        "label": "QC"
+      },
+      {
+        "pin": 13,
+        "id": "QB",
+        "label": "QB"
+      },
+      {
+        "pin": 14,
+        "id": "QA",
+        "label": "QA"
+      },
+      {
+        "pin": 15,
+        "id": "RCO",
+        "label": "RCO"
+      },
+      {
+        "pin": 16,
+        "id": "VCC",
+        "label": "VCC"
+      }
+    ],
+    "truthTable": {
+      "headers": [
+        "CLR",
+        "LOAD",
+        "ENP",
+        "ENT",
+        "CLK",
+        "Effect"
+      ],
+      "rows": [
+        [
+          "L",
+          "x",
+          "x",
+          "x",
+          "x",
+          "cleared to 0 at once"
+        ],
+        [
+          "H",
+          "L",
+          "x",
+          "x",
+          "rising",
+          "loads D C B A"
+        ],
+        [
+          "H",
+          "H",
+          "H",
+          "H",
+          "rising",
+          "counts up"
+        ],
+        [
+          "H",
+          "H",
+          "L",
+          "x",
+          "rising",
+          "keeps"
+        ],
+        [
+          "H",
+          "H",
+          "x",
+          "L",
+          "rising",
+          "keeps"
+        ]
+      ]
+    },
+    "notes": [
+      "Supply 2 V to 6 V between VCC and GND.",
+      "Input thresholds: LOW below 0.3 x VCC, HIGH above 0.7 x VCC (HC levels). Between them the input keeps its last level.",
+      "Tie every unused input to GND or VCC; a floating CMOS input is undefined on real hardware.",
+      "Active LOW: CLR, LOAD.",
+      "To count: CLR, LOAD, ENP and ENT to VCC, pulses on CLK.",
+      "On a breadboard the chip straddles the centre gap: pin 1 (by the notch) in row e or f at the left, the other row across the gap."
+    ]
+  },
+  "pins": [
+    {
+      "id": "CLR",
+      "label": "CLR",
+      "type": "digital",
+      "direction": "input"
+    },
+    {
+      "id": "CLK",
+      "label": "CLK",
+      "type": "digital",
+      "direction": "input"
+    },
+    {
+      "id": "A",
+      "label": "A",
+      "type": "digital",
+      "direction": "input"
+    },
+    {
+      "id": "B",
+      "label": "B",
+      "type": "digital",
+      "direction": "input"
+    },
+    {
+      "id": "C",
+      "label": "C",
+      "type": "digital",
+      "direction": "input"
+    },
+    {
+      "id": "D",
+      "label": "D",
+      "type": "digital",
+      "direction": "input"
+    },
+    {
+      "id": "ENP",
+      "label": "ENP",
+      "type": "digital",
+      "direction": "input"
+    },
+    {
+      "id": "GND",
+      "label": "GND",
+      "type": "passive",
+      "direction": "ground"
+    },
+    {
+      "id": "LOAD",
+      "label": "LOAD",
+      "type": "digital",
+      "direction": "input"
+    },
+    {
+      "id": "ENT",
+      "label": "ENT",
+      "type": "digital",
+      "direction": "input"
+    },
+    {
+      "id": "QD",
+      "label": "QD",
+      "type": "digital",
+      "direction": "output"
+    },
+    {
+      "id": "QC",
+      "label": "QC",
+      "type": "digital",
+      "direction": "output"
+    },
+    {
+      "id": "QB",
+      "label": "QB",
+      "type": "digital",
+      "direction": "output"
+    },
+    {
+      "id": "QA",
+      "label": "QA",
+      "type": "digital",
+      "direction": "output"
+    },
+    {
+      "id": "RCO",
+      "label": "RCO",
+      "type": "digital",
+      "direction": "output"
+    },
+    {
+      "id": "VCC",
+      "label": "VCC",
+      "type": "power",
+      "direction": "input",
+      "input_max_v": 7
+    }
+  ],
+  "model": "model.glb",
+  "thumbnail": "thumbnail.png",
+  "symbol": "symbol.svg",
+  "datasheet": null
+}

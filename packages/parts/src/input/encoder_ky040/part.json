@@ -1,0 +1,115 @@
+{
+  "id": "encoder_ky040",
+  "name": "Rotary encoder KY-040",
+  "category": "input",
+  "fidelity": "behavioural",
+  "properties": {
+    "steps_per_turn": 20
+  },
+  "description": "A knob that turns forever, 20 clicks a turn. CLK and DT tell the direction, pressing it joins SW to GND.",
+  "controls": [
+    {
+      "kind": "button",
+      "id": "left",
+      "label": "Turn left",
+      "action": {
+        "kind": "script"
+      },
+      "spot": {
+        "position": [
+          -0.001,
+          0.0257,
+          0.0
+        ],
+        "sizeMm": [
+          5,
+          5
+        ],
+        "rotationDeg": 0
+      }
+    },
+    {
+      "kind": "button",
+      "id": "right",
+      "label": "Turn right",
+      "action": {
+        "kind": "script"
+      },
+      "spot": {
+        "position": [
+          0.007,
+          0.0257,
+          0.0
+        ],
+        "sizeMm": [
+          5,
+          5
+        ],
+        "rotationDeg": 0
+      }
+    },
+    {
+      "kind": "button",
+      "id": "press",
+      "label": "Press the knob",
+      "action": {
+        "kind": "connect_pins",
+        "pins": [
+          "SW",
+          "GND"
+        ]
+      },
+      "spot": {
+        "position": [
+          0.003,
+          0.0257,
+          0.0
+        ],
+        "sizeMm": [
+          3,
+          3
+        ],
+        "rotationDeg": 0
+      }
+    }
+  ],
+  "limits": [
+    "Turn it with its two buttons: hold one to keep turning. The contacts do not bounce."
+  ],
+  "pins": [
+    {
+      "id": "GND",
+      "label": "GND",
+      "type": "gnd",
+      "voltage": 0
+    },
+    {
+      "id": "VCC",
+      "label": "+",
+      "type": "power",
+      "voltage": 5
+    },
+    {
+      "id": "SW",
+      "label": "SW",
+      "type": "digital",
+      "voltage": 5
+    },
+    {
+      "id": "DT",
+      "label": "DT",
+      "type": "digital",
+      "voltage": 5
+    },
+    {
+      "id": "CLK",
+      "label": "CLK",
+      "type": "digital",
+      "voltage": 5
+    }
+  ],
+  "model": "model.glb",
+  "thumbnail": "thumbnail.png",
+  "symbol": "symbol.svg",
+  "datasheet": null
+}

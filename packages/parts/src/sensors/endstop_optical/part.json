@@ -1,0 +1,58 @@
+{
+  "id": "endstop_optical",
+  "name": "Optical end stop",
+  "category": "sensors",
+  "fidelity": "behavioural",
+  "properties": {},
+  "description": "A light gate for the end of a slide: OUT is LOW while the slot is free and HIGH while something is in it.",
+  "controls": [
+    {
+      "kind": "switch",
+      "id": "blocked",
+      "label": "Tongue in the slot",
+      "action": {
+        "kind": "script"
+      },
+      "start": false,
+      "spot": {
+        "position": [
+          0.0066,
+          0.0161,
+          0.0
+        ],
+        "sizeMm": [
+          13,
+          9
+        ],
+        "rotationDeg": 0
+      }
+    }
+  ],
+  "limits": [
+    "Put the tongue in with its switch. Moving parts of the scene do not."
+  ],
+  "pins": [
+    {
+      "id": "VCC",
+      "label": "VCC",
+      "type": "power",
+      "voltage": 5
+    },
+    {
+      "id": "GND",
+      "label": "GND",
+      "type": "gnd",
+      "voltage": 0
+    },
+    {
+      "id": "OUT",
+      "label": "OUT",
+      "type": "digital",
+      "voltage": 5
+    }
+  ],
+  "model": "model.glb",
+  "thumbnail": "thumbnail.png",
+  "symbol": "symbol.svg",
+  "datasheet": null
+}

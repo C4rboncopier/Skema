@@ -1,0 +1,132 @@
+{
+  "id": "dip_switch_8",
+  "name": "DIP switch 8-way",
+  "category": "input",
+  "fidelity": "logic-level",
+  "description": "Eight tiny switches in one block, for settings you change rarely.",
+  "limits": [
+    "Presses are clean: contact bounce is not simulated."
+  ],
+  "properties": {
+    "switch_pairs": [
+      [
+        "1",
+        "16"
+      ],
+      [
+        "2",
+        "15"
+      ],
+      [
+        "3",
+        "14"
+      ],
+      [
+        "4",
+        "13"
+      ],
+      [
+        "5",
+        "12"
+      ],
+      [
+        "6",
+        "11"
+      ],
+      [
+        "7",
+        "10"
+      ],
+      [
+        "8",
+        "9"
+      ]
+    ]
+  },
+  "pins": [
+    {
+      "id": "1",
+      "label": "1",
+      "type": "passive"
+    },
+    {
+      "id": "2",
+      "label": "2",
+      "type": "passive"
+    },
+    {
+      "id": "3",
+      "label": "3",
+      "type": "passive"
+    },
+    {
+      "id": "4",
+      "label": "4",
+      "type": "passive"
+    },
+    {
+      "id": "5",
+      "label": "5",
+      "type": "passive"
+    },
+    {
+      "id": "6",
+      "label": "6",
+      "type": "passive"
+    },
+    {
+      "id": "7",
+      "label": "7",
+      "type": "passive"
+    },
+    {
+      "id": "8",
+      "label": "8",
+      "type": "passive"
+    },
+    {
+      "id": "9",
+      "label": "9",
+      "type": "passive"
+    },
+    {
+      "id": "10",
+      "label": "10",
+      "type": "passive"
+    },
+    {
+      "id": "11",
+      "label": "11",
+      "type": "passive"
+    },
+    {
+      "id": "12",
+      "label": "12",
+      "type": "passive"
+    },
+    {
+      "id": "13",
+      "label": "13",
+      "type": "passive"
+    },
+    {
+      "id": "14",
+      "label": "14",
+      "type": "passive"
+    },
+    {
+      "id": "15",
+      "label": "15",
+      "type": "passive"
+    },
+    {
+      "id": "16",
+      "label": "16",
+      "type": "passive"
+    }
+  ],
+  "model": "model.glb",
+  "thumbnail": "thumbnail.png",
+  "symbol": "symbol.svg",
+  "datasheet": null
+}

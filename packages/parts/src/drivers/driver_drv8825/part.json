@@ -1,0 +1,134 @@
+{
+  "id": "driver_drv8825",
+  "name": "Stepper driver DRV8825",
+  "category": "drivers",
+  "fidelity": "behavioural",
+  "properties": {
+    "current_limit_a": 1.5
+  },
+  "description": "Drives a NEMA 17 stepper from 8.2 V to 45 V: one rising edge on STEP is one step, DIR sets the way, M0 to M2 choose up to 1/32 steps.",
+  "limits": [
+    "RESET and SLEEP must both be HIGH before it moves, as on the real board.",
+    "The current limit is only shown: the coils do not get hot."
+  ],
+  "connectivity": {
+    "kind": "groups",
+    "groups": [
+      [
+        "GND",
+        "GND_M"
+      ]
+    ]
+  },
+  "sockets": [
+    {
+      "kind": "stepper_4pin",
+      "pins": [
+        "A1",
+        "A2",
+        "B1",
+        "B2"
+      ],
+      "label": "the motor pins"
+    }
+  ],
+  "pins": [
+    {
+      "id": "ENABLE",
+      "label": "ENABLE",
+      "type": "digital",
+      "voltage": 5
+    },
+    {
+      "id": "M0",
+      "label": "M0",
+      "type": "digital",
+      "voltage": 5
+    },
+    {
+      "id": "M1",
+      "label": "M1",
+      "type": "digital",
+      "voltage": 5
+    },
+    {
+      "id": "M2",
+      "label": "M2",
+      "type": "digital",
+      "voltage": 5
+    },
+    {
+      "id": "RESET",
+      "label": "RESET",
+      "type": "digital",
+      "voltage": 5
+    },
+    {
+      "id": "SLEEP",
+      "label": "SLEEP",
+      "type": "digital",
+      "voltage": 5
+    },
+    {
+      "id": "STEP",
+      "label": "STEP",
+      "type": "digital",
+      "voltage": 5
+    },
+    {
+      "id": "DIR",
+      "label": "DIR",
+      "type": "digital",
+      "voltage": 5
+    },
+    {
+      "id": "VMOT",
+      "label": "VMOT",
+      "type": "power",
+      "voltage": 12,
+      "input_max_v": 45
+    },
+    {
+      "id": "GND_M",
+      "label": "GND",
+      "type": "gnd",
+      "voltage": 0
+    },
+    {
+      "id": "B2",
+      "label": "B2",
+      "type": "passive"
+    },
+    {
+      "id": "B1",
+      "label": "B1",
+      "type": "passive"
+    },
+    {
+      "id": "A1",
+      "label": "A1",
+      "type": "passive"
+    },
+    {
+      "id": "A2",
+      "label": "A2",
+      "type": "passive"
+    },
+    {
+      "id": "FAULT",
+      "label": "FAULT",
+      "type": "digital",
+      "voltage": 5
+    },
+    {
+      "id": "GND",
+      "label": "GND",
+      "type": "gnd",
+      "voltage": 0
+    }
+  ],
+  "model": "model.glb",
+  "thumbnail": "thumbnail.png",
+  "symbol": "symbol.svg",
+  "datasheet": null
+}

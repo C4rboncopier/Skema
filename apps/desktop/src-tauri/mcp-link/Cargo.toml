@@ -1,0 +1,21 @@
+[package]
+name = "skema-mcp-link"
+version = "0.6.1"
+description = "Skema local MCP link: stdio bridge for Claude Desktop / Claude Code and the app-side loopback server (ADR-060)"
+authors = ["Cirku contributors", "Skema contributors"]
+license = "GPL-3.0-only"
+edition = "2021"
+rust-version = "1.80"
+
+[lib]
+name = "skema_mcp_link"
+
+# Dev/test binary; the shipped entry point is `skema mcp` (same code).
+[[bin]]
+name = "skema-mcp"
+path = "src/main.rs"
+
+[dependencies]
+serde_json = "1"
+# Per-session token: OS randomness (already in the lock file through other crates).
+getrandom = "0.3"

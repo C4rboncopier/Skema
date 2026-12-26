@@ -1,0 +1,37 @@
+{
+  "id": "electromagnet",
+  "name": "Electromagnet 5 V (25 N)",
+  "category": "actuators",
+  "fidelity": "behavioural",
+  "properties": {
+    "rated_voltage": 5,
+    "force_n": 25,
+    "current_a": 0.22
+  },
+  "description": "Holds iron while it has power, for the hand of a robot arm. It needs a transistor or a relay.",
+  "limits": [
+    "It shows its pull in newtons and glows while it is on. Of the parts in the scene it lifts only the steel disc."
+  ],
+  "pins": [
+    {
+      "id": "positive",
+      "label": "+ (red)",
+      "type": "power",
+      "voltage": 5
+    },
+    {
+      "id": "negative",
+      "label": "- (black)",
+      "type": "gnd",
+      "voltage": 0
+    }
+  ],
+  "model": "model.glb",
+  "thumbnail": "thumbnail.png",
+  "symbol": "symbol.svg",
+  "datasheet": null,
+  "mount": {
+    "header": "magnet",
+    "headerPins": []
+  }
+}

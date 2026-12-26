@@ -1,0 +1,43 @@
+{
+  "id": "turbidity_sensor",
+  "name": "Turbidity sensor (SEN0189 compatible)",
+  "category": "sensors",
+  "fidelity": "behavioural",
+  "description": "Measures how cloudy the water is. `AO` falls as the water gets dirtier.",
+  "limits": [
+    "Dirt does not settle on the bottom. The numbers are typical ones. A real sensor needs calibration."
+  ],
+  "properties": {
+    "threshold_ntu": 1000
+  },
+  "pins": [
+    {
+      "id": "VCC",
+      "label": "VCC",
+      "type": "power",
+      "voltage": 5
+    },
+    {
+      "id": "GND",
+      "label": "GND",
+      "type": "gnd",
+      "voltage": 0
+    },
+    {
+      "id": "AO",
+      "label": "AO",
+      "type": "analog",
+      "voltage": 5
+    },
+    {
+      "id": "DO",
+      "label": "DO",
+      "type": "digital",
+      "voltage": 5
+    }
+  ],
+  "model": "model.glb",
+  "thumbnail": "thumbnail.png",
+  "symbol": "symbol.svg",
+  "datasheet": null
+}

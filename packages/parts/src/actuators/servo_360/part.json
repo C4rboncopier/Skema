@@ -1,0 +1,48 @@
+{
+  "id": "servo_360",
+  "name": "Continuous servo 360° (FS90R)",
+  "category": "actuators",
+  "fidelity": "behavioural",
+  "plug": {
+    "kind": "servo",
+    "pins": [
+      "GND",
+      "VCC",
+      "SIG"
+    ]
+  },
+  "pins": [
+    {
+      "id": "GND",
+      "label": "GND (brown)",
+      "type": "gnd",
+      "voltage": 0
+    },
+    {
+      "id": "VCC",
+      "label": "VCC (red)",
+      "type": "power",
+      "voltage": 5
+    },
+    {
+      "id": "SIG",
+      "label": "SIG (orange)",
+      "type": "digital",
+      "voltage": 5
+    }
+  ],
+  "model": "model.glb",
+  "thumbnail": "thumbnail.png",
+  "symbol": "symbol.svg",
+  "datasheet": null,
+  "properties": {
+    "stop_pulse_us": 1500,
+    "full_pulse_us": 700,
+    "rpm_no_load": 130
+  },
+  "description": "A servo that keeps turning, for wheels and winches. 90 stands still, 0 and 180 are full speed one way and the other.",
+  "limits": [
+    "Load and stall current are not simulated.",
+    "It stands still from 1460 µs to 1540 µs: a real one may need a small trim."
+  ]
+}

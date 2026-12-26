@@ -1,0 +1,101 @@
+{
+  "id": "joystick_ky023",
+  "name": "Joystick KY-023",
+  "category": "input",
+  "fidelity": "behavioural",
+  "properties": {},
+  "description": "A thumb stick: VRX and VRY give its position as voltages, pressing it joins SW to GND.",
+  "controls": [
+    {
+      "kind": "slider",
+      "id": "x",
+      "label": "Left and right",
+      "min": -100,
+      "max": 100,
+      "step": 1,
+      "start": 0,
+      "springBack": true,
+      "action": {
+        "kind": "script"
+      },
+      "unit": "%"
+    },
+    {
+      "kind": "slider",
+      "id": "y",
+      "label": "Up and down",
+      "min": -100,
+      "max": 100,
+      "step": 1,
+      "start": 0,
+      "springBack": true,
+      "action": {
+        "kind": "script"
+      },
+      "unit": "%"
+    },
+    {
+      "kind": "button",
+      "id": "press",
+      "label": "Press the stick",
+      "action": {
+        "kind": "connect_pins",
+        "pins": [
+          "SW",
+          "GND"
+        ]
+      },
+      "spot": {
+        "position": [
+          0.004,
+          0.0255,
+          0.0
+        ],
+        "sizeMm": [
+          18,
+          18
+        ],
+        "rotationDeg": 0
+      }
+    }
+  ],
+  "limits": [
+    "Move it with its two controls. Both axes rest at half of the supply."
+  ],
+  "pins": [
+    {
+      "id": "GND",
+      "label": "GND",
+      "type": "gnd",
+      "voltage": 0
+    },
+    {
+      "id": "VCC",
+      "label": "+5V",
+      "type": "power",
+      "voltage": 5
+    },
+    {
+      "id": "VRX",
+      "label": "VRX",
+      "type": "analog",
+      "voltage": 5
+    },
+    {
+      "id": "VRY",
+      "label": "VRY",
+      "type": "analog",
+      "voltage": 5
+    },
+    {
+      "id": "SW",
+      "label": "SW",
+      "type": "digital",
+      "voltage": 5
+    }
+  ],
+  "model": "model.glb",
+  "thumbnail": "thumbnail.png",
+  "symbol": "symbol.svg",
+  "datasheet": null
+}

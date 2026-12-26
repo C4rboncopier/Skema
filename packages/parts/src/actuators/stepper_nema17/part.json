@@ -1,0 +1,60 @@
+{
+  "id": "stepper_nema17",
+  "name": "Stepper motor NEMA 17 (40 mm)",
+  "category": "actuators",
+  "fidelity": "behavioural",
+  "plug": {
+    "kind": "stepper_4pin",
+    "pins": [
+      "A1",
+      "A2",
+      "B1",
+      "B2"
+    ]
+  },
+  "pins": [
+    {
+      "id": "A1",
+      "label": "A+ (black)",
+      "type": "passive"
+    },
+    {
+      "id": "A2",
+      "label": "A- (green)",
+      "type": "passive"
+    },
+    {
+      "id": "B1",
+      "label": "B+ (red)",
+      "type": "passive"
+    },
+    {
+      "id": "B2",
+      "label": "B- (blue)",
+      "type": "passive"
+    }
+  ],
+  "model": "model.glb",
+  "thumbnail": "thumbnail.png",
+  "symbol": "symbol.svg",
+  "datasheet": null,
+  "properties": {
+    "steps_per_turn": 200,
+    "coil_a": 1.7,
+    "holding_ncm": 40
+  },
+  "description": "The stepper of 3D printers and robot arms: 200 full steps make one turn, finer with microsteps. About 40 N·cm. It needs a stepper driver such as the A4988.",
+  "limits": [
+    "It loses steps above about 10 turns a second, not under a load.",
+    "The yellow flag on the shaft is there to see it turn."
+  ],
+  "mount": {
+    "header": "nema17",
+    "headerPins": [],
+    "at": [
+      0,
+      0.04,
+      0
+    ]
+  }
+}

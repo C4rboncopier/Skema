@@ -1,0 +1,46 @@
+{
+  "id": "flex_sensor",
+  "name": "Flex sensor 2.2\"",
+  "category": "sensors",
+  "fidelity": "behavioural",
+  "properties": {
+    "flat_ohm": 25000,
+    "bent_ohm": 100000
+  },
+  "description": "A strip whose resistance grows as it bends: 25 kΩ flat and 100 kΩ at 90°. Use it with a 47 kΩ resistor as a divider.",
+  "controls": [
+    {
+      "kind": "slider",
+      "id": "bend",
+      "label": "Bend",
+      "min": 0,
+      "max": 90,
+      "step": 1,
+      "start": 0,
+      "springBack": false,
+      "action": {
+        "kind": "script"
+      },
+      "unit": "°"
+    }
+  ],
+  "limits": [
+    "Bend it with its slider. It bends one way only."
+  ],
+  "pins": [
+    {
+      "id": "1",
+      "label": "1",
+      "type": "passive"
+    },
+    {
+      "id": "2",
+      "label": "2",
+      "type": "passive"
+    }
+  ],
+  "model": "model.glb",
+  "thumbnail": "thumbnail.png",
+  "symbol": "symbol.svg",
+  "datasheet": null
+}

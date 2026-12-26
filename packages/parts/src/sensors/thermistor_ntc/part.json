@@ -1,0 +1,30 @@
+{
+  "id": "thermistor_ntc",
+  "name": "Thermistor NTC 10 kΩ",
+  "category": "sensors",
+  "fidelity": "behavioural",
+  "properties": {
+    "r25_ohm": 10000,
+    "beta": 3950
+  },
+  "description": "A resistor that drops as it gets warmer: 10 kΩ at 25 °C. Use it with a 10 kΩ resistor as a divider.",
+  "limits": [
+    "It follows the B equation (B = 3950) and does not warm itself."
+  ],
+  "pins": [
+    {
+      "id": "1",
+      "label": "1",
+      "type": "passive"
+    },
+    {
+      "id": "2",
+      "label": "2",
+      "type": "passive"
+    }
+  ],
+  "model": "model.glb",
+  "thumbnail": "thumbnail.png",
+  "symbol": "symbol.svg",
+  "datasheet": null
+}

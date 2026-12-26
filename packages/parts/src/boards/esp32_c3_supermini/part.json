@@ -1,0 +1,125 @@
+{
+  "id": "esp32_c3_supermini",
+  "name": "ESP32-C3 SuperMini",
+  "category": "boards",
+  "fidelity": "behavioural",
+  "properties": {
+    "mcu": "esp32c3",
+    "family": "esp32",
+    "logic_v": 3.3,
+    "flash_mb": 4,
+    "wifi": true,
+    "bluetooth": true,
+    "builtin_led": "GPIO8",
+    "usb_out_pins": [
+      "5V"
+    ]
+  },
+  "description": "A coin-sized Wi-Fi board with USB-C and 13 pins to use. Its blue LED is on GPIO8 and lights on LOW.",
+  "limits": [
+    "It runs your sketch with the ESP functions of Skema, not the chip itself: code that writes to its registers does not compile.",
+    "Bluetooth is not simulated. Wire uses GPIO8 (SDA) and GPIO9 (SCL)."
+  ],
+  "pins": [
+    {
+      "id": "GPIO21",
+      "label": "GPIO21",
+      "type": "digital",
+      "voltage": 3.3
+    },
+    {
+      "id": "GPIO20",
+      "label": "GPIO20",
+      "type": "digital",
+      "voltage": 3.3
+    },
+    {
+      "id": "GPIO10",
+      "label": "GPIO10",
+      "type": "digital",
+      "voltage": 3.3
+    },
+    {
+      "id": "GPIO9",
+      "label": "GPIO9",
+      "type": "digital",
+      "voltage": 3.3
+    },
+    {
+      "id": "GPIO8",
+      "label": "GPIO8",
+      "type": "digital",
+      "voltage": 3.3
+    },
+    {
+      "id": "GPIO7",
+      "label": "GPIO7",
+      "type": "digital",
+      "voltage": 3.3
+    },
+    {
+      "id": "GPIO6",
+      "label": "GPIO6",
+      "type": "digital",
+      "voltage": 3.3
+    },
+    {
+      "id": "GPIO5",
+      "label": "GPIO5",
+      "type": "digital",
+      "voltage": 3.3
+    },
+    {
+      "id": "GPIO0",
+      "label": "GPIO0",
+      "type": "digital",
+      "voltage": 3.3
+    },
+    {
+      "id": "GPIO1",
+      "label": "GPIO1",
+      "type": "digital",
+      "voltage": 3.3
+    },
+    {
+      "id": "GPIO2",
+      "label": "GPIO2",
+      "type": "digital",
+      "voltage": 3.3
+    },
+    {
+      "id": "GPIO3",
+      "label": "GPIO3",
+      "type": "digital",
+      "voltage": 3.3
+    },
+    {
+      "id": "GPIO4",
+      "label": "GPIO4",
+      "type": "digital",
+      "voltage": 3.3
+    },
+    {
+      "id": "3V3",
+      "label": "3V3",
+      "type": "power",
+      "voltage": 3.3
+    },
+    {
+      "id": "GND",
+      "label": "GND",
+      "type": "gnd",
+      "voltage": 0
+    },
+    {
+      "id": "5V",
+      "label": "5V",
+      "type": "power",
+      "voltage": 5
+    }
+  ],
+  "model": "model.glb",
+  "thumbnail": "thumbnail.png",
+  "symbol": "symbol.svg",
+  "datasheet": null
+}

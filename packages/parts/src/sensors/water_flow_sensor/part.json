@@ -1,0 +1,40 @@
+{
+  "id": "water_flow_sensor",
+  "name": "Water flow sensor (YF-S201 compatible)",
+  "category": "sensors",
+  "fidelity": "behavioural",
+  "description": "Counts the water that runs through a hose: 450 pulses for each litre.",
+  "limits": [
+    "Below 1 litre per minute its wheel does not turn."
+  ],
+  "properties": {
+    "pulses_per_l": 450,
+    "min_flow_lpm": 1,
+    "max_flow_lpm": 30
+  },
+  "pins": [
+    {
+      "id": "VCC",
+      "label": "VCC (red)",
+      "type": "power",
+      "voltage": 5,
+      "input_max_v": 24
+    },
+    {
+      "id": "GND",
+      "label": "GND (black)",
+      "type": "gnd",
+      "voltage": 0
+    },
+    {
+      "id": "SIG",
+      "label": "Signal (yellow)",
+      "type": "digital",
+      "voltage": 5
+    }
+  ],
+  "model": "model.glb",
+  "thumbnail": "thumbnail.png",
+  "symbol": "symbol.svg",
+  "datasheet": null
+}

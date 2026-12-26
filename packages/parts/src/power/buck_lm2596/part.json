@@ -1,0 +1,55 @@
+{
+  "id": "buck_lm2596",
+  "name": "Buck converter LM2596 (adjustable)",
+  "category": "power",
+  "fidelity": "behavioural",
+  "description": "Turns a higher voltage into a lower one that you set, with little heat.",
+  "limits": [
+    "The output is steady: ripple, heat and the 3 A limit are not simulated.",
+    "The input must be about 1.5 V above the output."
+  ],
+  "properties": {
+    "vin_range": [
+      4.5,
+      40
+    ],
+    "vout_range": [
+      1.25,
+      35
+    ],
+    "vout": 5,
+    "i_max_a": 3,
+    "efficiency": 0.85,
+    "dropout_v": 1.5
+  },
+  "pins": [
+    {
+      "id": "IN_P",
+      "label": "IN+",
+      "type": "power",
+      "direction": "input"
+    },
+    {
+      "id": "IN_N",
+      "label": "IN-",
+      "type": "gnd",
+      "voltage": 0
+    },
+    {
+      "id": "OUT_P",
+      "label": "OUT+",
+      "type": "power",
+      "voltage": 5
+    },
+    {
+      "id": "OUT_N",
+      "label": "OUT-",
+      "type": "gnd",
+      "voltage": 0
+    }
+  ],
+  "model": "model.glb",
+  "thumbnail": "thumbnail.png",
+  "symbol": "symbol.svg",
+  "datasheet": null
+}

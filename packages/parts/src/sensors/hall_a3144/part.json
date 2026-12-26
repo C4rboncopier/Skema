@@ -1,0 +1,50 @@
+{
+  "id": "hall_a3144",
+  "name": "Magnet sensor A3144 (Hall)",
+  "category": "sensors",
+  "fidelity": "behavioural",
+  "properties": {
+    "closes_at_mt": 10,
+    "opens_at_mt": 5,
+    "package": "TO-92"
+  },
+  "description": "Pulls OUT to ground when the south pole of a magnet comes near, for speed and door sensors.",
+  "limits": [
+    "OUT needs a pull-up, for example INPUT_PULLUP. Bring the magnet with its control or set a magnetic field in the room."
+  ],
+  "pins": [
+    {
+      "id": "VCC",
+      "label": "VCC",
+      "type": "power",
+      "voltage": 5
+    },
+    {
+      "id": "GND",
+      "label": "GND",
+      "type": "gnd",
+      "voltage": 0
+    },
+    {
+      "id": "OUT",
+      "label": "OUT",
+      "type": "digital",
+      "voltage": 5
+    }
+  ],
+  "controls": [
+    {
+      "kind": "switch",
+      "id": "magnet",
+      "label": "Magnet near it",
+      "action": {
+        "kind": "script"
+      },
+      "start": false
+    }
+  ],
+  "model": "model.glb",
+  "thumbnail": "thumbnail.png",
+  "symbol": "symbol.svg",
+  "datasheet": null
+}
